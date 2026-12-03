@@ -1,4 +1,9 @@
-# How the score works
+# How to read the results
+
+Endpoints get a score; files and source code get an inventory. Both use the
+same three urgency labels.
+
+## Endpoint score
 
 Every endpoint gets a score from 0 to 100. It answers one question: how much of
 what this endpoint does today would survive a large quantum computer?
@@ -6,7 +11,7 @@ what this endpoint does today would survive a large quantum computer?
 RSA and elliptic curves are not broken today. The score measures preparation,
 not present danger.
 
-## The three parts
+### The three parts
 
 | Part | Points | Why this weight |
 |---|---|---|
@@ -14,7 +19,7 @@ not present danger.
 | Authentication | 20 | Signatures can only be forged at the time of an attack. Nothing recorded today is affected, so this can wait for a planned migration. |
 | Protocol | 10 | Post-quantum key exchange needs a current protocol version. |
 
-### Key exchange (70)
+#### Key exchange (70)
 
 | TLS | SSH | Points |
 |---|---|---|
@@ -25,7 +30,7 @@ not present danger.
 In SSH the client's preference decides, so offering a post-quantum method is
 enough: OpenSSH clients from 9.0 on choose it by default.
 
-### Authentication (20)
+#### Authentication (20)
 
 | Certificate (TLS) or host key (SSH) | Points |
 |---|---|
@@ -33,14 +38,14 @@ enough: OpenSSH clients from 9.0 on choose it by default.
 | Classical and sound today (RSA 2048 bits or more, ECDSA, Ed25519, with SHA-2) | 10 |
 | Weak today (RSA under 2048 bits, MD5 or SHA-1 signatures, DSA or SHA-1 RSA host keys only) | 0 |
 
-### Protocol (10)
+#### Protocol (10)
 
 | TLS | SSH | Points |
 |---|---|---|
 | TLS 1.3 available | Protocol 2.0 only | 10 |
 | TLS 1.2 or older only | Protocol 1 still accepted | 0 |
 
-## Reading the result
+### Reading the score
 
 - **90** is the best most public endpoints can reach today: post-quantum key
   exchange with a classical certificate. Recorded traffic is protected.
@@ -59,6 +64,31 @@ many endpoints already have post-quantum key exchange.
 - **plan**: quantum-vulnerable, but nothing recorded today is at risk. NIST IR
   8547 deprecates these algorithms after 2030 and disallows them after 2035.
 - **ok**: nothing to do.
+
+## Files and source code
+
+A directory does not get a score: a number would depend more on how much code
+there is than on how exposed it is. y2q counts occurrences instead.
+
+| Label | What lands here |
+|---|---|
+| act now | Key exchange and public-key encryption (ECDH, X25519, Diffie-Hellman, RSA encryption), and server settings that leave out post-quantum key exchange or TLS 1.3. Also anything weak today: RSA under 2048 bits, DSA, MD5 or SHA-1 signatures. |
+| plan | Signatures, stored keys, certificates and dependencies that use RSA or elliptic curves. |
+| ok | Post-quantum and hybrid algorithms already in place. |
+
+Three things keep the counts honest:
+
+- Occurrences under test, documentation and example paths are listed
+  separately and not counted.
+- A classical key exchange in a file that also uses a post-quantum KEM is
+  treated as the classical half of a hybrid: it is listed under "plan" with low
+  confidence and a note to check that it is never used alone.
+- Source rules match API calls and identifiers one line at a time. They do not
+  follow data flow, so algorithm names passed through variables are missed.
+  Each occurrence carries a confidence level and the line it came from.
+
+`--fail-on now` makes y2q exit with status 1 when a directory has "act now"
+occurrences; `--fail-on plan` also counts "plan".
 
 ## What y2q sends
 

@@ -6,16 +6,13 @@ use std::io;
 use std::sync::Arc;
 use std::time::Duration;
 
+use super::connect;
+use crate::model::Certificate;
+use crate::x509;
 use rustls::client::danger::{HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier};
 use rustls::crypto::CryptoProvider;
 use rustls::pki_types::{CertificateDer, ServerName, UnixTime};
 use rustls::{ClientConfig, ClientConnection, DigitallySignedStruct, SignatureScheme};
-use x509_parser::prelude::{FromDer, X509Certificate};
-use x509_parser::public_key::PublicKey;
-
-use super::connect;
-use crate::catalog::{self, Quantum};
-use crate::model::{Algorithm, Certificate};
 
 #[derive(Debug)]
 pub struct Handshake {
@@ -46,7 +43,8 @@ pub fn handshake(host: &str, port: u16, timeout: Duration) -> io::Result<Handsha
     let version = conn.protocol_version().map(|v| format!("{v:?}")).unwrap_or_default();
     let cipher_suite = conn.negotiated_cipher_suite().map(|s| format!("{:?}", s.suite())).unwrap_or_default();
     let group = conn.negotiated_key_exchange_group().map(|g| u16::from(g.name()));
-    let certificates = conn.peer_certificates().unwrap_or_default().iter().filter_map(describe).collect();
+    let certificates =
+        conn.peer_certificates().unwrap_or_default().iter().filter_map(|der| x509::certificate(der.as_ref())).collect();
     Ok(Handshake { version: pretty_version(&version), cipher_suite, group, certificates })
 }
 
@@ -104,56 +102,5 @@ impl ServerCertVerifier for Inventory {
         // Also offer ML-DSA so a server holding a post-quantum certificate can present it.
         schemes.extend([0x0904u16, 0x0905, 0x0906].map(SignatureScheme::from));
         schemes
-    }
-}
-
-fn describe(der: &CertificateDer<'_>) -> Option<Certificate> {
-    let (_, cert) = X509Certificate::from_der(der.as_ref()).ok()?;
-    let (signature, signature_quantum) = catalog::signature_oid(&cert.signature_algorithm.algorithm.to_id_string());
-    let (key, key_bits, key_quantum) = describe_key(&cert);
-    Some(Certificate {
-        subject: common_name(cert.subject()),
-        issuer: common_name(cert.issuer()),
-        not_after: cert.validity().not_after.to_datetime().date().to_string(),
-        key: Algorithm { name: key, quantum: key_quantum },
-        key_bits,
-        signature: Algorithm { name: signature, quantum: signature_quantum },
-    })
-}
-
-fn common_name(name: &x509_parser::x509::X509Name<'_>) -> String {
-    name.iter_common_name()
-        .next()
-        .and_then(|cn| cn.as_str().ok())
-        .map(str::to_string)
-        .unwrap_or_else(|| name.to_string())
-}
-
-fn describe_key(cert: &X509Certificate<'_>) -> (String, Option<u32>, Quantum) {
-    let spki = cert.public_key();
-    let oid = spki.algorithm.algorithm.to_id_string();
-    match oid.as_str() {
-        "1.2.840.113549.1.1.1" | "1.2.840.113549.1.1.10" => {
-            let bits = match spki.parsed() {
-                Ok(PublicKey::RSA(rsa)) => Some(rsa.key_size() as u32),
-                _ => None,
-            };
-            let name = bits.map_or("RSA".to_string(), |b| format!("RSA-{b}"));
-            (name, bits, Quantum::Vulnerable)
-        }
-        "1.2.840.10045.2.1" => {
-            let curve = spki
-                .algorithm
-                .parameters
-                .as_ref()
-                .and_then(|p| p.as_oid().ok())
-                .map_or("unknown curve", |oid| catalog::curve_oid(&oid.to_id_string()));
-            (format!("ECDSA {curve}"), None, Quantum::Vulnerable)
-        }
-        // Signature OIDs double as key OIDs for EdDSA, ML-DSA and SLH-DSA.
-        other => {
-            let (name, quantum) = catalog::signature_oid(other);
-            (name, None, quantum)
-        }
     }
 }

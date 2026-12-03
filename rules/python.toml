@@ -1,0 +1,155 @@
+# Python: cryptography, PyCryptodome.
+#
+# Every rule needs an `example` line that the pattern matches; the test suite
+# checks it. Add a `counter_example` when a near miss is worth guarding.
+# usage: key_exchange | encryption | signature | key_generation | configuration
+# confidence: high | medium | low
+# Optional: `unless` (a pattern that cancels the match on the same line) and
+# `quantum = "post_quantum"` or `"hybrid"` for rules that detect safe algorithms.
+
+extensions = ["py"]
+
+[[rule]]
+id = "python.cryptography.rsa-generate"
+pattern = '''\brsa\.generate_private_key\s*\('''
+algorithm = "RSA"
+usage = "key_generation"
+confidence = "high"
+example = "key = rsa.generate_private_key(public_exponent=65537, key_size=2048)"
+
+[[rule]]
+id = "python.cryptography.rsa-oaep"
+pattern = '''\bpadding\.OAEP\s*\('''
+algorithm = "RSA-OAEP"
+usage = "encryption"
+confidence = "high"
+example = "ciphertext = public_key.encrypt(data, padding.OAEP(mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None))"
+
+[[rule]]
+id = "python.cryptography.rsa-pss"
+pattern = '''\bpadding\.PSS\s*\('''
+algorithm = "RSA-PSS"
+usage = "signature"
+confidence = "high"
+example = "sig = key.sign(data, padding.PSS(mgf=padding.MGF1(hashes.SHA256()), salt_length=32), hashes.SHA256())"
+
+[[rule]]
+id = "python.cryptography.ec-generate"
+pattern = '''\bec\.generate_private_key\s*\('''
+algorithm = "ECC"
+usage = "key_generation"
+confidence = "high"
+example = "key = ec.generate_private_key(ec.SECP256R1())"
+
+[[rule]]
+id = "python.cryptography.ecdh"
+pattern = '''\bec\.ECDH\s*\('''
+algorithm = "ECDH"
+usage = "key_exchange"
+confidence = "high"
+example = "shared = private_key.exchange(ec.ECDH(), peer_public_key)"
+
+[[rule]]
+id = "python.cryptography.ecdsa"
+pattern = '''\bec\.ECDSA\s*\('''
+algorithm = "ECDSA"
+usage = "signature"
+confidence = "high"
+example = "signature = key.sign(data, ec.ECDSA(hashes.SHA256()))"
+
+[[rule]]
+id = "python.cryptography.x25519"
+pattern = '''\bX25519PrivateKey\.(generate|from_private_bytes)\s*\('''
+algorithm = "X25519"
+usage = "key_exchange"
+confidence = "high"
+example = "private_key = X25519PrivateKey.generate()"
+
+[[rule]]
+id = "python.cryptography.x448"
+pattern = '''\bX448PrivateKey\.(generate|from_private_bytes)\s*\('''
+algorithm = "X448"
+usage = "key_exchange"
+confidence = "high"
+example = "private_key = X448PrivateKey.generate()"
+
+[[rule]]
+id = "python.cryptography.dh"
+pattern = '''\bdh\.(generate_parameters|DHParameterNumbers)\s*\('''
+algorithm = "Diffie-Hellman"
+usage = "key_exchange"
+confidence = "high"
+example = "parameters = dh.generate_parameters(generator=2, key_size=2048)"
+
+[[rule]]
+id = "python.cryptography.ed25519"
+pattern = '''\bEd25519PrivateKey\.(generate|from_private_bytes)\s*\('''
+algorithm = "Ed25519"
+usage = "signature"
+confidence = "high"
+example = "private_key = Ed25519PrivateKey.generate()"
+
+[[rule]]
+id = "python.cryptography.ed448"
+pattern = '''\bEd448PrivateKey\.(generate|from_private_bytes)\s*\('''
+algorithm = "Ed448"
+usage = "signature"
+confidence = "high"
+example = "private_key = Ed448PrivateKey.generate()"
+
+[[rule]]
+id = "python.cryptography.dsa-generate"
+pattern = '''\bdsa\.generate_private_key\s*\('''
+algorithm = "DSA"
+usage = "signature"
+confidence = "high"
+example = "key = dsa.generate_private_key(key_size=2048)"
+
+[[rule]]
+id = "python.pycryptodome.rsa-generate"
+pattern = '''\bRSA\.generate\s*\('''
+algorithm = "RSA"
+usage = "key_generation"
+confidence = "high"
+example = "key = RSA.generate(2048)"
+
+[[rule]]
+id = "python.pycryptodome.rsa-oaep"
+pattern = '''\bPKCS1_OAEP\.new\s*\('''
+algorithm = "RSA-OAEP"
+usage = "encryption"
+confidence = "high"
+example = "cipher = PKCS1_OAEP.new(key)"
+
+[[rule]]
+id = "python.pycryptodome.rsa-pkcs1-encrypt"
+pattern = '''\bPKCS1_v1_5\.new\s*\('''
+algorithm = "RSA PKCS#1 v1.5"
+usage = "encryption"
+confidence = "medium"
+example = "cipher = PKCS1_v1_5.new(key)"
+
+[[rule]]
+id = "python.pycryptodome.rsa-sign"
+pattern = '''\b(pkcs1_15|pss)\.new\s*\('''
+algorithm = "RSA"
+usage = "signature"
+confidence = "high"
+example = "signature = pkcs1_15.new(key).sign(digest)"
+counter_example = "cipher = PKCS1_v1_5.new(key)"
+
+[[rule]]
+id = "python.pycryptodome.ecc-generate"
+pattern = '''\bECC\.generate\s*\('''
+algorithm = "ECC"
+usage = "key_generation"
+confidence = "high"
+example = "key = ECC.generate(curve='P-256')"
+
+[[rule]]
+id = "python.pycryptodome.dsa-generate"
+pattern = '''\bDSA\.generate\s*\('''
+algorithm = "DSA"
+usage = "signature"
+confidence = "high"
+example = "key = DSA.generate(2048)"

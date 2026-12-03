@@ -1,0 +1,29 @@
+# JSON Web Token signature algorithms named in code or configuration.
+# These apply across languages because the identifiers are the same everywhere.
+
+extensions = ["py", "js", "mjs", "cjs", "jsx", "ts", "mts", "cts", "tsx", "go", "java", "kt", "kts", "scala", "rb", "php", "cs", "yaml", "yml"]
+
+[[rule]]
+id = "jwt.rsa"
+pattern = '''['"`](RS|PS)(256|384|512)['"`]'''
+algorithm = "RSA (JWT)"
+usage = "signature"
+confidence = "medium"
+example = "token = jwt.encode(payload, private_key, algorithm='RS256')"
+counter_example = "token = jwt.encode(payload, secret, algorithm='HS256')"
+
+[[rule]]
+id = "jwt.ecdsa"
+pattern = '''['"`]ES(256K?|384|512)['"`]'''
+algorithm = "ECDSA (JWT)"
+usage = "signature"
+confidence = "medium"
+example = "const token = jwt.sign(payload, key, { algorithm: 'ES256' });"
+
+[[rule]]
+id = "jwt.eddsa"
+pattern = '''\balg(orithms?)?['"`]?\s*[:=]\s*\[?\s*['"`]EdDSA['"`]'''
+algorithm = "EdDSA (JWT)"
+usage = "signature"
+confidence = "medium"
+example = "const token = await new SignJWT(payload).setProtectedHeader({ alg: 'EdDSA' }).sign(key);"

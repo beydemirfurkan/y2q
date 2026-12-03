@@ -3,7 +3,7 @@
 //! Everything else in y2q asks this module; no other file decides whether an
 //! algorithm is quantum-vulnerable.
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 /// NIST IR 8547 (final, October 2026): quantum-vulnerable public-key algorithms
 /// are deprecated after this year...
@@ -11,7 +11,7 @@ pub const NIST_DEPRECATED_AFTER: u16 = 2030;
 /// ...and disallowed after this one.
 pub const NIST_DISALLOWED_AFTER: u16 = 2035;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Quantum {
     /// A post-quantum algorithm on its own (ML-KEM, ML-DSA, SLH-DSA).
@@ -149,6 +149,27 @@ pub fn curve_oid(oid: &str) -> &'static str {
         "1.3.132.0.35" => "P-521",
         "1.3.132.0.10" => "secp256k1",
         _ => "unknown curve",
+    }
+}
+
+/// Public key algorithm, by dotted OID, with the curve OID for elliptic-curve
+/// keys and the modulus size for RSA when they are known.
+pub fn key_oid(oid: &str, curve: Option<&str>, rsa_bits: Option<u32>) -> (String, Option<u32>, Quantum) {
+    match oid {
+        "1.2.840.113549.1.1.1" | "1.2.840.113549.1.1.10" => {
+            (rsa_bits.map_or("RSA".to_string(), |b| format!("RSA-{b}")), rsa_bits, Quantum::Vulnerable)
+        }
+        "1.2.840.10045.2.1" => {
+            (format!("ECDSA {}", curve.map_or("unknown curve", curve_oid)), None, Quantum::Vulnerable)
+        }
+        "1.2.840.10040.4.1" => ("DSA".to_string(), None, Quantum::Vulnerable),
+        "1.3.101.110" => ("X25519".to_string(), None, Quantum::Vulnerable),
+        "1.3.101.111" => ("X448".to_string(), None, Quantum::Vulnerable),
+        // Signature OIDs double as key OIDs for EdDSA, ML-DSA and SLH-DSA.
+        other => {
+            let (name, quantum) = signature_oid(other);
+            (name, None, quantum)
+        }
     }
 }
 

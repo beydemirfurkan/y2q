@@ -8,7 +8,7 @@ use crate::catalog::{self, NIST_DEPRECATED_AFTER, NIST_DISALLOWED_AFTER, Quantum
 use crate::model::{Algorithm, Area, Finding, Protocol, SshFacts, TargetReport, TlsFacts, Urgency};
 use crate::probe;
 use crate::score;
-use crate::target::Target;
+use crate::target::{Endpoint, Target};
 
 const HARVEST: &str = "Someone who records this traffic today could decrypt it once a large quantum computer exists (harvest now, decrypt later).";
 
@@ -31,13 +31,34 @@ pub fn scan_all(targets: &[Target], timeout: Duration, jobs: usize) -> Vec<Targe
 }
 
 pub fn scan(target: &Target, timeout: Duration) -> TargetReport {
-    match target.protocol {
-        Protocol::Tls => scan_tls(target, timeout),
-        Protocol::Ssh => scan_ssh(target, timeout),
+    match target {
+        Target::Path(path) => scan_path(path),
+        Target::Endpoint(endpoint) => match endpoint.protocol {
+            Protocol::Tls => scan_tls(endpoint, timeout),
+            Protocol::Ssh => scan_ssh(endpoint, timeout),
+            Protocol::Files => unreachable!("endpoints are TLS or SSH"),
+        },
     }
 }
 
-fn scan_tls(target: &Target, timeout: Duration) -> TargetReport {
+fn scan_path(path: &std::path::Path) -> TargetReport {
+    let shown = path.display().to_string();
+    match crate::files::scan(path) {
+        Ok(facts) => TargetReport {
+            target: shown,
+            protocol: Protocol::Files,
+            error: None,
+            score: None,
+            tls: None,
+            ssh: None,
+            files: Some(facts),
+            findings: Vec::new(),
+        },
+        Err(e) => TargetReport::failed(shown, Protocol::Files, e.to_string()),
+    }
+}
+
+fn scan_tls(target: &Endpoint, timeout: Duration) -> TargetReport {
     let fail = |e: std::io::Error| TargetReport::failed(target.display(), Protocol::Tls, explain(&e));
 
     let handshake = match probe::tls_cert::handshake(&target.host, target.port, timeout) {
@@ -79,10 +100,11 @@ fn scan_tls(target: &Target, timeout: Duration) -> TargetReport {
         findings: tls_findings(&facts),
         tls: Some(facts),
         ssh: None,
+        files: None,
     }
 }
 
-fn scan_ssh(target: &Target, timeout: Duration) -> TargetReport {
+fn scan_ssh(target: &Endpoint, timeout: Duration) -> TargetReport {
     let seen = match probe::ssh::probe(&target.host, target.port, timeout) {
         Ok(seen) => seen,
         Err(e) => return TargetReport::failed(target.display(), Protocol::Ssh, explain(&e)),
@@ -108,6 +130,7 @@ fn scan_ssh(target: &Target, timeout: Duration) -> TargetReport {
         findings: ssh_findings(&facts),
         tls: None,
         ssh: Some(facts),
+        files: None,
     }
 }
 

@@ -1,0 +1,139 @@
+# JavaScript and TypeScript: node:crypto, WebCrypto, node-forge, elliptic.
+
+extensions = ["js", "mjs", "cjs", "jsx", "ts", "mts", "cts", "tsx"]
+
+[[rule]]
+id = "javascript.node.rsa-generate"
+pattern = '''\bgenerateKeyPair(Sync)?\s*\(\s*['"`]rsa(-pss)?['"`]'''
+algorithm = "RSA"
+usage = "key_generation"
+confidence = "high"
+example = "const { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });"
+
+[[rule]]
+id = "javascript.node.ec-generate"
+pattern = '''\bgenerateKeyPair(Sync)?\s*\(\s*['"`]ec['"`]'''
+algorithm = "ECC"
+usage = "key_generation"
+confidence = "high"
+example = "const pair = generateKeyPairSync('ec', { namedCurve: 'P-256' });"
+
+[[rule]]
+id = "javascript.node.ed-generate"
+pattern = '''\bgenerateKeyPair(Sync)?\s*\(\s*['"`]ed(25519|448)['"`]'''
+algorithm = "EdDSA"
+usage = "signature"
+confidence = "high"
+example = "const pair = crypto.generateKeyPairSync('ed25519');"
+
+[[rule]]
+id = "javascript.node.x-generate"
+pattern = '''\bgenerateKeyPair(Sync)?\s*\(\s*['"`]x(25519|448)['"`]'''
+algorithm = "X25519/X448"
+usage = "key_exchange"
+confidence = "high"
+example = "const pair = crypto.generateKeyPairSync('x25519');"
+
+[[rule]]
+id = "javascript.node.dh-generate"
+pattern = '''\bgenerateKeyPair(Sync)?\s*\(\s*['"`]dh['"`]'''
+algorithm = "Diffie-Hellman"
+usage = "key_exchange"
+confidence = "high"
+example = "const pair = crypto.generateKeyPairSync('dh', { group: 'modp14' });"
+
+[[rule]]
+id = "javascript.node.dsa-generate"
+pattern = '''\bgenerateKeyPair(Sync)?\s*\(\s*['"`]dsa['"`]'''
+algorithm = "DSA"
+usage = "signature"
+confidence = "high"
+example = "const pair = crypto.generateKeyPairSync('dsa', { modulusLength: 2048 });"
+
+[[rule]]
+id = "javascript.node.ecdh"
+pattern = '''\bcreateECDH\s*\('''
+algorithm = "ECDH"
+usage = "key_exchange"
+confidence = "high"
+example = "const ecdh = crypto.createECDH('prime256v1');"
+
+[[rule]]
+id = "javascript.node.dh"
+pattern = '''\b(createDiffieHellman(Group)?|getDiffieHellman)\s*\('''
+algorithm = "Diffie-Hellman"
+usage = "key_exchange"
+confidence = "high"
+example = "const dh = crypto.createDiffieHellman(2048);"
+
+[[rule]]
+id = "javascript.node.rsa-encrypt"
+pattern = '''\b(publicEncrypt|privateDecrypt)\s*\('''
+algorithm = "RSA"
+usage = "encryption"
+confidence = "high"
+example = "const encrypted = crypto.publicEncrypt(publicKey, buffer);"
+
+[[rule]]
+id = "javascript.webcrypto.rsa-oaep"
+pattern = '''['"`]RSA-OAEP['"`]'''
+algorithm = "RSA-OAEP"
+usage = "encryption"
+confidence = "high"
+example = "await crypto.subtle.generateKey({ name: 'RSA-OAEP', modulusLength: 2048 }, true, ['encrypt']);"
+
+[[rule]]
+id = "javascript.webcrypto.rsa-sign"
+pattern = '''['"`](RSASSA-PKCS1-v1_5|RSA-PSS)['"`]'''
+algorithm = "RSA"
+usage = "signature"
+confidence = "high"
+example = "await crypto.subtle.sign({ name: 'RSA-PSS', saltLength: 32 }, key, data);"
+
+[[rule]]
+id = "javascript.webcrypto.ecdh"
+pattern = '''\bname\s*:\s*['"`]ECDH['"`]'''
+algorithm = "ECDH"
+usage = "key_exchange"
+confidence = "high"
+example = "await crypto.subtle.deriveBits({ name: 'ECDH', public: peerKey }, privateKey, 256);"
+
+[[rule]]
+id = "javascript.webcrypto.ecdsa"
+pattern = '''\bname\s*:\s*['"`]ECDSA['"`]'''
+algorithm = "ECDSA"
+usage = "signature"
+confidence = "high"
+example = "await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, data);"
+
+[[rule]]
+id = "javascript.webcrypto.x25519"
+pattern = '''\bname\s*:\s*['"`]X25519['"`]'''
+algorithm = "X25519"
+usage = "key_exchange"
+confidence = "high"
+example = "await crypto.subtle.generateKey({ name: 'X25519' }, true, ['deriveBits']);"
+
+[[rule]]
+id = "javascript.webcrypto.ed25519"
+pattern = '''\bname\s*:\s*['"`]Ed25519['"`]'''
+algorithm = "Ed25519"
+usage = "signature"
+confidence = "high"
+example = "await crypto.subtle.generateKey({ name: 'Ed25519' }, true, ['sign', 'verify']);"
+
+[[rule]]
+id = "javascript.forge.rsa-generate"
+pattern = '''\bpki\.rsa\.generateKeyPair\s*\('''
+algorithm = "RSA"
+usage = "key_generation"
+confidence = "high"
+example = "const keypair = forge.pki.rsa.generateKeyPair({ bits: 2048 });"
+
+[[rule]]
+id = "javascript.elliptic.curve"
+pattern = '''\bnew\s+(EC|ec|EdDSA|eddsa)\s*\(\s*['"`](secp256k1|p192|p224|p256|p384|p521|curve25519|ed25519)['"`]'''
+algorithm = "ECC"
+usage = "signature"
+confidence = "medium"
+example = "const ec = new EC('secp256k1');"
