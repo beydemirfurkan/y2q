@@ -14,7 +14,7 @@ pub fn certificate(der: &[u8]) -> Option<Certificate> {
     Some(Certificate {
         subject: common_name(cert.subject()),
         issuer: common_name(cert.issuer()),
-        not_after: cert.validity().not_after.to_datetime().date().to_string(),
+        not_after: crate::timestamp::rfc3339(cert.validity().not_after.timestamp()),
         key: Algorithm { name: key, quantum: key_quantum },
         key_bits,
         signature: Algorithm { name: signature, quantum: signature_quantum },

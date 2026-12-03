@@ -8,7 +8,7 @@ use crate::model::{Area, FileFacts, Occurrence, Protocol, Report, Score, SshFact
 use crate::score::{AUTHENTICATION_MAX, KEY_EXCHANGE_MAX, PROTOCOL_MAX};
 
 const WIDTH: usize = 80;
-const SCORING_URL: &str = "https://github.com/beydemirfurkan/y2q/blob/main/docs/scoring.md";
+pub(crate) const SCORING_URL: &str = "https://github.com/beydemirfurkan/y2q/blob/main/docs/scoring.md";
 
 const BOLD: Style = Style::new().bold();
 const DIM: Style = Style::new().dimmed();
@@ -132,6 +132,14 @@ fn render_files(out: &mut String, heading: &str, files: &FileFacts, detail: Deta
     if in_tests > 0 {
         let _ =
             writeln!(out, "  {DIM}{:<9}{in_tests:>5}  in tests, docs and examples; not counted above{DIM:#}", "also");
+    }
+
+    if files.baselined > 0 {
+        let _ = writeln!(
+            out,
+            "  {DIM}{:<9}{:>5}  already in the baseline; not counted above{DIM:#}",
+            "known", files.baselined
+        );
     }
 
     let limit = if detail == Detail::All { usize::MAX } else { LISTED };

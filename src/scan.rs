@@ -207,7 +207,10 @@ fn tls_findings(facts: &TlsFacts) -> Vec<Finding> {
     if let Some(leaf) = facts.certificates.first() {
         let evidence = format!(
             "leaf certificate '{}': key {}, signed with {}, expires {}",
-            leaf.subject, leaf.key.name, leaf.signature.name, leaf.not_after
+            leaf.subject,
+            leaf.key.name,
+            leaf.signature.name,
+            leaf.expires_on()
         );
         if leaf.key.quantum.is_safe() && leaf.signature.quantum.is_safe() {
             findings.push(Finding {

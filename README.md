@@ -12,9 +12,9 @@ it is a way to answer "how ready are we?" with a number.
 
 ## Status
 
-Early development. Endpoint scanning (TLS and SSH) and file scanning (keys,
-certificates, server configuration, source code and dependency manifests) work.
-CycloneDX and SARIF output are next.
+Early development, not released yet. Endpoint scanning (TLS and SSH), file
+scanning (keys, certificates, server configuration, source code and dependency
+manifests), SARIF and CycloneDX output and baselines work.
 
 ## Usage
 
@@ -30,6 +30,36 @@ y2q --fail-under 70 example.com   # exit code 1 if the score is below 70
 y2q --fail-on now .               # exit code 1 if the directory has "act now" findings
 ```
 
+y2q sends one TLS handshake and a few ClientHello messages, or reads an SSH
+server's algorithm list, then disconnects. It never logs in and never sends
+application data.
+
+## Output formats
+
+```sh
+y2q --json .               # everything y2q found, as JSON
+y2q --sarif .              # SARIF 2.1.0, for GitHub code scanning
+y2q --cbom .               # CycloneDX 1.6 cryptographic bill of materials
+y2q . --sarif=y2q.sarif --cbom=cbom.json   # write files, keep the text report
+```
+
+SARIF and the CBOM carry what the report counts. Findings in tests,
+documentation and examples are only in the JSON.
+
+## Adopting it in an existing codebase
+
+A codebase that has used RSA for ten years will not be clean on day one. Record
+what is there, then fail only on what a change adds:
+
+```sh
+y2q . --write-baseline .y2q-baseline.json    # once; commit the file
+y2q . --baseline .y2q-baseline.json --fail-on now
+```
+
+Findings are matched by rule, file and the text of the line, so moving code
+does not invalidate the baseline. Baselines cover files; for endpoints use
+`--fail-under`.
+
 ## What it looks for in files
 
 | Where | What |
@@ -42,10 +72,6 @@ y2q --fail-on now .               # exit code 1 if the directory has "act now" f
 Findings in tests, documentation and examples are listed separately and kept
 out of the counts. Rules live in [`rules/`](rules); adding one is a few lines of
 TOML, see [docs/rules.md](docs/rules.md).
-
-y2q sends one TLS handshake and a few ClientHello messages, or reads an SSH
-server's algorithm list, then disconnects. It never logs in and never sends
-application data.
 
 ## Build
 

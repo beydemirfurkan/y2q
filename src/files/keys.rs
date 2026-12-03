@@ -154,7 +154,12 @@ fn certificate(der: &[u8]) -> Option<Key> {
         rule: "certificate.x509",
         usage: Usage::Certificate,
         weak: catalog::is_legacy_signature(&cert.signature.name),
-        what: format!("certificate '{}' signed with {}, expires {}", cert.subject, cert.signature.name, cert.not_after),
+        what: format!(
+            "certificate '{}' signed with {}, expires {}",
+            cert.subject,
+            cert.signature.name,
+            cert.expires_on()
+        ),
         algorithm: cert.key.name,
         // A certificate is only as post-quantum as both its key and the signature on it.
         quantum: if cert.signature.quantum.is_safe() { cert.key.quantum } else { Quantum::Vulnerable },
