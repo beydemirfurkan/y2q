@@ -1,28 +1,45 @@
-//! Turns what the user typed into something to connect to.
+//! Turns what the user typed into something to scan: a network endpoint or
+//! a path on disk.
 
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use crate::model::Protocol;
 
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Target {
+pub enum Target {
+    Endpoint(Endpoint),
+    Path(PathBuf),
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Endpoint {
     pub host: String,
     pub port: u16,
     pub protocol: Protocol,
 }
 
 impl Target {
-    /// Accepts `example.com`, `example.com:8443`, `https://example.com/path`,
-    /// `ssh://host`, `host:22` and bracketed IPv6 (`[::1]:443`).
+    /// Accepts a file or directory (`.`, `./src`, `/etc/ssh`, anything that
+    /// exists on disk) or an endpoint: `example.com`, `example.com:8443`,
+    /// `https://example.com/path`, `ssh://host`, `host:22`, `[::1]:443`.
     pub fn parse(input: &str) -> Result<Target, String> {
         let s = input.trim();
         if s.is_empty() {
             return Err("empty target".into());
         }
         if looks_like_path(s) {
-            return Err(format!("'{s}' looks like a path; file and source scanning is not available yet"));
+            let path = match s.strip_prefix("~/") {
+                Some(rest) => std::env::home_dir().map_or_else(|| PathBuf::from(s), |home| home.join(rest)),
+                None => PathBuf::from(s),
+            };
+            return if path.exists() { Ok(Target::Path(path)) } else { Err(format!("no such file or directory: {s}")) };
         }
+        Endpoint::parse(s).map(Target::Endpoint)
+    }
+}
 
+impl Endpoint {
+    fn parse(s: &str) -> Result<Endpoint, String> {
         let (scheme, rest) = match s.split_once("://") {
             Some((scheme, rest)) => (Some(scheme.to_ascii_lowercase()), rest),
             None => (None, s),
@@ -46,11 +63,8 @@ impl Target {
             protocol = Some(Protocol::Ssh);
         }
         let protocol = protocol.unwrap_or(Protocol::Tls);
-        let port = port.unwrap_or(match protocol {
-            Protocol::Tls => 443,
-            Protocol::Ssh => 22,
-        });
-        Ok(Target { host: host.to_string(), port, protocol })
+        let port = port.unwrap_or(if protocol == Protocol::Ssh { 22 } else { 443 });
+        Ok(Endpoint { host: host.to_string(), port, protocol })
     }
 
     pub fn display(&self) -> String {
@@ -68,8 +82,8 @@ fn looks_like_path(s: &str) -> bool {
         || s.starts_with("./")
         || s.starts_with("../")
         || s.starts_with('/')
-        || s.starts_with('~')
-        || (!s.contains("://") && s.contains('/') && Path::new(s).exists())
+        || s.starts_with("~/")
+        || (!s.contains("://") && Path::new(s).exists())
 }
 
 fn split_host_port(authority: &str) -> Option<(&str, Option<u16>)> {
@@ -93,31 +107,37 @@ fn split_host_port(authority: &str) -> Option<(&str, Option<u16>)> {
 mod tests {
     use super::*;
 
-    fn t(host: &str, port: u16, protocol: Protocol) -> Target {
-        Target { host: host.into(), port, protocol }
+    fn t(host: &str, port: u16, protocol: Protocol) -> Result<Target, String> {
+        Ok(Target::Endpoint(Endpoint { host: host.into(), port, protocol }))
     }
 
     #[test]
     fn parses_common_forms() {
-        assert_eq!(Target::parse("example.com"), Ok(t("example.com", 443, Protocol::Tls)));
-        assert_eq!(Target::parse("example.com:8443"), Ok(t("example.com", 8443, Protocol::Tls)));
-        assert_eq!(Target::parse("https://example.com/a?b"), Ok(t("example.com", 443, Protocol::Tls)));
-        assert_eq!(Target::parse("ssh://git@example.com"), Ok(t("example.com", 22, Protocol::Ssh)));
-        assert_eq!(Target::parse("ssh://example.com:2222"), Ok(t("example.com", 2222, Protocol::Ssh)));
-        assert_eq!(Target::parse("example.com:22"), Ok(t("example.com", 22, Protocol::Ssh)));
+        assert_eq!(Target::parse("example.com"), t("example.com", 443, Protocol::Tls));
+        assert_eq!(Target::parse("example.com:8443"), t("example.com", 8443, Protocol::Tls));
+        assert_eq!(Target::parse("https://example.com/a?b"), t("example.com", 443, Protocol::Tls));
+        assert_eq!(Target::parse("ssh://git@example.com"), t("example.com", 22, Protocol::Ssh));
+        assert_eq!(Target::parse("ssh://example.com:2222"), t("example.com", 2222, Protocol::Ssh));
+        assert_eq!(Target::parse("example.com:22"), t("example.com", 22, Protocol::Ssh));
     }
 
     #[test]
     fn parses_ipv6() {
-        assert_eq!(Target::parse("[::1]:8443"), Ok(t("::1", 8443, Protocol::Tls)));
-        assert_eq!(Target::parse("::1"), Ok(t("::1", 443, Protocol::Tls)));
-        assert_eq!(t("::1", 443, Protocol::Tls).display(), "[::1]:443");
+        assert_eq!(Target::parse("[::1]:8443"), t("::1", 8443, Protocol::Tls));
+        assert_eq!(Target::parse("::1"), t("::1", 443, Protocol::Tls));
+        assert_eq!(Endpoint { host: "::1".into(), port: 443, protocol: Protocol::Tls }.display(), "[::1]:443");
+    }
+
+    #[test]
+    fn recognises_paths() {
+        assert_eq!(Target::parse("."), Ok(Target::Path(PathBuf::from("."))));
+        assert_eq!(Target::parse("src"), Ok(Target::Path(PathBuf::from("src"))));
+        assert_eq!(Target::parse("Cargo.toml"), Ok(Target::Path(PathBuf::from("Cargo.toml"))));
+        assert!(Target::parse("./does-not-exist").is_err());
     }
 
     #[test]
     fn rejects_what_it_cannot_scan() {
-        assert!(Target::parse(".").is_err());
-        assert!(Target::parse("./src").is_err());
         assert!(Target::parse("ftp://example.com").is_err());
         assert!(Target::parse("example.com:notaport").is_err());
         assert!(Target::parse("").is_err());

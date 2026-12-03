@@ -1,0 +1,77 @@
+//! Scans the sample tree in `tests/fixtures/sample` end to end.
+
+use std::path::Path;
+
+use y2q::files;
+use y2q::model::Urgency::{self, Now, Ok as Fine, Plan};
+
+#[test]
+fn inventory_of_the_sample_tree() {
+    let facts = files::scan(Path::new("tests/fixtures/sample")).unwrap();
+    let got: Vec<(&str, Option<u32>, &str, Urgency)> =
+        facts.occurrences.iter().map(|o| (o.path.as_str(), o.line, o.algorithm.as_str(), o.urgency)).collect();
+
+    let expected = [
+        // Keys and certificates, in every container format y2q reads.
+        ("keys/rsa2048.pem", Some(1), "RSA-2048", Plan),
+        ("keys/rsa1024.pem", Some(1), "RSA-1024", Now),
+        ("keys/rsa3072-pkcs8.pem", Some(1), "RSA-3072", Plan),
+        ("keys/ec-p256.pem", Some(1), "ECDSA P-256", Plan),
+        ("keys/ec-p384-pkcs8.pem", Some(1), "ECDSA P-384", Plan),
+        ("keys/ec-p256-public.pem", Some(1), "ECDSA P-256", Plan),
+        ("keys/ed25519-pkcs8.pem", Some(1), "Ed25519", Plan),
+        ("keys/mldsa65-pkcs8.pem", Some(1), "ML-DSA-65", Fine),
+        ("keys/id_rsa", Some(1), "RSA-2048", Plan),
+        ("keys/id_ed25519", Some(1), "Ed25519", Plan),
+        ("keys/id_rsa.pub", Some(1), "RSA-2048", Plan),
+        ("keys/authorized_keys", Some(2), "Ed25519", Plan),
+        ("keys/cert-rsa.pem", Some(1), "RSA-2048", Plan),
+        ("keys/cert-rsa.der", None, "RSA-2048", Plan),
+        ("keys/cert-mldsa.pem", Some(1), "ML-DSA-65", Fine),
+        // Server configuration.
+        ("deploy/ssh/sshd_config", Some(3), "classical key exchange", Now),
+        ("deploy/nginx/site.conf", Some(3), "TLS 1.3 not enabled", Now),
+        ("deploy/nginx/site.conf", Some(4), "classical key exchange", Now),
+        ("deploy/nginx/modern.conf", Some(4), "hybrid key exchange", Fine),
+        // Source code.
+        ("app/session.py", Some(5), "RSA", Plan),
+        ("app/session.py", Some(9), "ECDH", Now),
+        ("app/session.py", Some(13), "RSA-OAEP", Now),
+        ("app/session.py", Some(17), "RSA (JWT)", Plan),
+        ("app/crypto.ts", Some(4), "ECDH", Now),
+        ("app/crypto.ts", Some(7), "RSA", Now),
+        ("app/main.go", Some(13), "ECDSA", Plan),
+        ("app/main.go", Some(14), "ML-KEM", Fine),
+        ("app/main.go", Some(15), "TLS 1.3 turned off", Now),
+        ("app/Crypto.java", Some(9), "Diffie-Hellman", Now),
+        // The classical half of a hybrid is not an emergency.
+        ("app/hybrid.py", Some(6), "X25519", Plan),
+        // Dependency manifests.
+        ("app/package.json", Some(4), "RSA", Plan),
+        ("app/requirements.txt", Some(2), "ECDSA", Plan),
+    ];
+    for item in expected {
+        assert!(got.contains(&item), "missing {item:?}");
+    }
+
+    // Comment lines, symmetric ciphers and vendored code add nothing.
+    assert_eq!((facts.count(Now), facts.count(Plan), facts.count(Fine)), (10, 22, 4), "{got:#?}");
+
+    // Test code is reported but kept out of the counts.
+    let in_tests: Vec<&str> = facts.occurrences.iter().filter(|o| o.in_tests).map(|o| o.path.as_str()).collect();
+    assert_eq!(in_tests, ["app/tests/test_keys.py"]);
+    assert!(got.iter().all(|(path, ..)| !path.contains("node_modules")));
+}
+
+#[test]
+fn a_single_file_can_be_scanned() {
+    let facts = files::scan(Path::new("tests/fixtures/sample/keys/rsa1024.pem")).unwrap();
+    assert_eq!(facts.files_scanned, 1);
+    assert_eq!(facts.occurrences.len(), 1);
+    assert_eq!(facts.occurrences[0].urgency, Now);
+}
+
+#[test]
+fn a_missing_path_is_an_error() {
+    assert!(files::scan(Path::new("tests/fixtures/does-not-exist")).is_err());
+}

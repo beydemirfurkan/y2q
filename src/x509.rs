@@ -1,0 +1,47 @@
+//! Reads algorithms out of X.509 certificates and public keys.
+
+use x509_parser::prelude::{FromDer, X509Certificate};
+use x509_parser::public_key::PublicKey;
+use x509_parser::x509::{SubjectPublicKeyInfo, X509Name};
+
+use crate::catalog::{self, Quantum};
+use crate::model::{Algorithm, Certificate};
+
+pub fn certificate(der: &[u8]) -> Option<Certificate> {
+    let (_, cert) = X509Certificate::from_der(der).ok()?;
+    let (signature, signature_quantum) = catalog::signature_oid(&cert.signature_algorithm.algorithm.to_id_string());
+    let (key, key_bits, key_quantum) = describe_key(cert.public_key());
+    Some(Certificate {
+        subject: common_name(cert.subject()),
+        issuer: common_name(cert.issuer()),
+        not_after: cert.validity().not_after.to_datetime().date().to_string(),
+        key: Algorithm { name: key, quantum: key_quantum },
+        key_bits,
+        signature: Algorithm { name: signature, quantum: signature_quantum },
+    })
+}
+
+/// Name, size in bits when it matters, and quantum status of a DER-encoded
+/// SubjectPublicKeyInfo (the body of a `PUBLIC KEY` PEM block).
+pub fn public_key(der: &[u8]) -> Option<(String, Option<u32>, Quantum)> {
+    let (_, spki) = SubjectPublicKeyInfo::from_der(der).ok()?;
+    Some(describe_key(&spki))
+}
+
+fn common_name(name: &X509Name<'_>) -> String {
+    name.iter_common_name()
+        .next()
+        .and_then(|cn| cn.as_str().ok())
+        .map(str::to_string)
+        .unwrap_or_else(|| name.to_string())
+}
+
+fn describe_key(spki: &SubjectPublicKeyInfo<'_>) -> (String, Option<u32>, Quantum) {
+    let oid = spki.algorithm.algorithm.to_id_string();
+    let curve = || spki.algorithm.parameters.as_ref().and_then(|p| p.as_oid().ok()).map(|oid| oid.to_id_string());
+    let bits = match spki.parsed() {
+        Ok(PublicKey::RSA(rsa)) => Some(rsa.key_size() as u32),
+        _ => None,
+    };
+    catalog::key_oid(&oid, curve().as_deref(), bits)
+}

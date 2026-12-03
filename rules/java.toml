@@ -1,0 +1,87 @@
+# Java, Kotlin and Scala: the Java Cryptography Architecture (JCA).
+
+extensions = ["java", "kt", "kts", "scala"]
+
+[[rule]]
+id = "java.jca.rsa-keypair"
+pattern = '''\bKeyPairGenerator\.getInstance\s*\(\s*"RSA(SSA-PSS)?"'''
+algorithm = "RSA"
+usage = "key_generation"
+confidence = "high"
+example = 'KeyPairGenerator kpg = KeyPairGenerator.getInstance("RSA");'
+
+[[rule]]
+id = "java.jca.ec-keypair"
+pattern = '''\bKeyPairGenerator\.getInstance\s*\(\s*"EC(DSA|DH)?"'''
+algorithm = "ECC"
+usage = "key_generation"
+confidence = "high"
+example = 'KeyPairGenerator kpg = KeyPairGenerator.getInstance("EC");'
+
+[[rule]]
+id = "java.jca.dsa-keypair"
+pattern = '''\bKeyPairGenerator\.getInstance\s*\(\s*"DSA"'''
+algorithm = "DSA"
+usage = "signature"
+confidence = "high"
+example = 'KeyPairGenerator kpg = KeyPairGenerator.getInstance("DSA");'
+
+[[rule]]
+id = "java.jca.dh-keypair"
+pattern = '''\bKeyPairGenerator\.getInstance\s*\(\s*"(DH|DiffieHellman|XDH|X25519|X448)"'''
+algorithm = "Diffie-Hellman"
+usage = "key_exchange"
+confidence = "high"
+example = 'KeyPairGenerator kpg = KeyPairGenerator.getInstance("X25519");'
+
+[[rule]]
+id = "java.jca.eddsa-keypair"
+pattern = '''\bKeyPairGenerator\.getInstance\s*\(\s*"(EdDSA|Ed25519|Ed448)"'''
+algorithm = "EdDSA"
+usage = "signature"
+confidence = "high"
+example = 'KeyPairGenerator kpg = KeyPairGenerator.getInstance("Ed25519");'
+
+[[rule]]
+id = "java.jca.key-agreement"
+pattern = '''\bKeyAgreement\.getInstance\s*\(\s*"(ECDH|DH|DiffieHellman|XDH|X25519|X448|ECMQV)"'''
+algorithm = "Diffie-Hellman"
+usage = "key_exchange"
+confidence = "high"
+example = 'KeyAgreement ka = KeyAgreement.getInstance("ECDH");'
+
+[[rule]]
+id = "java.jca.rsa-cipher"
+pattern = '''\bCipher\.getInstance\s*\(\s*"RSA'''
+algorithm = "RSA"
+usage = "encryption"
+confidence = "high"
+example = 'Cipher cipher = Cipher.getInstance("RSA/ECB/OAEPWithSHA-256AndMGF1Padding");'
+counter_example = 'Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");'
+
+[[rule]]
+id = "java.jca.signature"
+pattern = '''\bSignature\.getInstance\s*\(\s*"([A-Za-z0-9]+with)?(RSA|ECDSA|DSA|Ed25519|Ed448|EdDSA)[A-Za-z0-9/-]*"'''
+algorithm = "RSA/ECDSA/EdDSA"
+usage = "signature"
+confidence = "high"
+example = 'Signature sig = Signature.getInstance("SHA256withRSA");'
+counter_example = 'Signature sig = Signature.getInstance("ML-DSA-65");'
+
+[[rule]]
+id = "java.jca.kem-ml-kem"
+pattern = '''\b(KEM|KeyPairGenerator)\.getInstance\s*\(\s*"ML-KEM(-512|-768|-1024)?"'''
+algorithm = "ML-KEM"
+usage = "key_exchange"
+confidence = "high"
+quantum = "post_quantum"
+example = 'KEM kem = KEM.getInstance("ML-KEM-768");'
+
+[[rule]]
+id = "java.jca.ml-dsa"
+pattern = '''\b(Signature|KeyPairGenerator)\.getInstance\s*\(\s*"ML-DSA(-44|-65|-87)?"'''
+algorithm = "ML-DSA"
+usage = "signature"
+confidence = "high"
+quantum = "post_quantum"
+example = 'Signature sig = Signature.getInstance("ML-DSA-65");'

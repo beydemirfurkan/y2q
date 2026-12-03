@@ -1,7 +1,7 @@
 //! What a scan produces. These types are the JSON output, so field names are
 //! part of the public interface.
 
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 
 use crate::catalog::Quantum;
 
@@ -10,6 +10,8 @@ use crate::catalog::Quantum;
 pub enum Protocol {
     Tls,
     Ssh,
+    /// A file or directory on disk rather than a network endpoint.
+    Files,
 }
 
 impl Protocol {
@@ -17,6 +19,7 @@ impl Protocol {
         match self {
             Protocol::Tls => "TLS",
             Protocol::Ssh => "SSH",
+            Protocol::Files => "files",
         }
     }
 }
@@ -114,6 +117,86 @@ pub struct SshFacts {
     pub host_keys: Vec<Algorithm>,
 }
 
+/// What a piece of cryptography found on disk is used for.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Usage {
+    KeyExchange,
+    Encryption,
+    Signature,
+    KeyGeneration,
+    StoredKey,
+    Certificate,
+    Configuration,
+    Dependency,
+}
+
+impl Usage {
+    pub fn label(self) -> &'static str {
+        match self {
+            Usage::KeyExchange => "key exchange",
+            Usage::Encryption => "encryption",
+            Usage::Signature => "signature",
+            Usage::KeyGeneration => "key generation",
+            Usage::StoredKey => "stored key",
+            Usage::Certificate => "certificate",
+            Usage::Configuration => "configuration",
+            Usage::Dependency => "dependency",
+        }
+    }
+}
+
+/// How sure y2q is that an occurrence is what it looks like.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Confidence {
+    /// Parsed from a key, certificate or configuration directive.
+    High,
+    /// A specific API call or identifier.
+    Medium,
+    /// A hint, such as a dependency on a library.
+    Low,
+}
+
+/// One place on disk where an algorithm is used.
+#[derive(Debug, Clone, Serialize)]
+pub struct Occurrence {
+    pub rule: String,
+    pub usage: Usage,
+    pub algorithm: String,
+    pub quantum: Quantum,
+    pub urgency: Urgency,
+    pub confidence: Confidence,
+    /// Relative to the scanned path.
+    pub path: String,
+    /// Found under a test, documentation or example path. Reported, but left
+    /// out of the headline counts.
+    pub in_tests: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub line: Option<u32>,
+    /// The matching line or a description of what was parsed.
+    pub evidence: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fix: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, Serialize)]
+pub struct FileFacts {
+    pub files_scanned: usize,
+    pub occurrences: Vec<Occurrence>,
+}
+
+impl FileFacts {
+    /// Occurrences of this urgency outside tests, documentation and examples.
+    pub fn count(&self, urgency: Urgency) -> usize {
+        self.occurrences.iter().filter(|o| o.urgency == urgency && !o.in_tests).count()
+    }
+
+    pub fn in_tests(&self) -> usize {
+        self.occurrences.iter().filter(|o| o.in_tests).count()
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
 pub struct Score {
     pub total: u8,
@@ -134,12 +217,24 @@ pub struct TargetReport {
     pub tls: Option<TlsFacts>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub ssh: Option<SshFacts>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub files: Option<FileFacts>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
     pub findings: Vec<Finding>,
 }
 
 impl TargetReport {
     pub fn failed(target: String, protocol: Protocol, error: String) -> Self {
-        TargetReport { target, protocol, error: Some(error), score: None, tls: None, ssh: None, findings: Vec::new() }
+        TargetReport {
+            target,
+            protocol,
+            error: Some(error),
+            score: None,
+            tls: None,
+            ssh: None,
+            files: None,
+            findings: Vec::new(),
+        }
     }
 
     /// True when sessions recorded today stay safe from a future quantum computer.
@@ -148,14 +243,27 @@ impl TargetReport {
     }
 }
 
+/// Totals for the files and directories that were scanned.
+#[derive(Debug, Clone, Serialize)]
+pub struct Inventory {
+    pub files_scanned: usize,
+    pub act_now: usize,
+    pub plan: usize,
+    /// Occurrences in tests, documentation and examples; not part of the counts above.
+    pub in_tests: usize,
+}
+
 #[derive(Debug, Clone, Serialize)]
 pub struct Summary {
     pub targets: usize,
+    /// Targets that could be scanned.
     pub scanned: usize,
-    /// Mean score of the targets that could be scanned.
+    /// Mean score of the endpoints that could be scanned.
     pub score: Option<u8>,
-    /// Targets whose key exchange is already post-quantum.
+    /// Endpoints whose key exchange is already post-quantum.
     pub pq_key_exchange: usize,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub inventory: Option<Inventory>,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -176,11 +284,19 @@ impl Report {
         let scores: Vec<u32> = targets.iter().filter_map(|t| t.score).map(|s| u32::from(s.total)).collect();
         let score =
             (!scores.is_empty()).then(|| ((scores.iter().sum::<u32>() as f64 / scores.len() as f64).round()) as u8);
+        let files: Vec<&FileFacts> = targets.iter().filter_map(|t| t.files.as_ref()).collect();
+        let inventory = (!files.is_empty()).then(|| Inventory {
+            files_scanned: files.iter().map(|f| f.files_scanned).sum(),
+            act_now: files.iter().map(|f| f.count(Urgency::Now)).sum(),
+            plan: files.iter().map(|f| f.count(Urgency::Plan)).sum(),
+            in_tests: files.iter().map(|f| f.in_tests()).sum(),
+        });
         let summary = Summary {
             targets: targets.len(),
-            scanned: scores.len(),
+            scanned: targets.iter().filter(|t| t.error.is_none()).count(),
             score,
             pq_key_exchange: targets.iter().filter(|t| t.pq_key_exchange()).count(),
+            inventory,
         };
         Report { tool: Tool { name: "y2q", version: env!("CARGO_PKG_VERSION") }, summary, targets }
     }

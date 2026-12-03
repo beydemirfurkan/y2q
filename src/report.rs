@@ -4,7 +4,7 @@ use std::fmt::Write;
 
 use anstyle::{AnsiColor, Style};
 
-use crate::model::{Area, Protocol, Report, Score, SshFacts, TargetReport, TlsFacts, Urgency};
+use crate::model::{Area, FileFacts, Occurrence, Protocol, Report, Score, SshFacts, TargetReport, TlsFacts, Urgency};
 use crate::score::{AUTHENTICATION_MAX, KEY_EXCHANGE_MAX, PROTOCOL_MAX};
 
 const WIDTH: usize = 80;
@@ -55,20 +55,26 @@ pub fn text(report: &Report, verbose: bool) -> String {
     }
 
     let s = &report.summary;
-    if s.targets > 1 {
+    let endpoints = report.targets.iter().filter(|t| t.protocol != Protocol::Files).count();
+    if endpoints > 1 {
+        let scanned = report.targets.iter().filter(|t| t.score.is_some()).count();
         let score = s.score.map_or("n/a".to_string(), |v| v.to_string());
         let _ = writeln!(
             out,
-            "{BOLD}{} endpoints{BOLD:#}: {} scanned, mean score {score}, {} with post-quantum key exchange",
-            s.targets, s.scanned, s.pq_key_exchange
+            "{BOLD}{endpoints} endpoints{BOLD:#}: {scanned} scanned, mean score {score}, {} with post-quantum key exchange",
+            s.pq_key_exchange
         );
     }
-    let _ = writeln!(out, "{DIM}How the score works: {SCORING_URL}{DIM:#}");
+    let _ = writeln!(out, "{DIM}How to read this: {SCORING_URL}{DIM:#}");
     out
 }
 
 fn render_target(out: &mut String, target: &TargetReport, detail: Detail) {
     let heading = format!("{} ({})", target.target, target.protocol.label());
+    if let Some(files) = &target.files {
+        render_files(out, &heading, files, detail);
+        return;
+    }
     let Some(score) = target.score else {
         let reason = target.error.as_deref().unwrap_or("unknown error");
         let _ = writeln!(out, "{BOLD}{heading}{BOLD:#}  {RED}could not scan: {reason}{RED:#}");
@@ -98,6 +104,88 @@ fn render_target(out: &mut String, target: &TargetReport, detail: Detail) {
         }
         paragraph(out, &format!("Seen: {}", finding.evidence), DIM);
     }
+}
+
+/// Occurrences listed per urgency before the rest is summarised.
+const LISTED: usize = 20;
+
+fn render_files(out: &mut String, heading: &str, files: &FileFacts, detail: Detail) {
+    let scanned = format!("{} file{}", files.files_scanned, if files.files_scanned == 1 { "" } else { "s" });
+    let _ = writeln!(out, "{BOLD}{heading}{BOLD:#}{}{DIM}{scanned}{DIM:#}", gap(heading, &scanned, 0));
+
+    let groups = [
+        (Urgency::Now, "secrecy at stake: data recorded today can be decrypted later"),
+        (Urgency::Plan, "signatures, keys and certificates to migrate by 2035"),
+        (Urgency::Ok, "already post-quantum"),
+    ];
+    if files.occurrences.is_empty() {
+        let _ = writeln!(out, "  No public-key cryptography found.");
+        return;
+    }
+    for (urgency, meaning) in groups {
+        let style = urgency_style(urgency);
+        let _ =
+            writeln!(out, "  {style}{:<9}{style:#}{:>5}  {DIM}{meaning}{DIM:#}", urgency.label(), files.count(urgency));
+    }
+
+    let in_tests = files.in_tests();
+    if in_tests > 0 {
+        let _ =
+            writeln!(out, "  {DIM}{:<9}{in_tests:>5}  in tests, docs and examples; not counted above{DIM:#}", "also");
+    }
+
+    let limit = if detail == Detail::All { usize::MAX } else { LISTED };
+    for (urgency, _) in groups {
+        let occurrences: Vec<&Occurrence> =
+            files.occurrences.iter().filter(|o| o.urgency == urgency && !o.in_tests).collect();
+        if !occurrences.is_empty() && detail.shows(urgency) {
+            let style = urgency_style(urgency);
+            list(out, &format!("{style}{}{style:#}", urgency.label()), urgency.label().len(), &occurrences, limit);
+        }
+    }
+    let tests: Vec<&Occurrence> = files.occurrences.iter().filter(|o| o.in_tests).collect();
+    if !tests.is_empty() && detail == Detail::All {
+        let title = "tests, docs and examples";
+        list(out, &format!("{DIM}{title}{DIM:#}"), title.len(), &tests, limit);
+    }
+}
+
+fn list(out: &mut String, title: &str, title_width: usize, occurrences: &[&Occurrence], limit: usize) {
+    let counts = clip(&tally(occurrences), WIDTH - 4 - title_width);
+    let _ = writeln!(out, "\n  {title}  {DIM}{counts}{DIM:#}");
+    for occurrence in occurrences.iter().take(limit) {
+        let location = match occurrence.line {
+            Some(line) => format!("{}:{line}", occurrence.path),
+            None => occurrence.path.clone(),
+        };
+        let left = format!("{:<22} {:<15}", clip(&occurrence.algorithm, 22), occurrence.usage.label());
+        let _ = writeln!(out, "    {BOLD}{left}{BOLD:#} {}", clip_start(&location, WIDTH - 4 - 39));
+        let _ = writeln!(out, "      {DIM}{}{DIM:#}", clip(&occurrence.evidence, WIDTH - 6));
+        if let Some(fix) = &occurrence.fix {
+            for line in wrap(&format!("Fix: {fix}"), WIDTH - 6) {
+                let _ = writeln!(out, "      {line}");
+            }
+        }
+    }
+    if occurrences.len() > limit {
+        let _ =
+            writeln!(out, "    {DIM}... and {} more; use -v or --json to see all{DIM:#}", occurrences.len() - limit);
+    }
+}
+
+/// "RSA 7, ECDSA 3": how often each algorithm appears, most frequent first.
+fn tally(occurrences: &[&Occurrence]) -> String {
+    let mut counts: Vec<(&str, usize)> = Vec::new();
+    for occurrence in occurrences {
+        match counts.iter_mut().find(|(name, _)| *name == occurrence.algorithm) {
+            Some((_, count)) => *count += 1,
+            None => counts.push((&occurrence.algorithm, 1)),
+        }
+    }
+    counts.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(b.0)));
+    let shown: Vec<String> = counts.iter().take(6).map(|(name, count)| format!("{name} {count}")).collect();
+    let more = if counts.len() > 6 { ", ..." } else { "" };
+    format!("{}{more}", shown.join(", "))
 }
 
 fn rows(target: &TargetReport) -> Vec<(Area, String)> {
@@ -177,6 +265,16 @@ fn clip(text: &str, max: usize) -> String {
     clipped
 }
 
+/// Keeps the end of a long path, which is the part that identifies the file.
+fn clip_start(text: &str, max: usize) -> String {
+    let len = text.chars().count();
+    if len <= max {
+        return text.to_string();
+    }
+    let tail: String = text.chars().skip(len - max.saturating_sub(3)).collect();
+    format!("...{tail}")
+}
+
 fn paragraph(out: &mut String, text: &str, style: Style) {
     const INDENT: &str = "    ";
     for line in wrap(text, WIDTH - INDENT.len()) {
@@ -217,6 +315,12 @@ mod tests {
     fn clips_long_values() {
         assert_eq!(clip("short", 10), "short");
         assert_eq!(clip("abcdefghij", 8), "abcde...");
+    }
+
+    #[test]
+    fn long_paths_keep_their_end() {
+        assert_eq!(clip_start("a/b/c.py:12", 20), "a/b/c.py:12");
+        assert_eq!(clip_start("very/long/path/to/file.py:12", 14), ".../file.py:12");
     }
 
     #[test]

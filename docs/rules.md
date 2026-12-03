@@ -1,0 +1,42 @@
+# Writing a source code rule
+
+Rules live in `rules/*.toml`, one file per language. A rule is a regular
+expression tied to an algorithm and what it is used for.
+
+```toml
+[[rule]]
+id = "python.cryptography.ecdh"
+pattern = '''\bec\.ECDH\s*\('''
+algorithm = "ECDH"
+usage = "key_exchange"
+confidence = "high"
+example = "shared = private_key.exchange(ec.ECDH(), peer_public_key)"
+```
+
+| Field | Meaning |
+|---|---|
+| `id` | Unique, starts with the file name: `python.`, `go.`, ... |
+| `pattern` | A [Rust regex](https://docs.rs/regex/latest/regex/#syntax), matched against one line at a time. Comment lines are skipped. |
+| `algorithm` | What the report shows. Keep it short. |
+| `usage` | `key_exchange`, `encryption`, `signature`, `key_generation` or `configuration`. Decides the urgency: key exchange, encryption and configuration are "act now", the rest "plan". |
+| `confidence` | `high` for a specific API call, `medium` for an identifier that usually means this, `low` for a hint. |
+| `example` | A line the pattern must match. Required. |
+| `counter_example` | A similar line the pattern must not match. Optional. |
+| `unless` | A pattern that cancels the match when it also matches the line. Optional. |
+| `quantum` | `post_quantum` or `hybrid` for rules that detect safe algorithms. Defaults to quantum-vulnerable. |
+
+`cargo test` checks that every example matches, every counter-example does
+not, ids are unique, and no example line is matched by two rules.
+
+## Good rules
+
+- Match the call, not the import. One use should give one occurrence.
+- Prefer a rule that misses some cases over one that fires on unrelated code.
+  A false alarm costs the reader more than a miss.
+- Split by what the algorithm is used for. `rsa.EncryptOAEP` and
+  `rsa.SignPSS` are different rules because their urgency differs.
+
+## A new language
+
+Add `rules/<language>.toml` with an `extensions` list at the top and register
+the file in `RULE_FILES` in `src/files/code.rs`.
