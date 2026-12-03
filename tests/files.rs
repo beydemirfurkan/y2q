@@ -75,3 +75,31 @@ fn a_single_file_can_be_scanned() {
 fn a_missing_path_is_an_error() {
     assert!(files::scan(Path::new("tests/fixtures/does-not-exist")).is_err());
 }
+
+#[test]
+fn sarif_and_cbom_carry_what_the_report_counts() {
+    use y2q::model::{Protocol, Report, TargetReport};
+
+    let root = "tests/fixtures/sample";
+    let facts = files::scan(Path::new(root)).unwrap();
+    let counted = facts.count(Now) + facts.count(Plan);
+    let mut target = TargetReport::failed(root.into(), Protocol::Files, String::new());
+    target.error = None;
+    target.files = Some(facts);
+    let report = Report::new(vec![target]);
+
+    let sarif: serde_json::Value = serde_json::from_str(&y2q::sarif::sarif(&report)).unwrap();
+    let results = sarif["runs"][0]["results"].as_array().unwrap();
+    assert_eq!(results.len(), counted);
+    let uris: Vec<&str> = results
+        .iter()
+        .map(|r| r["locations"][0]["physicalLocation"]["artifactLocation"]["uri"].as_str().unwrap())
+        .collect();
+    assert!(uris.contains(&"tests/fixtures/sample/deploy/ssh/sshd_config"), "{uris:?}");
+    assert!(uris.iter().all(|uri| !uri.contains("test_keys.py")));
+
+    let cbom: serde_json::Value = serde_json::from_str(&y2q::cbom::cbom(&report)).unwrap();
+    let rsa = cbom["components"].as_array().unwrap().iter().find(|c| c["name"] == "RSA-2048").unwrap();
+    assert_eq!(rsa["cryptoProperties"]["algorithmProperties"]["nistQuantumSecurityLevel"], 0);
+    assert_eq!(rsa["evidence"]["occurrences"].as_array().unwrap().len(), 6);
+}

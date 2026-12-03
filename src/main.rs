@@ -4,9 +4,10 @@ use std::time::Duration;
 
 use clap::Parser;
 
+use y2q::baseline::Baseline;
 use y2q::model::Report;
 use y2q::target::Target;
-use y2q::{report, scan};
+use y2q::{cbom, report, sarif, scan};
 
 /// Post-quantum readiness inventory for endpoints, files and source code.
 ///
@@ -23,9 +24,17 @@ struct Cli {
     #[arg(short = 'f', long, value_name = "FILE")]
     targets_file: Option<PathBuf>,
 
-    /// Print the report as JSON
-    #[arg(long)]
-    json: bool,
+    /// Print the report as JSON, or write it to a file with --json=FILE
+    #[arg(long, value_name = "FILE", num_args = 0..=1, require_equals = true, default_missing_value = "-")]
+    json: Option<String>,
+
+    /// Print SARIF 2.1.0 for code scanning, or write it with --sarif=FILE
+    #[arg(long, value_name = "FILE", num_args = 0..=1, require_equals = true, default_missing_value = "-")]
+    sarif: Option<String>,
+
+    /// Print a CycloneDX 1.6 cryptographic bill of materials, or write it with --cbom=FILE
+    #[arg(long, value_name = "FILE", num_args = 0..=1, require_equals = true, default_missing_value = "-")]
+    cbom: Option<String>,
 
     /// Show every finding, including those that need no action
     #[arg(short, long)]
@@ -38,6 +47,14 @@ struct Cli {
     /// Exit with status 1 if files contain findings this urgent: "now", or "plan" for both
     #[arg(long, value_name = "URGENCY", value_parser = ["now", "plan"])]
     fail_on: Option<String>,
+
+    /// Leave out file findings recorded in this baseline, so only new ones count
+    #[arg(long, value_name = "FILE")]
+    baseline: Option<PathBuf>,
+
+    /// Record the current file findings as the baseline and report nothing as new
+    #[arg(long, value_name = "FILE")]
+    write_baseline: Option<PathBuf>,
 
     /// Seconds to wait for each connection
     #[arg(long, value_name = "SECONDS", default_value_t = 5)]
@@ -79,10 +96,50 @@ fn main() -> ExitCode {
         }
     }
 
-    let report = Report::new(scan::scan_all(&targets, Duration::from_secs(cli.timeout.max(1)), cli.jobs));
-    if cli.json {
-        println!("{}", report::json(&report));
-    } else {
+    // Each format goes to standard output or to a file. With files only, the
+    // text report is still printed, which is what a CI log wants.
+    type Render = fn(&Report) -> String;
+    let formats: [(&Option<String>, Render); 3] =
+        [(&cli.json, report::json), (&cli.sarif, sarif::sarif), (&cli.cbom, cbom::cbom)];
+    if formats.iter().filter(|(to, _)| to.as_deref() == Some("-")).count() > 1 {
+        return fail(
+            "only one of --json, --sarif and --cbom can be printed; give the others a file, as in --sarif=FILE",
+        );
+    }
+
+    let mut scanned = scan::scan_all(&targets, Duration::from_secs(cli.timeout.max(1)), cli.jobs);
+    if let Some(path) = &cli.write_baseline {
+        let baseline = Baseline::from_targets(&scanned);
+        if let Err(e) = std::fs::write(path, baseline.to_json()) {
+            return fail(&format!("cannot write {}: {e}", path.display()));
+        }
+        eprintln!("y2q: recorded {} findings in {}", baseline.size(), path.display());
+        baseline.apply(&mut scanned);
+    }
+    if let Some(path) = &cli.baseline {
+        match Baseline::load(path) {
+            Ok(baseline) => baseline.apply(&mut scanned),
+            Err(e) => return fail(&e),
+        }
+    }
+    let report = Report::new(scanned);
+
+    let mut printed = false;
+    for (to, render) in formats {
+        match to.as_deref() {
+            Some("-") => {
+                println!("{}", render(&report));
+                printed = true;
+            }
+            Some(path) => {
+                if let Err(e) = std::fs::write(path, render(&report) + "\n") {
+                    return fail(&format!("cannot write {path}: {e}"));
+                }
+            }
+            None => {}
+        }
+    }
+    if !printed {
         anstream::print!("{}", report::text(&report, cli.verbose));
     }
 

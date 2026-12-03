@@ -87,11 +87,19 @@ pub struct Algorithm {
 pub struct Certificate {
     pub subject: String,
     pub issuer: String,
+    /// End of validity as an RFC 3339 timestamp.
     pub not_after: String,
     pub key: Algorithm,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub key_bits: Option<u32>,
     pub signature: Algorithm,
+}
+
+impl Certificate {
+    /// The day the certificate expires, without the time.
+    pub fn expires_on(&self) -> &str {
+        self.not_after.split('T').next().unwrap_or(&self.not_after)
+    }
 }
 
 #[derive(Debug, Clone, Default, Serialize)]
@@ -180,10 +188,36 @@ pub struct Occurrence {
     pub fix: Option<String>,
 }
 
+impl Occurrence {
+    /// Identifies the occurrence across runs. The line number is left out and
+    /// whitespace is ignored, so moving or re-indenting code keeps it stable.
+    pub fn fingerprint(&self) -> String {
+        // FNV-1a: stable across platforms and versions, which a baseline needs.
+        let mut hash: u64 = 0xcbf2_9ce4_8422_2325;
+        let mut feed = |text: &str| {
+            for byte in text.bytes().chain([0]) {
+                hash = (hash ^ u64::from(byte)).wrapping_mul(0x0000_0100_0000_01b3);
+            }
+        };
+        feed(&self.rule);
+        feed(&self.path);
+        feed(&self.algorithm);
+        self.evidence.split_whitespace().for_each(&mut feed);
+        format!("{hash:016x}")
+    }
+}
+
+fn is_zero(count: &usize) -> bool {
+    *count == 0
+}
+
 #[derive(Debug, Clone, Default, Serialize)]
 pub struct FileFacts {
     pub files_scanned: usize,
     pub occurrences: Vec<Occurrence>,
+    /// Occurrences left out because the baseline already records them.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub baselined: usize,
 }
 
 impl FileFacts {
@@ -251,6 +285,9 @@ pub struct Inventory {
     pub plan: usize,
     /// Occurrences in tests, documentation and examples; not part of the counts above.
     pub in_tests: usize,
+    /// Occurrences the baseline already records; not part of the counts above.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub baselined: usize,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -290,6 +327,7 @@ impl Report {
             act_now: files.iter().map(|f| f.count(Urgency::Now)).sum(),
             plan: files.iter().map(|f| f.count(Urgency::Plan)).sum(),
             in_tests: files.iter().map(|f| f.in_tests()).sum(),
+            baselined: files.iter().map(|f| f.baselined).sum(),
         });
         let summary = Summary {
             targets: targets.len(),

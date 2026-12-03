@@ -101,7 +101,7 @@ pub fn scan(root: &Path) -> io::Result<FileFacts> {
 
     let mut occurrences = found.into_inner().unwrap();
     occurrences.sort_by(|a, b| (a.in_tests, a.urgency, &a.path, a.line).cmp(&(b.in_tests, b.urgency, &b.path, b.line)));
-    Ok(FileFacts { files_scanned: scanned.into_inner(), occurrences })
+    Ok(FileFacts { files_scanned: scanned.into_inner(), occurrences, baselined: 0 })
 }
 
 /// `None` when the file was not read: too large, unreadable, or binary.

@@ -83,7 +83,7 @@ mod tests {
         Certificate {
             subject: "example.com".into(),
             issuer: "CA".into(),
-            not_after: "2027-01-01".into(),
+            not_after: "2027-01-01T00:00:00Z".into(),
             key: alg(key, Quantum::Vulnerable),
             key_bits: bits,
             signature: alg(signature, Quantum::Vulnerable),
