@@ -1,0 +1,5106 @@
+{
+ "tool": "y2q 0.1.0-rc.1",
+ "repositories": [
+  {
+   "repository": "public-apis/public-apis",
+   "language": "Python",
+   "stars": 502806,
+   "commit": "8651fc26f9a37fe2cb2cd257082484691efdc730",
+   "files_scanned": 19,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "EbookFoundation/free-programming-books",
+   "language": "Python",
+   "stars": 403149,
+   "commit": "1f0f0d2e34a634cf1051e72a8667ddb8c9b484ef",
+   "files_scanned": 234,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "donnemartin/system-design-primer",
+   "language": "Python",
+   "stars": 380214,
+   "commit": "ae9bbd7b02d90b9866215de185217d33f39ab733",
+   "files_scanned": 60,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "vinta/awesome-python",
+   "language": "Python",
+   "stars": 338776,
+   "commit": "79ad0e063e8ac4dba3712b22ae736fc2d61e4a5b",
+   "files_scanned": 143,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "practical-tutorials/project-based-learning",
+   "language": "Python",
+   "stars": 290968,
+   "commit": "d5481a6234a87c328beea13df74b486cdf13ac88",
+   "files_scanned": 14,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "NousResearch/hermes-agent",
+   "language": "Python",
+   "stars": 268054,
+   "commit": "7b9f91ecc9e5b5ddafc9ae4165608ed8b2284afd",
+   "files_scanned": 28950,
+   "act_now": 0,
+   "plan": 9,
+   "post_quantum": 0,
+   "in_tests": 77,
+   "findings": [
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "plugins/cron_providers/chronos/verify.py",
+     "line": 59,
+     "evidence": "algorithms=[\"RS256\", \"RS384\", \"RS512\", \"ES256\", \"ES384\"], audience=expected_audience,"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "plugins/cron_providers/chronos/verify.py",
+     "line": 59,
+     "evidence": "algorithms=[\"RS256\", \"RS384\", \"RS512\", \"ES256\", \"ES384\"], audience=expected_audience,"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "plugins/dashboard_auth/nous/__init__.py",
+     "line": 124,
+     "evidence": "access_token, self._get_jwks_client(), algorithms=[\"RS256\"],"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "plugins/dashboard_auth/self_hosted/__init__.py",
+     "line": 52,
+     "evidence": "_ALLOWED_ID_TOKEN_ALGS = (\"RS256\", \"ES256\", \"RS384\", \"RS512\", \"ES384\", \"ES512\")"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "plugins/dashboard_auth/self_hosted/__init__.py",
+     "line": 52,
+     "evidence": "_ALLOWED_ID_TOKEN_ALGS = (\"RS256\", \"ES256\", \"RS384\", \"RS512\", \"ES384\", \"ES512\")"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "plugins/platforms/a2a/card_signature.py",
+     "line": 26,
+     "evidence": "_ALLOWED_ALGS = frozenset({\"RS256\", \"RS384\", \"RS512\", \"PS256\", \"PS384\", \"PS512\","
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "plugins/platforms/a2a/card_signature.py",
+     "line": 27,
+     "evidence": "\"ES256\", \"ES256K\", \"ES384\", \"ES512\", \"EdDSA\"})"
+    },
+    {
+     "urgency": "plan",
+     "rule": "dependency",
+     "usage": "dependency",
+     "algorithm": "X25519/Ed25519",
+     "path": "pyproject.toml",
+     "line": 676,
+     "evidence": "depends on pynacl"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "tools/skills_hub_github.py",
+     "line": 162,
+     "evidence": "key_file.read_text(encoding=\"utf-8-sig\"), algorithm=\"RS256\","
+    }
+   ]
+  },
+  {
+   "repository": "TheAlgorithms/Python",
+   "language": "Python",
+   "stars": 226629,
+   "commit": "30507bbe41397065728167fb09aa820f9fce8dc7",
+   "files_scanned": 1723,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "yt-dlp/yt-dlp",
+   "language": "Python",
+   "stars": 212653,
+   "commit": "6ec0efa13776281ec417469a220a102d0dc8d529",
+   "files_scanned": 1226,
+   "act_now": 2,
+   "plan": 2,
+   "post_quantum": 0,
+   "in_tests": 13,
+   "findings": [
+    {
+     "urgency": "now",
+     "rule": "python.pycryptodome.rsa-pkcs1-encrypt",
+     "usage": "encryption",
+     "algorithm": "RSA PKCS#1 v1.5",
+     "path": "yt_dlp/extractor/bilibili.py",
+     "line": 2242,
+     "evidence": "password_hash = Cryptodome.PKCS1_v1_5.new(public_key).encrypt((key_data['hash'] + password).encode())"
+    },
+    {
+     "urgency": "now",
+     "rule": "python.pycryptodome.rsa-oaep",
+     "usage": "encryption",
+     "algorithm": "RSA-OAEP",
+     "path": "yt_dlp/extractor/wrestleuniverse.py",
+     "line": 130,
+     "evidence": "cipher = Cryptodome.PKCS1_OAEP.new(private_key, hashAlgo=Cryptodome.SHA1)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "yt_dlp/extractor/applepodcasts.py",
+     "line": 39,
+     "evidence": "header = jwt_encode({}, '', headers={'typ': 'JWT', 'alg': 'ES256', 'kid': self._JWT_KEY_ID}).split('.')[0]"
+    },
+    {
+     "urgency": "plan",
+     "rule": "python.pycryptodome.rsa-generate",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "yt_dlp/extractor/wrestleuniverse.py",
+     "line": 129,
+     "evidence": "private_key = Cryptodome.RSA.generate(2048)"
+    }
+   ]
+  },
+  {
+   "repository": "anthropics/skills",
+   "language": "Python",
+   "stars": 204001,
+   "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+   "files_scanned": 407,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "microsoft/markitdown",
+   "language": "Python",
+   "stars": 199661,
+   "commit": "06dd724d5ea980f03a25de87a02f5d25c68addd3",
+   "files_scanned": 155,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "521xueweihan/HelloGitHub",
+   "language": "Python",
+   "stars": 192769,
+   "commit": "10518f58df8ff9af85faab422975f7e124e310d9",
+   "files_scanned": 270,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "Significant-Gravitas/AutoGPT",
+   "language": "Python",
+   "stars": 188270,
+   "commit": "835eab3dfedacd392c73bd48cbdee6ef4187d926",
+   "files_scanned": 11027,
+   "act_now": 0,
+   "plan": 8,
+   "post_quantum": 0,
+   "in_tests": 63,
+   "findings": [
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "autogpt_platform/autogpt_libs/autogpt_libs/auth/config.py",
+     "line": 100,
+     "evidence": "if \"ES256\" not in self.JWT_JWKS_ALGORITHMS:"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "autogpt_platform/backend/backend/copilot/bot/adapters/teams/auth.py",
+     "line": 103,
+     "evidence": "if header.get(\"alg\") != \"RS256\":"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "autogpt_platform/backend/backend/copilot/bot/adapters/teams/auth.py",
+     "line": 116,
+     "evidence": "algorithms=[\"RS256\"],"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "autogpt_platform/backend/backend/integrations/oauth/microsoft_identity.py",
+     "line": 74,
+     "evidence": "algorithms=[\"RS256\"],"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "autogpt_platform/frontend/src/lib/auth/apple-client-secret.ts",
+     "line": 19,
+     "evidence": "\"ES256\","
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "autogpt_platform/frontend/src/lib/auth/apple-client-secret.ts",
+     "line": 23,
+     "evidence": ".setProtectedHeader({ alg: \"ES256\", kid: credentials.keyID })"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "autogpt_platform/frontend/src/lib/auth/service-token.ts",
+     "line": 11,
+     "evidence": "export const JWKS_ALG = \"ES256\" as const;"
+    },
+    {
+     "urgency": "plan",
+     "rule": "python.cryptography.ec-generate",
+     "usage": "key_generation",
+     "algorithm": "ECC",
+     "path": "autogpt_platform/single-container/runtime_config.py",
+     "line": 996,
+     "evidence": "key = ec.generate_private_key(ec.SECP256R1())"
+    }
+   ]
+  },
+  {
+   "repository": "huggingface/transformers",
+   "language": "Python",
+   "stars": 169584,
+   "commit": "5b1ef7b865c9eae9060927d22c7efe05e58e577c",
+   "files_scanned": 6353,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "AUTOMATIC1111/stable-diffusion-webui",
+   "language": "Python",
+   "stars": 165423,
+   "commit": "82a973c04367123ae98bd9abdf80d9eda9b910e2",
+   "files_scanned": 297,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "langgenius/dify",
+   "language": "Python",
+   "stars": 162374,
+   "commit": "ea5631b595e8c872ae9c3317693eb59377dad80f",
+   "files_scanned": 17759,
+   "act_now": 0,
+   "plan": 12,
+   "post_quantum": 0,
+   "in_tests": 30,
+   "findings": [
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "api/dev/generate_knowledge_fs_contract.py",
+     "line": 312,
+     "evidence": "\"signatureAlgorithms\": [\"RS256\"],"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "api/dev/generate_knowledge_fs_contract.py",
+     "line": 319,
+     "evidence": "\"algorithm\": \"RS256\","
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "api/dev/generate_knowledge_fs_contract.py",
+     "line": 409,
+     "evidence": "or value.get(\"algorithm\") != \"RS256\""
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "api/dev/generate_knowledge_fs_contract.py",
+     "line": 419,
+     "evidence": "if protected_header.get(\"alg\") != \"RS256\" or protected_header.get(\"typ\") != \"JWT\" or not _is_non_blank(kid):"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "api/dev/generate_knowledge_fs_contract.py",
+     "line": 425,
+     "evidence": "public_jwk.get(\"alg\") != \"RS256\""
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "api/dev/generate_knowledge_fs_contract.py",
+     "line": 506,
+     "evidence": "algorithms=[\"RS256\"],"
+    },
+    {
+     "urgency": "plan",
+     "rule": "python.pycryptodome.rsa-generate",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "api/libs/rsa.py",
+     "line": 30,
+     "evidence": "private_key = RSA.generate(2048)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "api/services/knowledge_fs/product_dto.py",
+     "line": 3719,
+     "evidence": "alg: Literal[\"RS256\"]"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "api/services/knowledge_fs_capability.py",
+     "line": 54,
+     "evidence": "_ALGORITHM: Final = \"RS256\""
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "api/services/knowledge_fs_capability.py",
+     "line": 62,
+     "evidence": "alg: Literal[\"RS256\"]"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/contracts/generated/api/console/knowledge-fs/types.gen.ts",
+     "line": 1545,
+     "evidence": "alg: 'RS256'"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/contracts/generated/api/console/knowledge-fs/zod.gen.ts",
+     "line": 633,
+     "evidence": "alg: z.literal('RS256'),"
+    }
+   ]
+  },
+  {
+   "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+   "language": "Python",
+   "stars": 158145,
+   "commit": "eceaaca451febd5d6928f7edde90809ad20d7831",
+   "files_scanned": 715,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "langflow-ai/langflow",
+   "language": "Python",
+   "stars": 157087,
+   "commit": "66d04042248d9474cc406de67680b163d302d2c5",
+   "files_scanned": 11820,
+   "act_now": 0,
+   "plan": 12,
+   "post_quantum": 0,
+   "in_tests": 60,
+   "findings": [
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "src/backend/base/langflow/services/auth/external.py",
+     "line": 407,
+     "evidence": "algorithms = _split_csv(auth_settings.EXTERNAL_AUTH_ALGORITHMS) or [\"RS256\"]"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "src/backend/base/langflow/services/connection/oauth/providers.py",
+     "line": 73,
+     "evidence": "algorithm=\"PS256\","
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "src/backend/base/langflow/services/connection/oauth/providers.py",
+     "line": 225,
+     "evidence": "if header.get(\"alg\") != \"RS256\" or not isinstance(header.get(\"kid\"), str):"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "src/backend/base/langflow/services/connection/oauth/providers.py",
+     "line": 235,
+     "evidence": "algorithms=[\"RS256\"],"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "src/backend/base/langflow/services/connection/oauth/providers.py",
+     "line": 254,
+     "evidence": "if header.get(\"alg\") != \"RS256\" or not isinstance(header.get(\"kid\"), str):"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "src/backend/base/langflow/services/connection/oauth/providers.py",
+     "line": 272,
+     "evidence": "algorithms=[\"RS256\"],"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "src/lfx/src/lfx/cli/serve_identity.py",
+     "line": 51,
+     "evidence": "ALLOWED_ALGORITHMS: tuple[str, ...] = (\"RS256\", \"ES256\")"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "src/lfx/src/lfx/cli/serve_identity.py",
+     "line": 51,
+     "evidence": "ALLOWED_ALGORITHMS: tuple[str, ...] = (\"RS256\", \"ES256\")"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "src/lfx/src/lfx/services/settings/auth.py",
+     "line": 40,
+     "evidence": "RS256 = \"RS256\""
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "src/lfx/src/lfx/services/settings/auth.py",
+     "line": 41,
+     "evidence": "RS512 = \"RS512\""
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "src/lfx/src/lfx/services/settings/auth.py",
+     "line": 230,
+     "evidence": "default=\"RS256\","
+    },
+    {
+     "urgency": "plan",
+     "rule": "python.cryptography.rsa-generate",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "src/lfx/src/lfx/services/settings/utils.py",
+     "line": 69,
+     "evidence": "private_key = rsa.generate_private_key("
+    }
+   ]
+  },
+  {
+   "repository": "Graphify-Labs/graphify",
+   "language": "Python",
+   "stars": 156658,
+   "commit": "9d5aaf128f36a4b58fdff617434b3fb114dbbd19",
+   "files_scanned": 1372,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "github/spec-kit",
+   "language": "Python",
+   "stars": 153672,
+   "commit": "2a559c5e4517902884f021ca1b0d2cbfd6226c09",
+   "files_scanned": 1087,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 1,
+   "findings": []
+  },
+  {
+   "repository": "langchain-ai/langchain",
+   "language": "Python",
+   "stars": 150353,
+   "commit": "99c75e9076b10ac49e9df5182f9656ed143feb63",
+   "files_scanned": 3171,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "affaan-m/ECC",
+   "language": "JavaScript",
+   "stars": 315841,
+   "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+   "files_scanned": 4904,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 2,
+   "findings": []
+  },
+  {
+   "repository": "react/react",
+   "language": "JavaScript",
+   "stars": 252715,
+   "commit": "f0e50bd4d29b3f89c3d6df0493e89282116f2db1",
+   "files_scanned": 7224,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "DietrichGebert/ponytail",
+   "language": "JavaScript",
+   "stars": 204242,
+   "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+   "files_scanned": 173,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "trekhleb/javascript-algorithms",
+   "language": "JavaScript",
+   "stars": 196763,
+   "commit": "85293e3e2b88f4d2ce330d956b139cf628aa1e82",
+   "files_scanned": 631,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "CyC2018/CS-Notes",
+   "language": "JavaScript",
+   "stars": 186645,
+   "commit": "fee5d2f7394c75bd5fb61b110c05a12a1b64c30c",
+   "files_scanned": 1950,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "twbs/bootstrap",
+   "language": "JavaScript",
+   "stars": 175133,
+   "commit": "c9a2cbf109604d0c4e9b293b487d1d255b50ffa6",
+   "files_scanned": 663,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "Snailclimb/JavaGuide",
+   "language": "JavaScript",
+   "stars": 159778,
+   "commit": "a67570a0ae7ec262a942c01bb9238f4cf3999b24",
+   "files_scanned": 523,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "airbnb/javascript",
+   "language": "JavaScript",
+   "stars": 148017,
+   "commit": "8ed19247bef145e3cc41b24a02dd1fe6d9b5e681",
+   "files_scanned": 59,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "vercel/next.js",
+   "language": "JavaScript",
+   "stars": 143945,
+   "commit": "93acd74b9162e62621cbc24085c4886990101325",
+   "files_scanned": 32677,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 19,
+   "findings": []
+  },
+  {
+   "repository": "Chalarangelo/30-seconds-of-code",
+   "language": "JavaScript",
+   "stars": 129667,
+   "commit": "bd756f8b2283a38560efe83cb30af38324d4e9e9",
+   "files_scanned": 1116,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "Leonxlnx/taste-skill",
+   "language": "JavaScript",
+   "stars": 125150,
+   "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+   "files_scanned": 1502,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "nodejs/node",
+   "language": "JavaScript",
+   "stars": 123836,
+   "commit": "fdd741c7978ef9bd569504080f60c26973daa764",
+   "files_scanned": 15233,
+   "act_now": 2,
+   "plan": 12,
+   "post_quantum": 0,
+   "in_tests": 1159,
+   "findings": [
+    {
+     "urgency": "now",
+     "rule": "javascript.node.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "tools/pgo/pgo-crypto.js",
+     "line": 316,
+     "evidence": "const alice = crypto.createECDH('prime256v1');"
+    },
+    {
+     "urgency": "now",
+     "rule": "javascript.node.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "tools/pgo/pgo-crypto.js",
+     "line": 317,
+     "evidence": "const bob = crypto.createECDH('prime256v1');"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "lib/internal/crypto/ec.js",
+     "line": 174,
+     "evidence": "case 'ES256': algNamedCurve = 'P-256'; break;"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "lib/internal/crypto/ec.js",
+     "line": 175,
+     "evidence": "case 'ES384': algNamedCurve = 'P-384'; break;"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "lib/internal/crypto/ec.js",
+     "line": 176,
+     "evidence": "case 'ES512': algNamedCurve = 'P-521'; break;"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "lib/internal/crypto/hashnames.js",
+     "line": 32,
+     "evidence": "[kHashContextJwkRsa]: 'RS256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "lib/internal/crypto/hashnames.js",
+     "line": 33,
+     "evidence": "[kHashContextJwkRsaPss]: 'PS256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "lib/internal/crypto/hashnames.js",
+     "line": 40,
+     "evidence": "[kHashContextJwkRsa]: 'RS384',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "lib/internal/crypto/hashnames.js",
+     "line": 41,
+     "evidence": "[kHashContextJwkRsaPss]: 'PS384',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "lib/internal/crypto/hashnames.js",
+     "line": 48,
+     "evidence": "[kHashContextJwkRsa]: 'RS512',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "lib/internal/crypto/hashnames.js",
+     "line": 49,
+     "evidence": "[kHashContextJwkRsaPss]: 'PS512',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.rsa-generate",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "tools/pgo/pgo-crypto.js",
+     "line": 42,
+     "evidence": "crypto.generateKeyPairSync('rsa', {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ec-generate",
+     "usage": "key_generation",
+     "algorithm": "ECC",
+     "path": "tools/pgo/pgo-crypto.js",
+     "line": 50,
+     "evidence": "crypto.generateKeyPairSync('ec', {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "tools/pgo/pgo-crypto.js",
+     "line": 58,
+     "evidence": "crypto.generateKeyPairSync('ed25519', {"
+    }
+   ]
+  },
+  {
+   "repository": "addyosmani/agent-skills",
+   "language": "JavaScript",
+   "stars": 122407,
+   "commit": "57d90c8b288b6d87787e6451f24af6e095ef4488",
+   "files_scanned": 289,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "mrdoob/three.js",
+   "language": "JavaScript",
+   "stars": 120190,
+   "commit": "0e5031993fafa522200cfee7dc6a177009c96198",
+   "files_scanned": 4744,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "axios/axios",
+   "language": "JavaScript",
+   "stars": 109525,
+   "commit": "6ab4e949bc645eaeb758fde4d2231a6a61d86c17",
+   "files_scanned": 520,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 2,
+   "findings": []
+  },
+  {
+   "repository": "react/create-react-app",
+   "language": "JavaScript",
+   "stars": 103205,
+   "commit": "6254386531d263688ccfa542d0e628fbc0de0b28",
+   "files_scanned": 510,
+   "act_now": 2,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": [
+    {
+     "urgency": "now",
+     "rule": "javascript.node.rsa-encrypt",
+     "usage": "encryption",
+     "algorithm": "RSA",
+     "path": "packages/react-scripts/config/getHttpsConfig.js",
+     "line": 23,
+     "evidence": "encrypted = crypto.publicEncrypt(cert, Buffer.from('test'));"
+    },
+    {
+     "urgency": "now",
+     "rule": "javascript.node.rsa-encrypt",
+     "usage": "encryption",
+     "algorithm": "RSA",
+     "path": "packages/react-scripts/config/getHttpsConfig.js",
+     "line": 32,
+     "evidence": "crypto.privateDecrypt(key, encrypted);"
+    }
+   ]
+  },
+  {
+   "repository": "tt-a1i/archify",
+   "language": "JavaScript",
+   "stars": 102914,
+   "commit": "3dccf81688933b5a019b2487c806ccf2c54e840b",
+   "files_scanned": 1818,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "mui/material-ui",
+   "language": "JavaScript",
+   "stars": 99438,
+   "commit": "16cbd02486add8ab7b4b85c22460af4a8f7c45a0",
+   "files_scanned": 40439,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "microsoft/Web-Dev-For-Beginners",
+   "language": "JavaScript",
+   "stars": 97231,
+   "commit": "93b9967af14efd43246c713217dad40d7c27c2f5",
+   "files_scanned": 5847,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "louislam/uptime-kuma",
+   "language": "JavaScript",
+   "stars": 95165,
+   "commit": "52ddb413e6c0b5420a39cb769081a6f64148dfb5",
+   "files_scanned": 951,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 8,
+   "findings": []
+  },
+  {
+   "repository": "morluto/rea",
+   "language": "TypeScript",
+   "stars": 488419,
+   "commit": "726fd2d86caf44c7b49aee86f61ef4cd418b1ea4",
+   "files_scanned": 10142,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 1,
+   "findings": []
+  },
+  {
+   "repository": "freeCodeCamp/freeCodeCamp",
+   "language": "TypeScript",
+   "stars": 459906,
+   "commit": "a7621ebfde99f2233d0962ef9370bd6f1b638571",
+   "files_scanned": 20082,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "openclaw/openclaw",
+   "language": "TypeScript",
+   "stars": 395624,
+   "commit": "cb1c66b6be562a368ca67a915c45213d7c3aecec",
+   "files_scanned": 67992,
+   "act_now": 2,
+   "plan": 42,
+   "post_quantum": 0,
+   "in_tests": 85,
+   "findings": [
+    {
+     "urgency": "now",
+     "rule": "javascript.webcrypto.x25519",
+     "usage": "key_exchange",
+     "algorithm": "X25519",
+     "path": "packages/openclaw-id-protocol/src/enrollment/sas.ts",
+     "line": 86,
+     "evidence": "await subtle().deriveBits({ name: \"X25519\", public: peer }, own.privateKey, 256),"
+    },
+    {
+     "urgency": "now",
+     "rule": "javascript.node.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "scripts/perf/web-push-measure.ts",
+     "line": 119,
+     "evidence": "const receiver = crypto.createECDH(\"prime256v1\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "apps/android/app/src/main/java/ai/openclaw/app/gateway/CloudflareAccessJWT.kt",
+     "line": 83,
+     "evidence": "(it[\"alg\"] == null || it.string(\"alg\") == \"RS256\") && (it[\"use\"] == null || it.string(\"use\") == \"sig\")"
+    },
+    {
+     "urgency": "plan",
+     "rule": "java.jca.signature",
+     "usage": "signature",
+     "algorithm": "RSA/ECDSA/EdDSA",
+     "path": "apps/android/app/src/main/java/ai/openclaw/app/gateway/CloudflareAccessJWT.kt",
+     "line": 89,
+     "evidence": "val verifier = Signature.getInstance(\"SHA256withRSA\")"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "apps/android/app/src/main/java/ai/openclaw/app/gateway/CloudflareAccessJWT.kt",
+     "line": 105,
+     "evidence": "header.string(\"alg\") != \"RS256\" || header.string(\"kid\").isEmpty() || header.string(\"kid\").length > 512 ||"
+    },
+    {
+     "urgency": "plan",
+     "rule": "java.jca.signature",
+     "usage": "signature",
+     "algorithm": "RSA/ECDSA/EdDSA",
+     "path": "apps/android/app/src/main/java/ai/openclaw/app/node/DebugHandler.kt",
+     "line": 68,
+     "evidence": "val sig = java.security.Signature.getInstance(\"Ed25519\")"
+    },
+    {
+     "urgency": "plan",
+     "rule": "dependency",
+     "usage": "dependency",
+     "algorithm": "Ed25519",
+     "path": "apps/linux/src-tauri/Cargo.toml",
+     "line": 25,
+     "evidence": "depends on ed25519-dalek"
+    },
+    {
+     "urgency": "plan",
+     "rule": "dependency",
+     "usage": "dependency",
+     "algorithm": "Ed25519",
+     "path": "crates/openclaw-node-host/Cargo.toml",
+     "line": 13,
+     "evidence": "depends on ed25519-dalek"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "extensions/google/plan-oauth.ts",
+     "line": 78,
+     "evidence": "{ typ: \"dpop+jwt\", alg: \"ES256\", jwk: { kty, crv, x, y } },"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ec-generate",
+     "usage": "key_generation",
+     "algorithm": "ECC",
+     "path": "extensions/google/plan-oauth.ts",
+     "line": 256,
+     "evidence": "const { privateKey } = generateKeyPairSync(\"ec\", { namedCurve: \"P-256\" });"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "extensions/mcp-relay/src/state.ts",
+     "line": 133,
+     "evidence": "privateKey: generateKeyPairSync(\"ed25519\")"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "extensions/openai/token-sharing-oauth.runtime.ts",
+     "line": 139,
+     "evidence": "algorithms: [\"RS256\"],"
+    },
+    {
+     "urgency": "plan",
+     "rule": "dependency",
+     "usage": "dependency",
+     "algorithm": "ECC",
+     "path": "extensions/reef/package.json",
+     "line": 8,
+     "evidence": "depends on @noble/curves"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "scripts/gateway-heap-rig.mjs",
+     "line": 364,
+     "evidence": "const { publicKey, privateKey } = generateKeyPairSync(\"ed25519\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "scripts/gh-read.ts",
+     "line": 145,
+     "evidence": "const header = Buffer.from(JSON.stringify({ alg: \"RS256\", typ: \"JWT\" })).toString(\"base64url\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "scripts/lib/android-firebase-distribution.mjs",
+     "line": 206,
+     "evidence": "const unsigned = `${encode({ alg: \"RS256\", typ: \"JWT\" })}.${encode({ iss: credential.client_email, scope: \"https://www.googleapis.com/aut..."
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "scripts/lib/mac-node-worker-proof-state.mjs",
+     "line": 64,
+     "evidence": "const { publicKey, privateKey } = generateKeyPairSync(\"ed25519\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "scripts/perf/approval-replay-burst-measure.ts",
+     "line": 80,
+     "evidence": "const keys = generateKeyPairSync(\"ed25519\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "scripts/perf/browser-playwright-load.ts",
+     "line": 289,
+     "evidence": "const keys = generateKeyPairSync(\"ed25519\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "scripts/perf/chat-metadata-burst-measure.ts",
+     "line": 194,
+     "evidence": "const keys = generateKeyPairSync(\"ed25519\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "scripts/perf/connect-tail-measure.ts",
+     "line": 83,
+     "evidence": "const pair = generateKeyPairSync(\"ed25519\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "scripts/perf/gateway-ui-rpc-measure.ts",
+     "line": 336,
+     "evidence": "const pair = generateKeyPairSync(\"ed25519\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "scripts/perf/idle-gateway-measure.ts",
+     "line": 358,
+     "evidence": "const keys = generateKeyPairSync(\"ed25519\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "scripts/perf/memory-search-status-measure.ts",
+     "line": 307,
+     "evidence": "const pair = generateKeyPairSync(\"ed25519\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "scripts/perf/mention-inbox-measure.ts",
+     "line": 273,
+     "evidence": "const keys = generateKeyPairSync(\"ed25519\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "scripts/perf/node-host-stats-measure.ts",
+     "line": 136,
+     "evidence": "const keys = generateKeyPairSync(\"ed25519\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "scripts/perf/post-restart-burst-measure.ts",
+     "line": 1199,
+     "evidence": "const keys = generateKeyPairSync(\"ed25519\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "scripts/perf/presence-churn-measure.ts",
+     "line": 515,
+     "evidence": "const keys = deviceKeys.get(index) ?? generateKeyPairSync(\"ed25519\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "scripts/perf/presence-churn-measure.ts",
+     "line": 695,
+     "evidence": "deviceKeys.set(index, generateKeyPairSync(\"ed25519\"));"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "scripts/perf/reconnect-read-wave-measure.ts",
+     "line": 562,
+     "evidence": "const pair = generateKeyPairSync(\"ed25519\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "scripts/perf/session-pr-subscriptions-measure.ts",
+     "line": 607,
+     "evidence": "const pair = generateKeyPairSync(\"ed25519\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "scripts/perf/session-reaction-quota-measure.ts",
+     "line": 121,
+     "evidence": "const keys = generateKeyPairSync(\"ed25519\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "scripts/perf/session-roster-churn-measure.ts",
+     "line": 242,
+     "evidence": "const keys = generateKeyPairSync(\"ed25519\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "scripts/perf/sessions-usage-measure.ts",
+     "line": 311,
+     "evidence": "const keys = generateKeyPairSync(\"ed25519\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "scripts/perf/sql-probe-measure.ts",
+     "line": 134,
+     "evidence": "const keys = generateKeyPairSync(\"ed25519\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "scripts/perf/transcript-broadcast-measure.ts",
+     "line": 6054,
+     "evidence": "const nodeKeys = generateKeyPairSync(\"ed25519\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "scripts/perf/workboard-read-measure.ts",
+     "line": 196,
+     "evidence": "const keys = generateKeyPairSync(\"ed25519\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "src/agents/github-app-identity.ts",
+     "line": 92,
+     "evidence": "const unsigned = `${encode({ alg: \"RS256\", typ: \"JWT\" })}.${encode({ iss: String(appId), iat: seconds - 60, exp: seconds + 540 })}`;"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "src/gateway/cloudflare-access-jwt.ts",
+     "line": 168,
+     "evidence": "if (!header || !payload || header.alg !== \"RS256\" || typeof header.kid !== \"string\") {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "src/infra/device-identity-material.ts",
+     "line": 64,
+     "evidence": "const { publicKey, privateKey } = crypto.generateKeyPairSync(\"ed25519\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "src/infra/push-apns.ts",
+     "line": 72,
+     "evidence": "const header = toBase64UrlJson({ alg: \"ES256\", kid: auth.keyId, typ: \"JWT\" });"
+    },
+    {
+     "urgency": "plan",
+     "rule": "dependency",
+     "usage": "dependency",
+     "algorithm": "Ed25519",
+     "path": "ui/package.json",
+     "line": 22,
+     "evidence": "depends on @noble/ed25519"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.webcrypto.ed25519",
+     "usage": "signature",
+     "algorithm": "Ed25519",
+     "path": "ui/src/lib/nodes/device-signing.runtime.ts",
+     "line": 22,
+     "evidence": "{ name: \"Ed25519\" },"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.webcrypto.ed25519",
+     "usage": "signature",
+     "algorithm": "Ed25519",
+     "path": "ui/src/lib/nodes/device-signing.runtime.ts",
+     "line": 29,
+     "evidence": "return new Uint8Array(await subtle.sign({ name: \"Ed25519\" }, await signingKey.key, message));"
+    }
+   ]
+  },
+  {
+   "repository": "nilbuild/developer-roadmap",
+   "language": "TypeScript",
+   "stars": 373277,
+   "commit": "802236eb0511d2f82a4da031e8df6acf21bc722e",
+   "files_scanned": 11480,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "deepseek-ai/deepseek-harness",
+   "language": "TypeScript",
+   "stars": 290581,
+   "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+   "files_scanned": 24092,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 1,
+   "findings": []
+  },
+  {
+   "repository": "anomalyco/opencode",
+   "language": "TypeScript",
+   "stars": 230866,
+   "commit": "6e2ed79282809a266a5e6f2a80a6e1dde243a67c",
+   "files_scanned": 14508,
+   "act_now": 1,
+   "plan": 5,
+   "post_quantum": 0,
+   "in_tests": 25,
+   "findings": [
+    {
+     "urgency": "now",
+     "rule": "javascript.node.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "packages/core/src/push/crypto.ts",
+     "line": 28,
+     "evidence": "const server = createECDH(\"prime256v1\")"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.webcrypto.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "packages/core/src/oauth/dpop.ts",
+     "line": 8,
+     "evidence": "const algorithm = { name: \"ECDSA\", namedCurve: \"P-256\" } as const"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "packages/core/src/oauth/dpop.ts",
+     "line": 43,
+     "evidence": "const signing = `${encode({ typ: \"dpop+jwt\", alg: \"ES256\", jwk })}.${encode(claims)}`"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.webcrypto.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "packages/core/src/oauth/dpop.ts",
+     "line": 46,
+     "evidence": "{ name: \"ECDSA\", hash: \"SHA-256\" },"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/core/src/plugin/provider/chatgpt.ts",
+     "line": 463,
+     "evidence": "algorithms: [\"RS256\"],"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ec-generate",
+     "usage": "key_generation",
+     "algorithm": "ECC",
+     "path": "packages/gui-plugins/src/browser/profile/index.ts",
+     "line": 577,
+     "evidence": "generateKeyPairSync(\"ec\", { namedCurve: \"prime256v1\" }).publicKey.export({ format: \"der\", type: \"spki\" })"
+    }
+   ]
+  },
+  {
+   "repository": "firecrawl/firecrawl",
+   "language": "TypeScript",
+   "stars": 216158,
+   "commit": "dcff96984f9784971f61b99c3e39064e890ed80a",
+   "files_scanned": 1508,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 2,
+   "findings": []
+  },
+  {
+   "repository": "n8n-io/n8n",
+   "language": "TypeScript",
+   "stars": 213029,
+   "commit": "af2a2d17caec9785cfc3bf76458e09ed98d464a1",
+   "files_scanned": 37491,
+   "act_now": 2,
+   "plan": 65,
+   "post_quantum": 0,
+   "in_tests": 234,
+   "findings": [
+    {
+     "urgency": "now",
+     "rule": "javascript.node.rsa-encrypt",
+     "usage": "encryption",
+     "algorithm": "RSA",
+     "path": "packages/nodes-base/nodes/Crypto/v2/CryptoV2.node.ts",
+     "line": 750,
+     "evidence": "const encrypted = publicEncrypt("
+    },
+    {
+     "urgency": "now",
+     "rule": "javascript.node.rsa-encrypt",
+     "usage": "encryption",
+     "algorithm": "RSA",
+     "path": "packages/nodes-base/nodes/Crypto/v2/CryptoV2.node.ts",
+     "line": 815,
+     "evidence": "const decrypted = privateDecrypt("
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/@n8n/inbound-auth/src/trusted-source-config.ts",
+     "line": 10,
+     "evidence": "'RS256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/@n8n/inbound-auth/src/trusted-source-config.ts",
+     "line": 11,
+     "evidence": "'RS384',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/@n8n/inbound-auth/src/trusted-source-config.ts",
+     "line": 12,
+     "evidence": "'RS512',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "packages/@n8n/inbound-auth/src/trusted-source-config.ts",
+     "line": 13,
+     "evidence": "'ES256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "packages/@n8n/inbound-auth/src/trusted-source-config.ts",
+     "line": 14,
+     "evidence": "'ES384',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "packages/@n8n/inbound-auth/src/trusted-source-config.ts",
+     "line": 15,
+     "evidence": "'ES512',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/@n8n/inbound-auth/src/trusted-source-config.ts",
+     "line": 16,
+     "evidence": "'PS256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/@n8n/inbound-auth/src/trusted-source-config.ts",
+     "line": 17,
+     "evidence": "'PS384',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/@n8n/inbound-auth/src/trusted-source-config.ts",
+     "line": 18,
+     "evidence": "'PS512',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/@n8n/utils/src/client-assertion.ts",
+     "line": 46,
+     "evidence": "const header = { alg: 'RS256', typ: 'JWT', x5t: certificateThumbprint(options.certificate) };"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "packages/cli/src/modules/oauth-server/oauth-signing-key.constants.ts",
+     "line": 6,
+     "evidence": "export const OAUTH_SIGNING_ALGORITHM = 'ES256';"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "packages/cli/src/modules/promotions.ee/promotions-git.utils.ts",
+     "line": 76,
+     "evidence": "? generateKeyPairSync('ed25519', {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.rsa-generate",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "packages/cli/src/modules/promotions.ee/promotions-git.utils.ts",
+     "line": 80,
+     "evidence": ": generateKeyPairSync('rsa', {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "packages/cli/src/modules/token-exchange/services/jwks-resolver.ts",
+     "line": 72,
+     "evidence": "'P-256': 'ES256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "packages/cli/src/modules/token-exchange/services/jwks-resolver.ts",
+     "line": 73,
+     "evidence": "'P-384': 'ES384',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "packages/cli/src/modules/token-exchange/services/jwks-resolver.ts",
+     "line": 74,
+     "evidence": "'P-521': 'ES512',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/cli/src/modules/token-exchange/services/jwks-resolver.ts",
+     "line": 84,
+     "evidence": "return 'RS256';"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/credentials/GithubAppApi.credentials.ts",
+     "line": 79,
+     "evidence": "{ algorithm: 'RS256' },"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/credentials/GoogleApi.credentials.ts",
+     "line": 148,
+     "evidence": "algorithm: 'RS256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/credentials/GoogleApi.credentials.ts",
+     "line": 151,
+     "evidence": "alg: 'RS256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/credentials/JwtAuth.credentials.ts",
+     "line": 17,
+     "evidence": "name: 'RS256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/credentials/JwtAuth.credentials.ts",
+     "line": 18,
+     "evidence": "value: 'RS256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/credentials/JwtAuth.credentials.ts",
+     "line": 21,
+     "evidence": "name: 'RS384',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/credentials/JwtAuth.credentials.ts",
+     "line": 22,
+     "evidence": "value: 'RS384',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/credentials/JwtAuth.credentials.ts",
+     "line": 25,
+     "evidence": "name: 'RS512',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/credentials/JwtAuth.credentials.ts",
+     "line": 26,
+     "evidence": "value: 'RS512',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "packages/nodes-base/credentials/JwtAuth.credentials.ts",
+     "line": 29,
+     "evidence": "name: 'ES256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "packages/nodes-base/credentials/JwtAuth.credentials.ts",
+     "line": 30,
+     "evidence": "value: 'ES256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "packages/nodes-base/credentials/JwtAuth.credentials.ts",
+     "line": 33,
+     "evidence": "name: 'ES384',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "packages/nodes-base/credentials/JwtAuth.credentials.ts",
+     "line": 34,
+     "evidence": "value: 'ES384',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "packages/nodes-base/credentials/JwtAuth.credentials.ts",
+     "line": 37,
+     "evidence": "name: 'ES512',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "packages/nodes-base/credentials/JwtAuth.credentials.ts",
+     "line": 38,
+     "evidence": "value: 'ES512',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/credentials/JwtAuth.credentials.ts",
+     "line": 41,
+     "evidence": "name: 'PS256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/credentials/JwtAuth.credentials.ts",
+     "line": 42,
+     "evidence": "value: 'PS256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/credentials/JwtAuth.credentials.ts",
+     "line": 45,
+     "evidence": "name: 'PS384',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/credentials/JwtAuth.credentials.ts",
+     "line": 46,
+     "evidence": "value: 'PS384',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/credentials/JwtAuth.credentials.ts",
+     "line": 49,
+     "evidence": "name: 'PS512',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/credentials/JwtAuth.credentials.ts",
+     "line": 50,
+     "evidence": "value: 'PS512',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/credentials/SalesforceJwtApi.credentials.ts",
+     "line": 111,
+     "evidence": "algorithm: 'RS256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/credentials/SalesforceJwtApi.credentials.ts",
+     "line": 113,
+     "evidence": "alg: 'RS256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/nodes/Google/Chat/GoogleChat.node.ts",
+     "line": 214,
+     "evidence": "algorithm: 'RS256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/nodes/Google/Chat/GoogleChat.node.ts",
+     "line": 217,
+     "evidence": "alg: 'RS256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/nodes/Google/GenericFunctions.ts",
+     "line": 99,
+     "evidence": "algorithm: 'RS256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/nodes/Google/GenericFunctions.ts",
+     "line": 102,
+     "evidence": "alg: 'RS256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "packages/nodes-base/nodes/Jwt/Jwt.node.ts",
+     "line": 301,
+     "evidence": "name: 'ES256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "packages/nodes-base/nodes/Jwt/Jwt.node.ts",
+     "line": 302,
+     "evidence": "value: 'ES256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "packages/nodes-base/nodes/Jwt/Jwt.node.ts",
+     "line": 305,
+     "evidence": "name: 'ES384',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "packages/nodes-base/nodes/Jwt/Jwt.node.ts",
+     "line": 306,
+     "evidence": "value: 'ES384',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "packages/nodes-base/nodes/Jwt/Jwt.node.ts",
+     "line": 309,
+     "evidence": "name: 'ES512',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "packages/nodes-base/nodes/Jwt/Jwt.node.ts",
+     "line": 310,
+     "evidence": "value: 'ES512',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/nodes/Jwt/Jwt.node.ts",
+     "line": 325,
+     "evidence": "name: 'PS256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/nodes/Jwt/Jwt.node.ts",
+     "line": 326,
+     "evidence": "value: 'PS256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/nodes/Jwt/Jwt.node.ts",
+     "line": 329,
+     "evidence": "name: 'PS384',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/nodes/Jwt/Jwt.node.ts",
+     "line": 330,
+     "evidence": "value: 'PS384',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/nodes/Jwt/Jwt.node.ts",
+     "line": 333,
+     "evidence": "name: 'PS512',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/nodes/Jwt/Jwt.node.ts",
+     "line": 334,
+     "evidence": "value: 'PS512',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/nodes/Jwt/Jwt.node.ts",
+     "line": 337,
+     "evidence": "name: 'RS256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/nodes/Jwt/Jwt.node.ts",
+     "line": 338,
+     "evidence": "value: 'RS256',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/nodes/Jwt/Jwt.node.ts",
+     "line": 341,
+     "evidence": "name: 'RS384',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/nodes/Jwt/Jwt.node.ts",
+     "line": 342,
+     "evidence": "value: 'RS384',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/nodes/Jwt/Jwt.node.ts",
+     "line": 345,
+     "evidence": "name: 'RS512',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "packages/nodes-base/nodes/Jwt/Jwt.node.ts",
+     "line": 346,
+     "evidence": "value: 'RS512',"
+    },
+    {
+     "urgency": "plan",
+     "rule": "key.public",
+     "usage": "stored_key",
+     "algorithm": "RSA-2048",
+     "path": "packages/nodes-base/nodes/Wise/GenericFunctions.ts",
+     "line": 172,
+     "evidence": "public key"
+    },
+    {
+     "urgency": "plan",
+     "rule": "key.public",
+     "usage": "stored_key",
+     "algorithm": "RSA-2048",
+     "path": "packages/nodes-base/nodes/Wise/GenericFunctions.ts",
+     "line": 183,
+     "evidence": "public key"
+    },
+    {
+     "urgency": "plan",
+     "rule": "key.public",
+     "usage": "stored_key",
+     "algorithm": "ECDSA P-256",
+     "path": "security/keys/dhi.pub",
+     "line": 1,
+     "evidence": "public key"
+    }
+   ]
+  },
+  {
+   "repository": "vuejs/vue",
+   "language": "TypeScript",
+   "stars": 212201,
+   "commit": "9e88707940088cb1f4cd7dd210c9168a50dc347c",
+   "files_scanned": 505,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "microsoft/vscode",
+   "language": "TypeScript",
+   "stars": 195724,
+   "commit": "aa56c9e864db04488fbe41b00b75251be83bd094",
+   "files_scanned": 21306,
+   "act_now": 0,
+   "plan": 4,
+   "post_quantum": 0,
+   "in_tests": 8,
+   "findings": [
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "src/vs/platform/agentHost/node/missionControl/missionControlControl.ts",
+     "line": 25,
+     "evidence": "readonly alg: 'ES256';"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "src/vs/platform/agentHost/node/missionControl/missionControlControl.ts",
+     "line": 67,
+     "evidence": "|| key.kty !== 'EC' || key.crv !== 'P-256' || key.alg !== 'ES256' || key.use !== 'sig' || hasKey(key, { d: true }))) {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "src/vs/platform/agentHost/node/missionControl/missionControlControl.ts",
+     "line": 113,
+     "evidence": "if (header.alg !== 'ES256' || header.typ !== 'JWT' || !key || key.kty !== 'EC' || key.crv !== 'P-256' || key.alg !== 'ES256' || key.use !..."
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ec-generate",
+     "usage": "key_generation",
+     "algorithm": "ECC",
+     "path": "src/vs/platform/tunnel/node/selfSignedCert.ts",
+     "line": 39,
+     "evidence": "const { privateKey, publicKey } = crypto.generateKeyPairSync('ec', {"
+    }
+   ]
+  },
+  {
+   "repository": "clash-verge-rev/clash-verge-rev",
+   "language": "TypeScript",
+   "stars": 162295,
+   "commit": "447ce3ccfb1fd3c415d51de6ed38c43c71fc5a74",
+   "files_scanned": 765,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "anthropics/claude-code",
+   "language": "TypeScript",
+   "stars": 158003,
+   "commit": "d0f20d0b76d8bf6deb20e466812da7cc7190ab27",
+   "files_scanned": 3449,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "stablyai/orca",
+   "language": "TypeScript",
+   "stars": 154045,
+   "commit": "e1015d8b6bc73168c585c833110a4cbe2dcc2a6b",
+   "files_scanned": 39477,
+   "act_now": 2,
+   "plan": 25,
+   "post_quantum": 0,
+   "in_tests": 41,
+   "findings": [
+    {
+     "urgency": "now",
+     "rule": "javascript.node.x-generate",
+     "usage": "key_exchange",
+     "algorithm": "X25519/X448",
+     "path": "cloud/packages/connector-contract/src/connect-login-seal.ts",
+     "line": 55,
+     "evidence": "const pair = generateKeyPairSync('x25519')"
+    },
+    {
+     "urgency": "now",
+     "rule": "javascript.node.x-generate",
+     "usage": "key_exchange",
+     "algorithm": "X25519/X448",
+     "path": "cloud/packages/connector-contract/src/connect-login-seal.ts",
+     "line": 64,
+     "evidence": "const ephemeral = generateKeyPairSync('x25519')"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "cloud/apps/connector-wake/spike/run-spike.ts",
+     "line": 25,
+     "evidence": "const { publicKey, privateKey } = await generateKeyPair('ES256', { extractable: true })"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "cloud/apps/connector-wake/spike/run-spike.ts",
+     "line": 27,
+     "evidence": "privateJwk: { ...(await exportJWK(privateKey)), kid: 'spike', alg: 'ES256' },"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "cloud/apps/connector-wake/spike/run-spike.ts",
+     "line": 28,
+     "evidence": "publicJwk: { ...(await exportJWK(publicKey)), kid: 'spike', alg: 'ES256', use: 'sig' },"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "cloud/apps/connector-wake/spike/run-spike.ts",
+     "line": 133,
+     "evidence": "const key = (await importJWK(keys.privateJwk, 'ES256')) as SigningKey"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "cloud/apps/connector-wake/src/jwt.ts",
+     "line": 64,
+     "evidence": "algorithms: ['ES256'],"
+    },
+    {
+     "urgency": "plan",
+     "rule": "dependency",
+     "usage": "dependency",
+     "algorithm": "X25519/Ed25519",
+     "path": "cloud/apps/push/package.json",
+     "line": 23,
+     "evidence": "depends on tweetnacl"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "cloud/apps/push/src/providers/apns/apns-authentication-token.ts",
+     "line": 27,
+     "evidence": "const header = base64UrlJson({ alg: 'ES256', kid: this.credentials.keyId })"
+    },
+    {
+     "urgency": "plan",
+     "rule": "dependency",
+     "usage": "dependency",
+     "algorithm": "X25519/Ed25519",
+     "path": "cloud/apps/relay-edge/package.json",
+     "line": 22,
+     "evidence": "depends on tweetnacl"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "cloud/apps/relay-edge/spike/lib.ts",
+     "line": 50,
+     "evidence": "const { publicKey, privateKey } = await generateKeyPair('ES256', { extractable: true })"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "cloud/apps/relay-edge/spike/lib.ts",
+     "line": 53,
+     "evidence": "privateJwk: { ...(await exportJWK(privateKey)), kid: 'spike', alg: 'ES256' },"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "cloud/apps/relay-edge/spike/lib.ts",
+     "line": 54,
+     "evidence": "publicJwk: { ...(await exportJWK(publicKey)), kid: 'spike', alg: 'ES256', use: 'sig' },"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "cloud/apps/relay-edge/spike/lib.ts",
+     "line": 66,
+     "evidence": "const key = await importJWK(keys.privateJwk, 'ES256')"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "cloud/apps/relay-edge/spike/lib.ts",
+     "line": 68,
+     "evidence": ".setProtectedHeader({ alg: 'ES256', kid: 'spike' })"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "cloud/apps/relay-edge/spike/run-all.ts",
+     "line": 18,
+     "evidence": "const { publicKey, privateKey } = await generateKeyPair('ES256', { extractable: true })"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "cloud/apps/relay-edge/spike/run-all.ts",
+     "line": 19,
+     "evidence": "const jwk = { ...(await exportJWK(publicKey)), kid: 'spike', alg: 'ES256', use: 'sig' }"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "cloud/apps/relay-edge/spike/run-all.ts",
+     "line": 45,
+     "evidence": ".setProtectedHeader({ alg: 'ES256', kid: 'spike' })"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "cloud/apps/relay-edge/src/jwt.ts",
+     "line": 45,
+     "evidence": "algorithms: ['ES256'],"
+    },
+    {
+     "urgency": "plan",
+     "rule": "dependency",
+     "usage": "dependency",
+     "algorithm": "X25519/Ed25519",
+     "path": "cloud/apps/relay/package.json",
+     "line": 24,
+     "evidence": "depends on tweetnacl"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "cloud/apps/relay/src/authentication/admin-token-verifier.ts",
+     "line": 68,
+     "evidence": "algorithms: ['RS256']"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "cloud/apps/relay/src/authentication/admin-token-verifier.ts",
+     "line": 88,
+     "evidence": "algorithms: ['RS256']"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "cloud/apps/relay/src/authentication/relay-token-verifier.ts",
+     "line": 26,
+     "evidence": "algorithms: ['ES256']"
+    },
+    {
+     "urgency": "plan",
+     "rule": "dependency",
+     "usage": "dependency",
+     "algorithm": "X25519/Ed25519",
+     "path": "mobile/package.json",
+     "line": 82,
+     "evidence": "depends on tweetnacl"
+    },
+    {
+     "urgency": "plan",
+     "rule": "dependency",
+     "usage": "dependency",
+     "algorithm": "X25519/Ed25519",
+     "path": "package.json",
+     "line": 254,
+     "evidence": "depends on tweetnacl"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.node.ed-generate",
+     "usage": "signature",
+     "algorithm": "EdDSA",
+     "path": "src/main/connector-cloud/connector-host-key.ts",
+     "line": 101,
+     "evidence": "const { privateKey } = generateKeyPairSync('ed25519')"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.webcrypto.ed25519",
+     "usage": "signature",
+     "algorithm": "Ed25519",
+     "path": "src/renderer/src/web/runtime/security/web-device-key.ts",
+     "line": 20,
+     "evidence": "const ED25519 = { name: 'Ed25519' }"
+    }
+   ]
+  },
+  {
+   "repository": "iptv-org/iptv",
+   "language": "TypeScript",
+   "stars": 145623,
+   "commit": "44dae3ade3e15ab117cad23f5cf4cb0c47ac75dc",
+   "files_scanned": 576,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "yangshun/tech-interview-handbook",
+   "language": "TypeScript",
+   "stars": 143858,
+   "commit": "e1d28e8886c0b6ff3e50da991ce0e895134ddc59",
+   "files_scanned": 512,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "garrytan/gstack",
+   "language": "TypeScript",
+   "stars": 143374,
+   "commit": "3acc02fe3f55a3af0ce6a07043e43709f893f4aa",
+   "files_scanned": 5395,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "excalidraw/excalidraw",
+   "language": "TypeScript",
+   "stars": 136854,
+   "commit": "548eff0c3dedbee7a1839f66940098e65d9446a2",
+   "files_scanned": 1110,
+   "act_now": 0,
+   "plan": 1,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": [
+    {
+     "urgency": "plan",
+     "rule": "javascript.webcrypto.rsa-sign",
+     "usage": "signature",
+     "algorithm": "RSA",
+     "path": "excalidraw-app/ExcalidrawPlusIframeExport.tsx",
+     "line": 124,
+     "evidence": "{ name: \"RSASSA-PKCS1-v1_5\", hash: \"SHA-256\" },"
+    }
+   ]
+  },
+  {
+   "repository": "shadcn-ui/ui",
+   "language": "TypeScript",
+   "stars": 129897,
+   "commit": "4057453399be6b9737a1645da46a78acc415c93a",
+   "files_scanned": 6368,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "earendil-works/pi",
+   "language": "TypeScript",
+   "stars": 125467,
+   "commit": "647b873adc4a744148df2f1970decaa2459dd32c",
+   "files_scanned": 6691,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 2,
+   "findings": []
+  },
+  {
+   "repository": "TauricResearch/TradingAgents",
+   "language": "TypeScript",
+   "stars": 124599,
+   "commit": "121265d18d467ac717f7af99cb0d669c15d2e73c",
+   "files_scanned": 233,
+   "act_now": 0,
+   "plan": 1,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": [
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "src/models/chatgpt-auth.ts",
+     "line": 467,
+     "evidence": "if (header.alg !== \"RS256\" || !jwk) throw unverified;"
+    }
+   ]
+  },
+  {
+   "repository": "avelino/awesome-go",
+   "language": "Go",
+   "stars": 197389,
+   "commit": "17b531b332cb4aad1c4d59fd0d92b077b9796e0f",
+   "files_scanned": 55,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "ollama/ollama",
+   "language": "Go",
+   "stars": 189009,
+   "commit": "641fe1b18fbf6187c1ad88c72637747ed91c0c01",
+   "files_scanned": 1704,
+   "act_now": 0,
+   "plan": 1,
+   "post_quantum": 0,
+   "in_tests": 1,
+   "findings": [
+    {
+     "urgency": "plan",
+     "rule": "go.ed25519",
+     "usage": "signature",
+     "algorithm": "Ed25519",
+     "path": "cmd/cmd.go",
+     "line": 2344,
+     "evidence": "cryptoPublicKey, cryptoPrivateKey, err := ed25519.GenerateKey(rand.Reader)"
+    }
+   ]
+  },
+  {
+   "repository": "golang/go",
+   "language": "Go",
+   "stars": 139738,
+   "commit": "19e48c05b8b99cf72c19e2f83e26f2fe3b65a9c8",
+   "files_scanned": 15027,
+   "act_now": 24,
+   "plan": 69,
+   "post_quantum": 28,
+   "in_tests": 831,
+   "findings": [
+    {
+     "urgency": "now",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/ecdh/nist.go",
+     "line": 173,
+     "evidence": "subtle.WithDataIndependentTiming(func() { priv, err = ecdh.GenerateKey(ecdh.P256(), r) })"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/ecdh/nist.go",
+     "line": 179,
+     "evidence": "subtle.WithDataIndependentTiming(func() { priv, err = ecdh.NewPrivateKey(ecdh.P256(), b) })"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/ecdh/nist.go",
+     "line": 183,
+     "evidence": "return ecdh.NewPublicKey(ecdh.P256(), publicKey)"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/ecdh/nist.go",
+     "line": 186,
+     "evidence": "subtle.WithDataIndependentTiming(func() { sharedSecret, err = ecdh.ECDH(ecdh.P256(), priv, pub) })"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/ecdh/nist.go",
+     "line": 203,
+     "evidence": "subtle.WithDataIndependentTiming(func() { priv, err = ecdh.GenerateKey(ecdh.P384(), r) })"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/ecdh/nist.go",
+     "line": 209,
+     "evidence": "subtle.WithDataIndependentTiming(func() { priv, err = ecdh.NewPrivateKey(ecdh.P384(), b) })"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/ecdh/nist.go",
+     "line": 213,
+     "evidence": "return ecdh.NewPublicKey(ecdh.P384(), publicKey)"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/ecdh/nist.go",
+     "line": 216,
+     "evidence": "subtle.WithDataIndependentTiming(func() { sharedSecret, err = ecdh.ECDH(ecdh.P384(), priv, pub) })"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/ecdh/nist.go",
+     "line": 233,
+     "evidence": "subtle.WithDataIndependentTiming(func() { priv, err = ecdh.GenerateKey(ecdh.P521(), r) })"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/ecdh/nist.go",
+     "line": 239,
+     "evidence": "subtle.WithDataIndependentTiming(func() { priv, err = ecdh.NewPrivateKey(ecdh.P521(), b) })"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/ecdh/nist.go",
+     "line": 243,
+     "evidence": "return ecdh.NewPublicKey(ecdh.P521(), publicKey)"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/ecdh/nist.go",
+     "line": 246,
+     "evidence": "subtle.WithDataIndependentTiming(func() { sharedSecret, err = ecdh.ECDH(ecdh.P521(), priv, pub) })"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/ecdsa/ecdsa.go",
+     "line": 201,
+     "evidence": "return ecdh.P256()"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/ecdsa/ecdsa.go",
+     "line": 203,
+     "evidence": "return ecdh.P384()"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/ecdsa/ecdsa.go",
+     "line": 205,
+     "evidence": "return ecdh.P521()"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.rsa.encrypt",
+     "usage": "encryption",
+     "algorithm": "RSA",
+     "path": "src/crypto/rsa/fips.go",
+     "line": 270,
+     "evidence": "subtle.WithDataIndependentTiming(func() { ciphertext, err = fipsError2(rsa.EncryptOAEP(hash, mgfHash, random, k, msg, label)) })"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.rsa.encrypt",
+     "usage": "encryption",
+     "algorithm": "RSA",
+     "path": "src/crypto/rsa/fips.go",
+     "line": 329,
+     "evidence": "subtle.WithDataIndependentTiming(func() { plaintext, err = fipsError2(rsa.DecryptOAEP(hash, mgfHash, k, ciphertext, label)) })"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/tls/ech.go",
+     "line": 708,
+     "evidence": "curve := ecdh.X25519()"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/tls/ech.go",
+     "line": 710,
+     "evidence": "curve = ecdh.P256()"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.rsa.encrypt",
+     "usage": "encryption",
+     "algorithm": "RSA",
+     "path": "src/crypto/tls/key_agreement.go",
+     "line": 95,
+     "evidence": "encrypted, err := rsa.EncryptPKCS1v15(config.rand(), rsaKey, preMasterSecret)"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/tls/key_agreement.go",
+     "line": 397,
+     "evidence": "return ecdh.X25519(), true"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/tls/key_agreement.go",
+     "line": 399,
+     "evidence": "return ecdh.P256(), true"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/tls/key_agreement.go",
+     "line": 401,
+     "evidence": "return ecdh.P384(), true"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/tls/key_agreement.go",
+     "line": 403,
+     "evidence": "return ecdh.P521(), true"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "src/crypto/ecdsa/ecdsa.go",
+     "line": 385,
+     "evidence": "privkey, err = ecdsa.GenerateKey(c, r)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "src/crypto/ecdsa/ecdsa.go",
+     "line": 448,
+     "evidence": "sig, err = ecdsa.Sign(c, sha512.New, k, r, hash)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "src/crypto/ecdsa/ecdsa.go",
+     "line": 566,
+     "evidence": "if err := ecdsa.Verify(c, k, hash, &ecdsa.Signature{R: r, S: s}); err != nil {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ed25519",
+     "usage": "signature",
+     "algorithm": "Ed25519",
+     "path": "src/crypto/ed25519/ed25519.go",
+     "line": 129,
+     "evidence": "signature, err = ed25519.Sign(k, message), nil"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ed25519",
+     "usage": "signature",
+     "algorithm": "Ed25519",
+     "path": "src/crypto/ed25519/ed25519.go",
+     "line": 187,
+     "evidence": "k, err = ed25519.GenerateKey()"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ed25519",
+     "usage": "signature",
+     "algorithm": "Ed25519",
+     "path": "src/crypto/ed25519/ed25519.go",
+     "line": 265,
+     "evidence": "sig := ed25519.Sign(k, message)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ed25519",
+     "usage": "signature",
+     "algorithm": "Ed25519",
+     "path": "src/crypto/ed25519/ed25519.go",
+     "line": 307,
+     "evidence": "return ed25519.Verify(k, message, sig)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/hpke/kem.go",
+     "line": 49,
+     "evidence": "return DHKEM(ecdh.P256()), nil"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/hpke/kem.go",
+     "line": 51,
+     "evidence": "return DHKEM(ecdh.P384()), nil"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/hpke/kem.go",
+     "line": 53,
+     "evidence": "return DHKEM(ecdh.P521()), nil"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/hpke/kem.go",
+     "line": 55,
+     "evidence": "return DHKEM(ecdh.X25519()), nil"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/hpke/kem.go",
+     "line": 134,
+     "evidence": "var dhKEMP256 = &dhKEM{HKDFSHA256(), 0x0010, ecdh.P256(), 32, 32, 65}"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/hpke/kem.go",
+     "line": 135,
+     "evidence": "var dhKEMP384 = &dhKEM{HKDFSHA384(), 0x0011, ecdh.P384(), 48, 48, 97}"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/hpke/kem.go",
+     "line": 136,
+     "evidence": "var dhKEMP521 = &dhKEM{HKDFSHA512(), 0x0012, ecdh.P521(), 64, 66, 133}"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/hpke/kem.go",
+     "line": 137,
+     "evidence": "var dhKEMX25519 = &dhKEM{HKDFSHA256(), 0x0020, ecdh.X25519(), 32, 32, 32}"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/hpke/kem.go",
+     "line": 149,
+     "evidence": "case ecdh.P256():"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/hpke/kem.go",
+     "line": 151,
+     "evidence": "case ecdh.P384():"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/hpke/kem.go",
+     "line": 153,
+     "evidence": "case ecdh.P521():"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/hpke/kem.go",
+     "line": 155,
+     "evidence": "case ecdh.X25519():"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/hpke/pq.go",
+     "line": 25,
+     "evidence": "curve: ecdh.X25519(),"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/hpke/pq.go",
+     "line": 49,
+     "evidence": "curve: ecdh.P256(),"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/hpke/pq.go",
+     "line": 72,
+     "evidence": "curve: ecdh.P384(),"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/hpke/pq.go",
+     "line": 145,
+     "evidence": "case ecdh.X25519():"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/hpke/pq.go",
+     "line": 150,
+     "evidence": "case ecdh.P256():"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/hpke/pq.go",
+     "line": 155,
+     "evidence": "case ecdh.P384():"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/hpke/pq.go",
+     "line": 286,
+     "evidence": "case ecdh.X25519():"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/hpke/pq.go",
+     "line": 291,
+     "evidence": "case ecdh.P256():"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/hpke/pq.go",
+     "line": 296,
+     "evidence": "case ecdh.P384():"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.sign",
+     "usage": "signature",
+     "algorithm": "RSA",
+     "path": "src/crypto/rsa/fips.go",
+     "line": 127,
+     "evidence": "subtle.WithDataIndependentTiming(func() { sig, err = fipsError2(rsa.SignPSS(random, k, h, digest, saltLength)) })"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.sign",
+     "usage": "signature",
+     "algorithm": "RSA",
+     "path": "src/crypto/rsa/fips.go",
+     "line": 179,
+     "evidence": "return fipsError(rsa.VerifyPSS(k, h, digest, sig))"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.sign",
+     "usage": "signature",
+     "algorithm": "RSA",
+     "path": "src/crypto/rsa/fips.go",
+     "line": 380,
+     "evidence": "subtle.WithDataIndependentTiming(func() { sig, err = fipsError2(rsa.SignPKCS1v15(k, hashName, hashed)) })"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.sign",
+     "usage": "signature",
+     "algorithm": "RSA",
+     "path": "src/crypto/rsa/fips.go",
+     "line": 429,
+     "evidence": "return fipsError(rsa.VerifyPKCS1v15(k, hashName, hashed, sig))"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.generate",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "src/crypto/rsa/rsa.go",
+     "line": 371,
+     "evidence": "k, err := rsa.GenerateKey(random, bits)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.generate",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "src/crypto/rsa/rsa.go",
+     "line": 384,
+     "evidence": "k, err = rsa.GenerateKey(random, bits)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "src/crypto/tls/auth.go",
+     "line": 38,
+     "evidence": "if !ecdsa.VerifyASN1(pubKey, signed, sig) {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ed25519",
+     "usage": "signature",
+     "algorithm": "Ed25519",
+     "path": "src/crypto/tls/auth.go",
+     "line": 46,
+     "evidence": "if !ed25519.Verify(pubKey, signed, sig) {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.sign",
+     "usage": "signature",
+     "algorithm": "RSA",
+     "path": "src/crypto/tls/auth.go",
+     "line": 62,
+     "evidence": "if err := rsa.VerifyPKCS1v15(pubKey, hashFunc, signed, sig); err != nil {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.sign",
+     "usage": "signature",
+     "algorithm": "RSA",
+     "path": "src/crypto/tls/auth.go",
+     "line": 71,
+     "evidence": "if err := rsa.VerifyPSS(pubKey, hashFunc, signed, sig, signOpts); err != nil {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "src/crypto/tls/auth.go",
+     "line": 89,
+     "evidence": "if !ecdsa.VerifyASN1(pubKey, hashed, sig) {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.sign",
+     "usage": "signature",
+     "algorithm": "RSA",
+     "path": "src/crypto/tls/auth.go",
+     "line": 97,
+     "evidence": "if err := rsa.VerifyPKCS1v15(pubKey, hashFunc, hashed, sig); err != nil {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ed25519",
+     "usage": "signature",
+     "algorithm": "Ed25519",
+     "path": "src/crypto/tls/generate_cert.go",
+     "line": 69,
+     "evidence": "_, priv, err = ed25519.GenerateKey(rand.Reader)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.generate",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "src/crypto/tls/generate_cert.go",
+     "line": 73,
+     "evidence": "priv, err = rsa.GenerateKey(rand.Reader, *rsaBits)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "src/crypto/tls/generate_cert.go",
+     "line": 76,
+     "evidence": "priv, err = ecdsa.GenerateKey(elliptic.P224(), rand.Reader)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "src/crypto/tls/generate_cert.go",
+     "line": 78,
+     "evidence": "priv, err = ecdsa.GenerateKey(elliptic.P256(), rand.Reader)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "src/crypto/tls/generate_cert.go",
+     "line": 80,
+     "evidence": "priv, err = ecdsa.GenerateKey(elliptic.P384(), rand.Reader)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "src/crypto/tls/generate_cert.go",
+     "line": 82,
+     "evidence": "priv, err = ecdsa.GenerateKey(elliptic.P521(), rand.Reader)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/tls/key_schedule.go",
+     "line": 107,
+     "evidence": "return &ecdhKeyExchange{id, ecdh.X25519()}, nil"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/tls/key_schedule.go",
+     "line": 109,
+     "evidence": "return &ecdhKeyExchange{id, ecdh.P256()}, nil"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/tls/key_schedule.go",
+     "line": 111,
+     "evidence": "return &ecdhKeyExchange{id, ecdh.P384()}, nil"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/tls/key_schedule.go",
+     "line": 113,
+     "evidence": "return &ecdhKeyExchange{id, ecdh.P521()}, nil"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/tls/key_schedule.go",
+     "line": 115,
+     "evidence": "return &hybridKeyExchange{id, ecdhKeyExchange{X25519, ecdh.X25519()},"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/tls/key_schedule.go",
+     "line": 119,
+     "evidence": "return &hybridKeyExchange{id, ecdhKeyExchange{CurveP256, ecdh.P256()},"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/tls/key_schedule.go",
+     "line": 123,
+     "evidence": "return &hybridKeyExchange{id, ecdhKeyExchange{CurveP384, ecdh.P384()},"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/x509/parser.go",
+     "line": 393,
+     "evidence": "return ecdh.X25519().NewPublicKey(data)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ed25519",
+     "usage": "signature",
+     "algorithm": "Ed25519",
+     "path": "src/crypto/x509/pkcs8.go",
+     "line": 83,
+     "evidence": "return ed25519.NewKeyFromSeed(curvePrivateKey), nil"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/x509/pkcs8.go",
+     "line": 123,
+     "evidence": "return ecdh.X25519().NewPrivateKey(curvePrivateKey)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/x509/pkcs8.go",
+     "line": 242,
+     "evidence": "if k.Curve() == ecdh.X25519() {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "certificate.x509",
+     "usage": "certificate",
+     "algorithm": "ECDSA P-256",
+     "path": "src/crypto/x509/platform_root_cert.pem",
+     "line": 1,
+     "evidence": "certificate 'Go platform verifier testing root' signed with ecdsa-with-SHA256, expires 2028-05-24"
+    },
+    {
+     "urgency": "plan",
+     "rule": "key.ec-private",
+     "usage": "stored_key",
+     "algorithm": "ECDSA P-256",
+     "path": "src/crypto/x509/platform_root_key.pem",
+     "line": 1,
+     "evidence": "elliptic-curve private key"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/x509/x509.go",
+     "line": 131,
+     "evidence": "if pub.Curve() == ecdh.X25519() {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/x509/x509.go",
+     "line": 723,
+     "evidence": "case ecdh.X25519():"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/x509/x509.go",
+     "line": 725,
+     "evidence": "case ecdh.P256():"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/x509/x509.go",
+     "line": 727,
+     "evidence": "case ecdh.P384():"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdh",
+     "usage": "key_exchange",
+     "algorithm": "ECDH",
+     "path": "src/crypto/x509/x509.go",
+     "line": 729,
+     "evidence": "case ecdh.P521():"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.sign",
+     "usage": "signature",
+     "algorithm": "RSA",
+     "path": "src/crypto/x509/x509.go",
+     "line": 1204,
+     "evidence": "return rsa.VerifyPSS(pub, hashType, signed, signature, &rsa.PSSOptions{SaltLength: rsa.PSSSaltLengthEqualsHash})"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.sign",
+     "usage": "signature",
+     "algorithm": "RSA",
+     "path": "src/crypto/x509/x509.go",
+     "line": 1206,
+     "evidence": "return rsa.VerifyPKCS1v15(pub, hashType, signed, signature)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "src/crypto/x509/x509.go",
+     "line": 1212,
+     "evidence": "if !ecdsa.VerifyASN1(pub, signed, signature) {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ed25519",
+     "usage": "signature",
+     "algorithm": "Ed25519",
+     "path": "src/crypto/x509/x509.go",
+     "line": 1220,
+     "evidence": "if !ed25519.Verify(pub, signed, signature) {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "certificate.x509",
+     "usage": "certificate",
+     "algorithm": "RSA-2048",
+     "path": "src/net/http/internal/testcert/testcert.go",
+     "line": 14,
+     "evidence": "certificate 'O=Acme Co' signed with sha256WithRSAEncryption, expires 2084-01-29"
+    }
+   ]
+  },
+  {
+   "repository": "kubernetes/kubernetes",
+   "language": "Go",
+   "stars": 129189,
+   "commit": "95543ece9b16e17d866212c9079d7757fee5220e",
+   "files_scanned": 25510,
+   "act_now": 0,
+   "plan": 31,
+   "post_quantum": 0,
+   "in_tests": 449,
+   "findings": [
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "cmd/kubeadm/app/util/pkiutil/pki_helpers.go",
+     "line": 606,
+     "evidence": "return ecdsa.GenerateKey(elliptic.P256(), cryptorand.Reader)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "cmd/kubeadm/app/util/pkiutil/pki_helpers.go",
+     "line": 608,
+     "evidence": "return ecdsa.GenerateKey(elliptic.P384(), cryptorand.Reader)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.generate",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "cmd/kubeadm/app/util/pkiutil/pki_helpers.go",
+     "line": 621,
+     "evidence": "return rsa.GenerateKey(cryptorand.Reader, rsaKeySize)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ed25519",
+     "usage": "signature",
+     "algorithm": "Ed25519",
+     "path": "pkg/apis/certificates/validation/validation.go",
+     "line": 739,
+     "evidence": "if !ed25519.Verify(pub, []byte(req.Spec.PodUID), req.Spec.ProofOfPossession) {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "pkg/apis/certificates/validation/validation.go",
+     "line": 749,
+     "evidence": "if !ecdsa.VerifyASN1(pub, hashBytes([]byte(req.Spec.PodUID)), req.Spec.ProofOfPossession) {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.sign",
+     "usage": "signature",
+     "algorithm": "RSA",
+     "path": "pkg/apis/certificates/validation/validation.go",
+     "line": 759,
+     "evidence": "if err := rsa.VerifyPSS(pub, crypto.SHA256, hashBytes([]byte(req.Spec.PodUID)), req.Spec.ProofOfPossession, nil); err != nil {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "pkg/kubeapiserver/options/authentication.go",
+     "line": 206,
+     "evidence": "SigningAlgs:   []string{\"RS256\"},"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "pkg/kubelet/certificate/keyalgorithm/keyalgorithm.go",
+     "line": 41,
+     "evidence": "return ecdsa.GenerateKey(elliptic.P256(), cryptorand.Reader)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "pkg/kubelet/certificate/keyalgorithm/keyalgorithm.go",
+     "line": 43,
+     "evidence": "return ecdsa.GenerateKey(elliptic.P384(), cryptorand.Reader)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.generate",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "pkg/kubelet/certificate/keyalgorithm/keyalgorithm.go",
+     "line": 45,
+     "evidence": "return rsa.GenerateKey(cryptorand.Reader, 2048)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.generate",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "pkg/kubelet/certificate/keyalgorithm/keyalgorithm.go",
+     "line": 47,
+     "evidence": "return rsa.GenerateKey(cryptorand.Reader, 3072)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.generate",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "pkg/kubelet/certificate/keyalgorithm/keyalgorithm.go",
+     "line": 49,
+     "evidence": "return rsa.GenerateKey(cryptorand.Reader, 4096)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.generate",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "pkg/kubelet/podcertificate/podcertificatemanager.go",
+     "line": 1040,
+     "evidence": "priv, err := rsa.GenerateKey(rand.Reader, 3072)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.generate",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "pkg/kubelet/podcertificate/podcertificatemanager.go",
+     "line": 1046,
+     "evidence": "priv, err := rsa.GenerateKey(rand.Reader, 4096)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "pkg/kubelet/podcertificate/podcertificatemanager.go",
+     "line": 1052,
+     "evidence": "priv, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "pkg/kubelet/podcertificate/podcertificatemanager.go",
+     "line": 1058,
+     "evidence": "priv, err := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "pkg/kubelet/podcertificate/podcertificatemanager.go",
+     "line": 1064,
+     "evidence": "priv, err := ecdsa.GenerateKey(elliptic.P521(), rand.Reader)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ed25519",
+     "usage": "signature",
+     "algorithm": "Ed25519",
+     "path": "pkg/kubelet/podcertificate/podcertificatemanager.go",
+     "line": 1070,
+     "evidence": "_, priv, err := ed25519.GenerateKey(rand.Reader)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "pkg/serviceaccount/externaljwt/plugin/plugin.go",
+     "line": 186,
+     "evidence": "case \"RS256\", \"ES256\", \"ES384\", \"ES512\":"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "pkg/serviceaccount/externaljwt/plugin/plugin.go",
+     "line": 186,
+     "evidence": "case \"RS256\", \"ES256\", \"ES384\", \"ES512\":"
+    },
+    {
+     "urgency": "plan",
+     "rule": "key.rsa-private",
+     "usage": "stored_key",
+     "algorithm": "RSA-2048",
+     "path": "staging/src/k8s.io/apiserver/pkg/admission/plugin/webhook/testcerts/certs.go",
+     "line": 22,
+     "evidence": "RSA private key"
+    },
+    {
+     "urgency": "plan",
+     "rule": "certificate.x509",
+     "usage": "certificate",
+     "algorithm": "RSA-2048",
+     "path": "staging/src/k8s.io/apiserver/pkg/admission/plugin/webhook/testcerts/certs.go",
+     "line": 50,
+     "evidence": "certificate 'generic_webhook_admission_plugin_tests_ca' signed with sha256WithRSAEncryption, expires 2291-09-01"
+    },
+    {
+     "urgency": "plan",
+     "rule": "key.rsa-private",
+     "usage": "stored_key",
+     "algorithm": "RSA-2048",
+     "path": "staging/src/k8s.io/apiserver/pkg/admission/plugin/webhook/testcerts/certs.go",
+     "line": 71,
+     "evidence": "RSA private key"
+    },
+    {
+     "urgency": "plan",
+     "rule": "certificate.x509",
+     "usage": "certificate",
+     "algorithm": "RSA-2048",
+     "path": "staging/src/k8s.io/apiserver/pkg/admission/plugin/webhook/testcerts/certs.go",
+     "line": 99,
+     "evidence": "certificate 'generic_webhook_admission_plugin_tests_ca' signed with sha256WithRSAEncryption, expires 2291-09-01"
+    },
+    {
+     "urgency": "plan",
+     "rule": "key.rsa-private",
+     "usage": "stored_key",
+     "algorithm": "RSA-2048",
+     "path": "staging/src/k8s.io/apiserver/pkg/admission/plugin/webhook/testcerts/certs.go",
+     "line": 120,
+     "evidence": "RSA private key"
+    },
+    {
+     "urgency": "plan",
+     "rule": "certificate.x509",
+     "usage": "certificate",
+     "algorithm": "RSA-2048",
+     "path": "staging/src/k8s.io/apiserver/pkg/admission/plugin/webhook/testcerts/certs.go",
+     "line": 148,
+     "evidence": "certificate 'webhook-test.default.svc' signed with sha256WithRSAEncryption, expires 2291-09-01"
+    },
+    {
+     "urgency": "plan",
+     "rule": "key.rsa-private",
+     "usage": "stored_key",
+     "algorithm": "RSA-2048",
+     "path": "staging/src/k8s.io/apiserver/pkg/admission/plugin/webhook/testcerts/certs.go",
+     "line": 169,
+     "evidence": "RSA private key"
+    },
+    {
+     "urgency": "plan",
+     "rule": "certificate.x509",
+     "usage": "certificate",
+     "algorithm": "RSA-2048",
+     "path": "staging/src/k8s.io/apiserver/pkg/admission/plugin/webhook/testcerts/certs.go",
+     "line": 197,
+     "evidence": "certificate 'CN=generic_webhook_admission_plugin_tests_client' signed with sha256WithRSAEncryption, expires 2291-09-01"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.generate",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "staging/src/k8s.io/client-go/util/cert/cert.go",
+     "line": 182,
+     "evidence": "generateKey = func() (crypto.Signer, error) { return rsa.GenerateKey(cryptorand.Reader, 2048) }"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "staging/src/k8s.io/client-go/util/certificate/certificate_manager.go",
+     "line": 778,
+     "evidence": "return ecdsa.GenerateKey(elliptic.P256(), cryptorand.Reader)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "staging/src/k8s.io/client-go/util/keyutil/key.go",
+     "line": 47,
+     "evidence": "privateKey, err := ecdsa.GenerateKey(elliptic.P256(), cryptorand.Reader)"
+    }
+   ]
+  },
+  {
+   "repository": "JuliusBrussee/caveman",
+   "language": "Go",
+   "stars": 124690,
+   "commit": "41d4d9afb04a62a4ced3285326998b44895493b1",
+   "files_scanned": 1880,
+   "act_now": 0,
+   "plan": 9,
+   "post_quantum": 0,
+   "in_tests": 52,
+   "findings": [
+    {
+     "urgency": "plan",
+     "rule": "key.public",
+     "usage": "stored_key",
+     "algorithm": "ECDSA P-256",
+     "path": "packages/cli/BINARY_SIGNING_PUBKEY.pub",
+     "line": 1,
+     "evidence": "public key"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.webcrypto.ed25519",
+     "usage": "signature",
+     "algorithm": "Ed25519",
+     "path": "packages/sdk/typescript/src/index.ts",
+     "line": 1550,
+     "evidence": "const key = await subtle.importKey(\"spki\", spki as unknown as ArrayBuffer, { name: \"Ed25519\" }, false, [\"verify\"]);"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.webcrypto.ed25519",
+     "usage": "signature",
+     "algorithm": "Ed25519",
+     "path": "packages/sdk/typescript/src/index.ts",
+     "line": 1551,
+     "evidence": "return await subtle.verify({ name: \"Ed25519\" }, key, signature as unknown as ArrayBuffer, message as unknown as ArrayBuffer);"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "proxy/internal/identity/oidc.go",
+     "line": 46,
+     "evidence": "var supportedAlgorithms = []string{\"RS256\", \"ES256\"}"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "proxy/internal/identity/oidc.go",
+     "line": 46,
+     "evidence": "var supportedAlgorithms = []string{\"RS256\", \"ES256\"}"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "proxy/internal/identity/oidc.go",
+     "line": 171,
+     "evidence": "parsed = jwk{\"RS256\", &rsa.PublicKey{N: new(big.Int).SetBytes(n), E: int(exponent.Int64())}}"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "proxy/internal/identity/oidc.go",
+     "line": 182,
+     "evidence": "parsed = jwk{\"ES256\", key}"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.sign",
+     "usage": "signature",
+     "algorithm": "RSA",
+     "path": "proxy/internal/identity/oidc.go",
+     "line": 249,
+     "evidence": "err = rsa.VerifyPKCS1v15(pub, crypto.SHA256, digest[:], signature)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "proxy/internal/identity/oidc.go",
+     "line": 252,
+     "evidence": "if len(signature) != 64 || !ecdsa.Verify(pub, digest[:], new(big.Int).SetBytes(signature[:32]), new(big.Int).SetBytes(signature[32:])) {"
+    }
+   ]
+  },
+  {
+   "repository": "microsoft/TypeScript",
+   "language": "Go",
+   "stars": 111993,
+   "commit": "96ed74dfd2f7bd7d65389fb61fe28acaae8f142b",
+   "files_scanned": 69651,
+   "act_now": 0,
+   "plan": 2,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": [
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "tools/pipelines/steps/create-github-app-token.yml",
+     "line": 234,
+     "evidence": "const header = base64url(JSON.stringify({ typ: \"JWT\", alg: \"RS256\" }));"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "tools/pipelines/steps/create-github-app-token.yml",
+     "line": 402,
+     "evidence": "\"RS256\","
+    }
+   ]
+  },
+  {
+   "repository": "fatedier/frp",
+   "language": "Go",
+   "stars": 110981,
+   "commit": "7ec6ac82f2cb51c2090922f2c040df6418c3eab5",
+   "files_scanned": 548,
+   "act_now": 0,
+   "plan": 2,
+   "post_quantum": 0,
+   "in_tests": 8,
+   "findings": [
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.generate",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "pkg/transport/tls.go",
+     "line": 38,
+     "evidence": "key, err := rsa.GenerateKey(rand.Reader, 2048)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.generate",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "pkg/transport/tls.go",
+     "line": 202,
+     "evidence": "key, err := rsa.GenerateKey(rand.Reader, 2048)"
+    }
+   ]
+  },
+  {
+   "repository": "infiniflow/ragflow",
+   "language": "Go",
+   "stars": 95113,
+   "commit": "d4bbf36adbf875bba15e83deb66a84d37bcbfc3f",
+   "files_scanned": 6726,
+   "act_now": 4,
+   "plan": 5,
+   "post_quantum": 0,
+   "in_tests": 7,
+   "findings": [
+    {
+     "urgency": "now",
+     "rule": "go.rsa.encrypt",
+     "usage": "encryption",
+     "algorithm": "RSA",
+     "path": "internal/cli/crypt.go",
+     "line": 64,
+     "evidence": "encrypted, err := rsa.EncryptPKCS1v15(rand.Reader, rsaPub, []byte(passwordBase64))"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.rsa.encrypt",
+     "usage": "encryption",
+     "algorithm": "RSA",
+     "path": "internal/common/password.go",
+     "line": 190,
+     "evidence": "plaintext, err := rsa.DecryptPKCS1v15(nil, privateKey, ciphertext)"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.rsa.encrypt",
+     "usage": "encryption",
+     "algorithm": "RSA",
+     "path": "internal/service/user.go",
+     "line": 682,
+     "evidence": "oldPasswordBytes, err := rsa.DecryptPKCS1v15(nil, privateKey, ciphertext)"
+    },
+    {
+     "urgency": "now",
+     "rule": "go.rsa.encrypt",
+     "usage": "encryption",
+     "algorithm": "RSA",
+     "path": "internal/service/user.go",
+     "line": 697,
+     "evidence": "newPasswordBytes, err = rsa.DecryptPKCS1v15(nil, privateKey, ciphertext)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "key.rsa-private",
+     "usage": "stored_key",
+     "algorithm": "RSA",
+     "path": "conf/private.pem",
+     "line": 1,
+     "evidence": "RSA private key"
+    },
+    {
+     "urgency": "plan",
+     "rule": "key.public",
+     "usage": "stored_key",
+     "algorithm": "RSA-2048",
+     "path": "conf/public.pem",
+     "line": 1,
+     "evidence": "public key"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "internal/handler/agent_webhook_security.go",
+     "line": 509,
+     "evidence": "case \"RS256\", \"RS384\", \"RS512\":"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "internal/handler/agent_webhook_security.go",
+     "line": 515,
+     "evidence": "case \"ES256\", \"ES384\", \"ES512\":"
+    },
+    {
+     "urgency": "plan",
+     "rule": "key.public",
+     "usage": "stored_key",
+     "algorithm": "RSA-2048",
+     "path": "web/src/utils/index.ts",
+     "line": 32,
+     "evidence": "public key"
+    }
+   ]
+  },
+  {
+   "repository": "syncthing/syncthing",
+   "language": "Go",
+   "stars": 91237,
+   "commit": "76540b6d21c800b81bfd464459ee464b986a3bf3",
+   "files_scanned": 878,
+   "act_now": 0,
+   "plan": 6,
+   "post_quantum": 0,
+   "in_tests": 21,
+   "findings": [
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "cmd/dev/stvanity/main.go",
+     "line": 90,
+     "evidence": "priv, err := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "lib/signature/signature.go",
+     "line": 30,
+     "evidence": "key, err := ecdsa.GenerateKey(elliptic.P521(), rand.Reader)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "lib/signature/signature.go",
+     "line": 78,
+     "evidence": "r, s, err := ecdsa.Sign(rand.Reader, key, hash)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "lib/signature/signature.go",
+     "line": 125,
+     "evidence": "if !ecdsa.Verify(key, hash, r, s) {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "lib/tlsutil/tlsutil.go",
+     "line": 119,
+     "evidence": "pk, err = ecdsa.GenerateKey(elliptic.P256(), rand.Reader)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ed25519",
+     "usage": "signature",
+     "algorithm": "Ed25519",
+     "path": "lib/tlsutil/tlsutil.go",
+     "line": 127,
+     "evidence": "pub, priv, err = ed25519.GenerateKey(rand.Reader)"
+    }
+   ]
+  },
+  {
+   "repository": "gohugoio/hugo",
+   "language": "Go",
+   "stars": 90633,
+   "commit": "00cb622b94971a98a1311277bfa40e09944d7e2c",
+   "files_scanned": 2330,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "gin-gonic/gin",
+   "language": "Go",
+   "stars": 89678,
+   "commit": "eb4d4b52e5a0cf794e915ac2a62f0b0e3c631fa8",
+   "files_scanned": 130,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 2,
+   "findings": []
+  },
+  {
+   "repository": "junegunn/fzf",
+   "language": "Go",
+   "stars": 84775,
+   "commit": "4ed1e6e8ce1d92845c2639cd7a6c7d8246f46238",
+   "files_scanned": 163,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "jesseduffield/lazygit",
+   "language": "Go",
+   "stars": 84277,
+   "commit": "dcafa66bef5e35e21c92a984364e50b859038f3d",
+   "files_scanned": 1574,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "netdata/netdata",
+   "language": "Go",
+   "stars": 81769,
+   "commit": "5c5b3a2551c2944b958439faee448ff56a1450f1",
+   "files_scanned": 14725,
+   "act_now": 0,
+   "plan": 7,
+   "post_quantum": 1,
+   "in_tests": 12,
+   "findings": [
+    {
+     "urgency": "plan",
+     "rule": "certificate.x509",
+     "usage": "certificate",
+     "algorithm": "RSA-4096",
+     "path": "integrations/cloud-notifications/integrations/webhook.md",
+     "line": 133,
+     "evidence": "certificate 'Netdata Root CA' signed with sha512WithRSAEncryption, expires 2033-02-19"
+    },
+    {
+     "urgency": "plan",
+     "rule": "certificate.x509",
+     "usage": "certificate",
+     "algorithm": "RSA-4096",
+     "path": "integrations/cloud-notifications/metadata.yaml",
+     "line": 609,
+     "evidence": "certificate 'Netdata Root CA' signed with sha512WithRSAEncryption, expires 2033-02-19"
+    },
+    {
+     "urgency": "plan",
+     "rule": "key.rsa-private",
+     "usage": "stored_key",
+     "algorithm": "RSA",
+     "path": "packaging/installer/netdata-support-bundle",
+     "line": 1039,
+     "evidence": "RSA private key"
+    },
+    {
+     "urgency": "plan",
+     "rule": "dependency",
+     "usage": "dependency",
+     "algorithm": "Ed25519",
+     "path": "src/go/go.mod",
+     "line": 111,
+     "evidence": "depends on filippo.io/edwards25519"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "src/go/plugin/agent/secrets/secretstore/backends/gcp/resolve.go",
+     "line": 202,
+     "evidence": "header := `{\"alg\":\"RS256\",\"typ\":\"JWT\"}`"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.sign",
+     "usage": "signature",
+     "algorithm": "RSA",
+     "path": "src/go/plugin/agent/secrets/secretstore/backends/gcp/resolve.go",
+     "line": 231,
+     "evidence": "sig, err := rsa.SignPKCS1v15(cryptorand.Reader, rsaKey, crypto.SHA256, hashed[:])"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ed25519",
+     "usage": "signature",
+     "algorithm": "Ed25519",
+     "path": "src/go/plugin/go.d/pkg/collecttest/diagnostics.go",
+     "line": 63,
+     "evidence": "pub, key, err := ed25519.GenerateKey(rand.Reader)"
+    }
+   ]
+  },
+  {
+   "repository": "caddyserver/caddy",
+   "language": "Go",
+   "stars": 79916,
+   "commit": "23ef0d17ecbf79da414e48e2918886d4d1356d34",
+   "files_scanned": 780,
+   "act_now": 0,
+   "plan": 7,
+   "post_quantum": 3,
+   "in_tests": 18,
+   "findings": [
+    {
+     "urgency": "plan",
+     "rule": "certificate.x509",
+     "usage": "certificate",
+     "algorithm": "RSA-2048",
+     "path": "caddytest/a.caddy.localhost.crt",
+     "line": 1,
+     "evidence": "certificate 'a.caddy.localhost' signed with sha256WithRSAEncryption, expires 2030-03-11"
+    },
+    {
+     "urgency": "plan",
+     "rule": "key.rsa-private",
+     "usage": "stored_key",
+     "algorithm": "RSA-2048",
+     "path": "caddytest/a.caddy.localhost.key",
+     "line": 1,
+     "evidence": "RSA private key"
+    },
+    {
+     "urgency": "plan",
+     "rule": "certificate.x509",
+     "usage": "certificate",
+     "algorithm": "RSA-2048",
+     "path": "caddytest/caddy.ca.cer",
+     "line": 1,
+     "evidence": "certificate 'Easy-RSA CA' signed with sha256WithRSAEncryption, expires 2029-08-25"
+    },
+    {
+     "urgency": "plan",
+     "rule": "certificate.x509",
+     "usage": "certificate",
+     "algorithm": "RSA-2048",
+     "path": "caddytest/caddy.localhost.crt",
+     "line": 1,
+     "evidence": "certificate '*.caddy.localhost' signed with sha256WithRSAEncryption, expires 2030-02-28"
+    },
+    {
+     "urgency": "plan",
+     "rule": "key.rsa-private",
+     "usage": "stored_key",
+     "algorithm": "RSA-2048",
+     "path": "caddytest/caddy.localhost.key",
+     "line": 1,
+     "evidence": "RSA private key"
+    },
+    {
+     "urgency": "plan",
+     "rule": "certificate.x509",
+     "usage": "certificate",
+     "algorithm": "RSA-512",
+     "path": "caddytest/leafcert.pem",
+     "line": 1,
+     "evidence": "certificate 'Herong Yang' signed with md5WithRSAEncryption, expired 2005-08-14"
+    },
+    {
+     "urgency": "plan",
+     "rule": "dependency",
+     "usage": "dependency",
+     "algorithm": "Ed25519",
+     "path": "go.mod",
+     "line": 122,
+     "evidence": "depends on filippo.io/edwards25519"
+    }
+   ]
+  },
+  {
+   "repository": "grafana/grafana",
+   "language": "Go",
+   "stars": 78445,
+   "commit": "d30d10d304d45885831cc238d48de5cd45760ec7",
+   "files_scanned": 24935,
+   "act_now": 0,
+   "plan": 9,
+   "post_quantum": 5,
+   "in_tests": 161,
+   "findings": [
+    {
+     "urgency": "plan",
+     "rule": "dependency",
+     "usage": "dependency",
+     "algorithm": "Ed25519",
+     "path": "apps/advisor/go.mod",
+     "line": 77,
+     "evidence": "depends on filippo.io/edwards25519"
+    },
+    {
+     "urgency": "plan",
+     "rule": "certificate.x509",
+     "usage": "certificate",
+     "algorithm": "RSA-4096",
+     "path": "devenv/docker/blocks/auth/authentik/cert.crt",
+     "line": 1,
+     "evidence": "certificate 'www.example.com' signed with sha256WithRSAEncryption, expired 2023-07-08"
+    },
+    {
+     "urgency": "plan",
+     "rule": "key.pkcs8-private",
+     "usage": "stored_key",
+     "algorithm": "RSA-4096",
+     "path": "devenv/docker/blocks/auth/authentik/key.pem",
+     "line": 1,
+     "evidence": "private key (PKCS#8)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "dependency",
+     "usage": "dependency",
+     "algorithm": "Ed25519",
+     "path": "go.mod",
+     "line": 327,
+     "evidence": "depends on filippo.io/edwards25519"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.generate",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "pkg/api/http_server.go",
+     "line": 635,
+     "evidence": "privatekey, err := rsa.GenerateKey(rand.Reader, 4096)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "pkg/plugins/backendplugin/v3/local_exchanger.go",
+     "line": 92,
+     "evidence": "key, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "pkg/services/signingkeys/signingkeysimpl/service.go",
+     "line": 173,
+     "evidence": "privateKey, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "dependency",
+     "usage": "dependency",
+     "algorithm": "Ed25519",
+     "path": "pkg/storage/unified/resource/kv/go.mod",
+     "line": 20,
+     "evidence": "depends on filippo.io/edwards25519"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA",
+     "path": "pkg/storage/unified/resourceclient/client.go",
+     "line": 284,
+     "evidence": "privateKey, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)"
+    }
+   ]
+  },
+  {
+   "repository": "nektos/act",
+   "language": "Go",
+   "stars": 72872,
+   "commit": "9ae6f10002ba61c3af7112d2a2df1458e22d872a",
+   "files_scanned": 456,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 1,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "moby/moby",
+   "language": "Go",
+   "stars": 72344,
+   "commit": "a737a843be773c8d5035b5a1a16f0af5a8f49b4d",
+   "files_scanned": 3468,
+   "act_now": 0,
+   "plan": 2,
+   "post_quantum": 1,
+   "in_tests": 51,
+   "findings": [
+    {
+     "urgency": "plan",
+     "rule": "certificate.x509",
+     "usage": "certificate",
+     "algorithm": "ECDSA P-256",
+     "path": "api/openapi.yaml",
+     "line": 4012,
+     "evidence": "certificate 'swarm-ca' signed with ecdsa-with-SHA256, expires 2037-04-19"
+    },
+    {
+     "urgency": "plan",
+     "rule": "certificate.x509",
+     "usage": "certificate",
+     "algorithm": "ECDSA P-256",
+     "path": "api/swagger.yaml",
+     "line": 3908,
+     "evidence": "certificate 'swarm-ca' signed with ecdsa-with-SHA256, expires 2037-04-19"
+    }
+   ]
+  },
+  {
+   "repository": "prometheus/prometheus",
+   "language": "Go",
+   "stars": 68149,
+   "commit": "25a06fc6d5ff5ff75519d553e6f1e61116c76f67",
+   "files_scanned": 1762,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 11,
+   "findings": []
+  },
+  {
+   "repository": "traefik/traefik",
+   "language": "Go",
+   "stars": 65935,
+   "commit": "ab1ac8cf1eee7d328b04bf7cf4efaa2a399874ea",
+   "files_scanned": 2389,
+   "act_now": 3,
+   "plan": 6,
+   "post_quantum": 6,
+   "in_tests": 116,
+   "findings": [
+    {
+     "urgency": "now",
+     "rule": "key.pkcs8-private",
+     "usage": "stored_key",
+     "algorithm": "RSA-1024",
+     "path": "integration/resources/tls/consul.key",
+     "line": 1,
+     "evidence": "private key (PKCS#8)"
+    },
+    {
+     "urgency": "now",
+     "rule": "certificate.x509",
+     "usage": "certificate",
+     "algorithm": "RSA-1024",
+     "path": "integration/resources/tls/local.cert",
+     "line": 1,
+     "evidence": "certificate 'O=Acme Co' signed with sha256WithRSAEncryption, expires 2084-01-29"
+    },
+    {
+     "urgency": "now",
+     "rule": "key.rsa-private",
+     "usage": "stored_key",
+     "algorithm": "RSA-1024",
+     "path": "integration/resources/tls/local.key",
+     "line": 1,
+     "evidence": "RSA private key"
+    },
+    {
+     "urgency": "plan",
+     "rule": "certificate.x509",
+     "usage": "certificate",
+     "algorithm": "RSA-2048",
+     "path": "integration/resources/tls/ca.cert",
+     "line": 1,
+     "evidence": "certificate 'test' signed with sha256WithRSAEncryption, expired 2026-07-04"
+    },
+    {
+     "urgency": "plan",
+     "rule": "certificate.x509",
+     "usage": "certificate",
+     "algorithm": "RSA-1024",
+     "path": "integration/resources/tls/consul.cert",
+     "line": 1,
+     "evidence": "certificate 'localhost' signed with sha1WithRSAEncryption, expired 2026-07-04"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.generate",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "pkg/provider/acme/account.go",
+     "line": 31,
+     "evidence": "privateKey, err := rsa.GenerateKey(rand.Reader, 4096)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "go.rsa.generate",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "pkg/tls/generate/generate.go",
+     "line": 46,
+     "evidence": "rsaPrivKey, err := rsa.GenerateKey(rand.Reader, 2048)"
+    },
+    {
+     "urgency": "plan",
+     "rule": "dependency",
+     "usage": "dependency",
+     "algorithm": "Ed25519",
+     "path": "webui/package.json",
+     "line": 34,
+     "evidence": "depends on @noble/ed25519"
+    },
+    {
+     "urgency": "plan",
+     "rule": "javascript.webcrypto.ed25519",
+     "usage": "signature",
+     "algorithm": "Ed25519",
+     "path": "webui/src/utils/workers/scriptVerificationWorker.ts",
+     "line": 42,
+     "evidence": "name: 'Ed25519',"
+    }
+   ]
+  },
+  {
+   "repository": "NationalSecurityAgency/ghidra",
+   "language": "Java",
+   "stars": 102055,
+   "commit": "30daeb956564273a7bc860c83258ba74d9ffd904",
+   "files_scanned": 19266,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 2,
+   "findings": []
+  },
+  {
+   "repository": "iluwatar/java-design-patterns",
+   "language": "Java",
+   "stars": 94919,
+   "commit": "4cabb204f240240bea319605a5ffa46ded728001",
+   "files_scanned": 3198,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "macrozheng/mall",
+   "language": "Java",
+   "stars": 85095,
+   "commit": "dcaa93b3150352e5044708d7211b5bed0af4509f",
+   "files_scanned": 683,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "spring-projects/spring-boot",
+   "language": "Java",
+   "stars": 81971,
+   "commit": "95d5c2990298404e74842a485a9062541c86a712",
+   "files_scanned": 11528,
+   "act_now": 0,
+   "plan": 7,
+   "post_quantum": 0,
+   "in_tests": 232,
+   "findings": [
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "module/spring-boot-cloudfoundry/src/main/java/org/springframework/boot/cloudfoundry/autoconfigure/actuate/endpoint/reactive/TokenValidator.java",
+     "line": 54,
+     "evidence": "if (!algorithm.equals(\"RS256\")) {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "java.jca.signature",
+     "usage": "signature",
+     "algorithm": "RSA/ECDSA/EdDSA",
+     "path": "module/spring-boot-cloudfoundry/src/main/java/org/springframework/boot/cloudfoundry/autoconfigure/actuate/endpoint/reactive/TokenValidator.java",
+     "line": 93,
+     "evidence": "Signature signature = Signature.getInstance(\"SHA256withRSA\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "module/spring-boot-cloudfoundry/src/main/java/org/springframework/boot/cloudfoundry/autoconfigure/actuate/endpoint/servlet/TokenValidator.java",
+     "line": 53,
+     "evidence": "if (!algorithm.equals(\"RS256\")) {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "java.jca.signature",
+     "usage": "signature",
+     "algorithm": "RSA/ECDSA/EdDSA",
+     "path": "module/spring-boot-cloudfoundry/src/main/java/org/springframework/boot/cloudfoundry/autoconfigure/actuate/endpoint/servlet/TokenValidator.java",
+     "line": 85,
+     "evidence": "Signature signature = Signature.getInstance(\"SHA256withRSA\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "java.jca.rsa-keypair",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "module/spring-boot-security-oauth2-authorization-server/src/main/java/org/springframework/boot/security/oauth2/server/authorization/autoconfigure/servlet/OAuth2AuthorizationServerJwtAutoConfiguration.java",
+     "line": 68,
+     "evidence": "KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(\"RSA\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "module/spring-boot-security-oauth2-authorization-server/src/main/java/org/springframework/boot/security/oauth2/server/authorization/autoconfigure/servlet/OAuth2AuthorizationServerProperties.java",
+     "line": 498,
+     "evidence": "private String idTokenSignatureAlgorithm = \"RS256\";"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "module/spring-boot-security-oauth2-resource-server/src/main/java/org/springframework/boot/security/oauth2/server/resource/autoconfigure/OAuth2ResourceServerProperties.java",
+     "line": 56,
+     "evidence": "private List<String> jwsAlgorithms = Arrays.asList(\"RS256\");"
+    }
+   ]
+  },
+  {
+   "repository": "doocs/advanced-java",
+   "language": "Java",
+   "stars": 79203,
+   "commit": "8aa03929436ab88e6e34273ccf2281886843d91a",
+   "files_scanned": 108,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "elastic/elasticsearch",
+   "language": "Java",
+   "stars": 78938,
+   "commit": "ed97095ffda6aca924ead0d9f3d2a8c814140d3c",
+   "files_scanned": 52984,
+   "act_now": 0,
+   "plan": 20,
+   "post_quantum": 0,
+   "in_tests": 607,
+   "findings": [
+    {
+     "urgency": "plan",
+     "rule": "key.rsa-private",
+     "usage": "stored_key",
+     "algorithm": "RSA-2048",
+     "path": "build-tools-internal/src/main/resources/run.ssl/private-ca.key",
+     "line": 1,
+     "evidence": "RSA private key"
+    },
+    {
+     "urgency": "plan",
+     "rule": "certificate.x509",
+     "usage": "certificate",
+     "algorithm": "RSA-2048",
+     "path": "build-tools-internal/src/main/resources/run.ssl/public-ca.pem",
+     "line": 1,
+     "evidence": "certificate 'Elastic Certificate Tool Autogenerated CA' signed with sha256WithRSAEncryption, expires 2042-09-13"
+    },
+    {
+     "urgency": "plan",
+     "rule": "java.jca.ec-keypair",
+     "usage": "key_generation",
+     "algorithm": "ECC",
+     "path": "libs/ssl-config/src/main/java/org/elasticsearch/common/ssl/PemUtils.java",
+     "line": 609,
+     "evidence": "KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(\"EC\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "java.jca.signature",
+     "usage": "signature",
+     "algorithm": "RSA/ECDSA/EdDSA",
+     "path": "x-pack/license-tools/src/main/java/org/elasticsearch/license/licensor/LicenseSigner.java",
+     "line": 66,
+     "evidence": "final Signature rsa = Signature.getInstance(\"SHA512withRSA\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "java.jca.rsa-keypair",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "x-pack/license-tools/src/main/java/org/elasticsearch/license/licensor/tools/KeyPairGeneratorTool.java",
+     "line": 59,
+     "evidence": "KeyPairGenerator keyGen = KeyPairGenerator.getInstance(\"RSA\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "java.jca.signature",
+     "usage": "signature",
+     "algorithm": "RSA/ECDSA/EdDSA",
+     "path": "x-pack/plugin/core/src/main/java/org/elasticsearch/license/LicenseVerifier.java",
+     "line": 68,
+     "evidence": "Signature rsa = Signature.getInstance(\"SHA512withRSA\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/security/authc/jwt/JwtRealmSettings.java",
+     "line": 47,
+     "evidence": "public static final List<String> SUPPORTED_SIGNATURE_ALGORITHMS_RSA = List.of(\"RS256\", \"RS384\", \"RS512\", \"PS256\", \"PS384\", \"PS512\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/security/authc/jwt/JwtRealmSettings.java",
+     "line": 48,
+     "evidence": "public static final List<String> SUPPORTED_SIGNATURE_ALGORITHMS_EC = List.of(\"ES256\", \"ES384\", \"ES512\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/security/authc/jwt/JwtRealmSettings.java",
+     "line": 125,
+     "evidence": "private static final List<String> DEFAULT_ALLOWED_SIGNATURE_ALGORITHMS = Collections.singletonList(\"RS256\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/security/authc/oidc/OpenIdConnectRealmSettings.java",
+     "line": 35,
+     "evidence": "\"RS256\","
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/security/authc/oidc/OpenIdConnectRealmSettings.java",
+     "line": 36,
+     "evidence": "\"RS384\","
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/security/authc/oidc/OpenIdConnectRealmSettings.java",
+     "line": 37,
+     "evidence": "\"RS512\","
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/security/authc/oidc/OpenIdConnectRealmSettings.java",
+     "line": 38,
+     "evidence": "\"ES256\","
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/security/authc/oidc/OpenIdConnectRealmSettings.java",
+     "line": 39,
+     "evidence": "\"ES384\","
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.ecdsa",
+     "usage": "signature",
+     "algorithm": "ECDSA (JWT)",
+     "path": "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/security/authc/oidc/OpenIdConnectRealmSettings.java",
+     "line": 40,
+     "evidence": "\"ES512\","
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/security/authc/oidc/OpenIdConnectRealmSettings.java",
+     "line": 41,
+     "evidence": "\"PS256\","
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/security/authc/oidc/OpenIdConnectRealmSettings.java",
+     "line": 42,
+     "evidence": "\"PS384\","
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/security/authc/oidc/OpenIdConnectRealmSettings.java",
+     "line": 43,
+     "evidence": "\"PS512\""
+    },
+    {
+     "urgency": "plan",
+     "rule": "jwt.rsa",
+     "usage": "signature",
+     "algorithm": "RSA (JWT)",
+     "path": "x-pack/plugin/core/src/main/java/org/elasticsearch/xpack/core/security/authc/oidc/OpenIdConnectRealmSettings.java",
+     "line": 92,
+     "evidence": "key -> Setting.simpleString(key, \"RS256\", v -> {"
+    },
+    {
+     "urgency": "plan",
+     "rule": "java.jca.rsa-keypair",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "x-pack/plugin/security/cli/bc/src/main/java/org/elasticsearch/xpack/security/cli/bc/CertGenUtils.java",
+     "line": 392,
+     "evidence": "KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(\"RSA\");"
+    }
+   ]
+  },
+  {
+   "repository": "MisterBooo/LeetCodeAnimation",
+   "language": "Java",
+   "stars": 76706,
+   "commit": "e853d7a5a893292b9d4636c78c080daf11552c81",
+   "files_scanned": 225,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "TheAlgorithms/Java",
+   "language": "Java",
+   "stars": 67420,
+   "commit": "a1e942925b9ad553186f97c075996e160c0fa18f",
+   "files_scanned": 1698,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "termux/termux-app",
+   "language": "Java",
+   "stars": 66260,
+   "commit": "8629e632fcb95da272221be327db653fb24befe9",
+   "files_scanned": 322,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "kdn251/interviews",
+   "language": "Java",
+   "stars": 65581,
+   "commit": "03fdcb2703ce72dc0606748733d0c13f09d41d21",
+   "files_scanned": 525,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "spring-projects/spring-framework",
+   "language": "Java",
+   "stars": 60346,
+   "commit": "ced0465389d4f53bf05d858017a274ac957d669d",
+   "files_scanned": 11349,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "dbeaver/dbeaver",
+   "language": "Java",
+   "stars": 52617,
+   "commit": "f2e7ffbf52fea11f6e39e749316989c127aa75c3",
+   "files_scanned": 12701,
+   "act_now": 0,
+   "plan": 3,
+   "post_quantum": 0,
+   "in_tests": 7,
+   "findings": [
+    {
+     "urgency": "plan",
+     "rule": "java.jca.rsa-keypair",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "plugins/org.jkiss.dbeaver.model.datadam/src/org/jkiss/dbeaver/model/datadam/auth/desktop/keys/DDGatewayKeyMaterialGenerator.java",
+     "line": 57,
+     "evidence": "KeyPairGenerator generator = KeyPairGenerator.getInstance(\"RSA\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "java.jca.rsa-keypair",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "plugins/org.jkiss.dbeaver.model/src/org/jkiss/dbeaver/model/impl/app/CertificateGenHelper.java",
+     "line": 115,
+     "evidence": "KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(\"RSA\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "java.jca.rsa-keypair",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "plugins/org.jkiss.dbeaver.model/src/org/jkiss/dbeaver/model/impl/app/DefaultCertificateStorage.java",
+     "line": 212,
+     "evidence": "KeyPairGenerator keyPairGenerator = KeyPairGenerator.getInstance(\"RSA\");"
+    }
+   ]
+  },
+  {
+   "repository": "skylot/jadx",
+   "language": "Java",
+   "stars": 52167,
+   "commit": "32290b9209520a2fe20e1810b401a5bb95d8e51c",
+   "files_scanned": 2539,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "google/guava",
+   "language": "Java",
+   "stars": 51923,
+   "commit": "f41e6f6b3bc5d6c6d99758360d77b810261d9ea5",
+   "files_scanned": 3327,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "jeecgboot/JeecgBoot",
+   "language": "Java",
+   "stars": 48719,
+   "commit": "909c80430912d03b9ebd090b64919a3e187cf183",
+   "files_scanned": 3524,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "ReactiveX/RxJava",
+   "language": "Java",
+   "stars": 48148,
+   "commit": "8af08c56a17e740d3002f3e1db6f96da08652fac",
+   "files_scanned": 2244,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "lysine-dev/retrofit",
+   "language": "Java",
+   "stars": 43946,
+   "commit": "06ebc52ff93355a3c248b50d77eeb5094e8cad71",
+   "files_scanned": 1108,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "ashishps1/awesome-system-design-resources",
+   "language": "Java",
+   "stars": 43722,
+   "commit": "58bf0b48badf1e6d62d1e3d024e9578ff809c95f",
+   "files_scanned": 24,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  },
+  {
+   "repository": "apache/dubbo",
+   "language": "Java",
+   "stars": 41564,
+   "commit": "3f7cd67fce4352e3e1c612b5f5f1e8e906adf0cc",
+   "files_scanned": 5116,
+   "act_now": 0,
+   "plan": 2,
+   "post_quantum": 0,
+   "in_tests": 17,
+   "findings": [
+    {
+     "urgency": "plan",
+     "rule": "java.jca.rsa-keypair",
+     "usage": "key_generation",
+     "algorithm": "RSA",
+     "path": "dubbo-plugin/dubbo-security/src/main/java/org/apache/dubbo/security/cert/DubboCertManager.java",
+     "line": 292,
+     "evidence": "KeyPairGenerator kpGenerator = KeyPairGenerator.getInstance(\"RSA\");"
+    },
+    {
+     "urgency": "plan",
+     "rule": "java.jca.ec-keypair",
+     "usage": "key_generation",
+     "algorithm": "ECC",
+     "path": "dubbo-plugin/dubbo-security/src/main/java/org/apache/dubbo/security/cert/DubboCertManager.java",
+     "line": 319,
+     "evidence": "KeyPairGenerator g = KeyPairGenerator.getInstance(\"EC\");"
+    }
+   ]
+  },
+  {
+   "repository": "TeamNewPipe/NewPipe",
+   "language": "Java",
+   "stars": 41111,
+   "commit": "b7752edead8229299f8fee45d73b684e78aeff4e",
+   "files_scanned": 4568,
+   "act_now": 0,
+   "plan": 0,
+   "post_quantum": 0,
+   "in_tests": 0,
+   "findings": []
+  }
+ ]
+}

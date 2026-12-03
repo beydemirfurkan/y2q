@@ -25,6 +25,10 @@ example = "shared = private_key.exchange(ec.ECDH(), peer_public_key)"
 | `unless` | A pattern that cancels the match when it also matches the line. Optional. |
 | `quantum` | `post_quantum` or `hybrid` for rules that detect safe algorithms. Defaults to quantum-vulnerable. |
 
+A rule file can also set `unless` at the top, next to `extensions`. It applies
+to every rule in the file; the JavaScript rules use it to skip function
+definitions and type declarations.
+
 `cargo test` checks that every example matches, every counter-example does
 not, ids are unique, and no example line is matched by two rules.
 

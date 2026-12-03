@@ -1,6 +1,8 @@
 # JavaScript and TypeScript: node:crypto, WebCrypto, node-forge, elliptic.
 
 extensions = ["js", "mjs", "cjs", "jsx", "ts", "mts", "cts", "tsx"]
+# Function definitions and type declarations name an API without calling it.
+unless = '''^\s*(export\s+)?(default\s+)?(declare\s+)?(async\s+)?function\b'''
 
 [[rule]]
 id = "javascript.node.rsa-generate"
@@ -76,19 +78,21 @@ example = "const encrypted = crypto.publicEncrypt(publicKey, buffer);"
 
 [[rule]]
 id = "javascript.webcrypto.rsa-oaep"
-pattern = '''['"`]RSA-OAEP['"`]'''
+pattern = '''(\bname['"]?\s*:\s*|\b(encrypt|decrypt|wrapKey|unwrapKey)\s*\(\s*)['"`]RSA-OAEP['"`]'''
 algorithm = "RSA-OAEP"
 usage = "encryption"
 confidence = "high"
 example = "await crypto.subtle.generateKey({ name: 'RSA-OAEP', modulusLength: 2048 }, true, ['encrypt']);"
+counter_example = "case 'RSA-OAEP':"
 
 [[rule]]
 id = "javascript.webcrypto.rsa-sign"
-pattern = '''['"`](RSASSA-PKCS1-v1_5|RSA-PSS)['"`]'''
+pattern = '''(\bname['"]?\s*:\s*|\b(sign|verify)\s*\(\s*)['"`](RSASSA-PKCS1-v1_5|RSA-PSS)['"`]'''
 algorithm = "RSA"
 usage = "signature"
 confidence = "high"
 example = "await crypto.subtle.sign({ name: 'RSA-PSS', saltLength: 32 }, key, data);"
+counter_example = "case 'RSA-PSS':"
 
 [[rule]]
 id = "javascript.webcrypto.ecdh"

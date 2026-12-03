@@ -26,6 +26,12 @@ const SKIPPED_DIRS: &[&str] = &[
     ".git",
     "node_modules",
     "vendor",
+    "third_party",
+    "third-party",
+    "thirdparty",
+    "3rdparty",
+    "deps",
+    "flow-typed",
     "target",
     "dist",
     "build",
@@ -39,26 +45,49 @@ const SKIPPED_DIRS: &[&str] = &[
     "Pods",
 ];
 const DER_EXTENSIONS: &[&str] = &["der", "cer", "crt"];
-/// Directories whose contents illustrate or exercise code rather than run in production.
-const TEST_DIRS: &[&str] = &[
+/// Words that mark a directory as holding tests, documentation or examples
+/// rather than code that runs in production: `integration-tests`, `javaRestTest`.
+const TEST_DIR_WORDS: &[&str] = &[
     "test",
     "tests",
     "testing",
     "testdata",
-    "__tests__",
-    "spec",
-    "specs",
-    "fixtures",
+    "testutil",
+    "testutils",
     "fixture",
+    "fixtures",
+    "mock",
     "mocks",
     "e2e",
-    "examples",
     "example",
-    "samples",
+    "examples",
     "sample",
-    "docs",
-    "doc",
+    "samples",
+    "demo",
+    "demos",
+    "benchmark",
     "benchmarks",
+    "bench",
+    "fuzz",
+    "fuzzing",
+];
+/// Names that mean the same only as the whole directory name: `openapi-spec` is not a test.
+const TEST_DIR_NAMES: &[&str] = &["spec", "specs", "doc", "docs", "documentation"];
+/// Words that mark a single file the same way: `test-server.key`, `KeyTest.java`, `config.example.yaml`.
+const TEST_FILE_WORDS: &[&str] = &[
+    "test",
+    "tests",
+    "mock",
+    "mocks",
+    "example",
+    "examples",
+    "sample",
+    "samples",
+    "demo",
+    "fixture",
+    "fixtures",
+    "benchmark",
+    "bench",
 ];
 
 pub fn scan(root: &Path) -> io::Result<FileFacts> {
@@ -126,7 +155,8 @@ fn scan_file(path: &Path) -> Option<Vec<Occurrence>> {
     if config::applies(path) {
         found.extend(config::scan(&text));
     }
-    if code::applies(&extension) {
+    // Type declaration files describe an API; they do not use it.
+    if code::applies(&extension) && !name.ends_with(".d.ts") {
         found.extend(code::scan(&extension, &text));
     }
     if deps::applies(name) {
@@ -144,19 +174,42 @@ fn display_path(root: &Path, path: &Path) -> String {
 /// the path below the scanned root, so scanning a test directory on purpose
 /// still counts what is in it.
 fn is_test_path(relative: &Path) -> bool {
-    let name = relative.file_name().and_then(|n| n.to_str()).unwrap_or("").to_ascii_lowercase();
-    let stem = name.split('.').next().unwrap_or("");
-    let test_file = stem.starts_with("test_")
-        || stem.ends_with("_test")
-        || stem == "conftest"
-        || name.contains(".test.")
-        || name.contains(".spec.")
-        || ["test.java", "tests.java", "it.java", "test.kt"].iter().any(|suffix| name.ends_with(suffix));
+    let name = relative.file_name().and_then(|n| n.to_str()).unwrap_or("");
+    let stem = name.rsplit_once('.').map_or(name, |(stem, _)| stem);
+    let lower = stem.to_ascii_lowercase();
+    let test_file = words(stem).iter().any(|word| TEST_FILE_WORDS.contains(&word.as_str()))
+        || lower == "conftest"
+        || lower.ends_with(".spec")
+        || lower.ends_with("_spec")
+        // Java integration tests: `OrderServiceIT.java`.
+        || stem.strip_suffix("IT").is_some_and(|rest| rest.ends_with(|c: char| c.is_ascii_lowercase()));
     let test_dir = relative.parent().is_some_and(|dir| {
-        dir.components()
-            .any(|c| c.as_os_str().to_str().is_some_and(|c| TEST_DIRS.contains(&c.to_ascii_lowercase().as_str())))
+        dir.components().filter_map(|c| c.as_os_str().to_str()).any(|component| {
+            TEST_DIR_NAMES.contains(&component.to_ascii_lowercase().as_str())
+                || words(component).iter().any(|word| TEST_DIR_WORDS.contains(&word.as_str()))
+        })
     });
     test_file || test_dir
+}
+
+/// Splits a file or directory name into lower-case words at punctuation and
+/// at camel-case boundaries: `javaRestTest` is java, rest, test.
+fn words(name: &str) -> Vec<String> {
+    let mut words = vec![String::new()];
+    let mut previous_lower = false;
+    for c in name.chars() {
+        if !c.is_ascii_alphanumeric() {
+            words.push(String::new());
+        } else {
+            if c.is_ascii_uppercase() && previous_lower {
+                words.push(String::new());
+            }
+            words.last_mut().expect("starts with one word").push(c.to_ascii_lowercase());
+        }
+        previous_lower = c.is_ascii_lowercase();
+    }
+    words.retain(|word| !word.is_empty());
+    words
 }
 
 /// Key exchange and encryption protect secrecy, so traffic or data recorded
@@ -198,11 +251,18 @@ mod tests {
         for path in [
             "tests/keys/a.pem",
             "pkg/tls/handshake_test.go",
+            "src/crypto/acvp_fips140v1.28_test.go",
             "src/test_kex.py",
             "web/src/auth.spec.ts",
             "docs/guide.conf",
             "src/test/resources/rsa.key",
             "core/src/KeyTest.java",
+            "core/src/OrderServiceIT.java",
+            "x-pack/plugin/src/javaRestTest/resources/ssl/ca.crt",
+            "smoke/spring-boot-smoke-tests/saml/privatekey.txt",
+            "src/main/resources/test-server.key",
+            "benchmark/crypto/ecdh.js",
+            "config.example.yaml",
         ] {
             assert!(is_test_path(Path::new(path)), "{path}");
         }
@@ -212,6 +272,9 @@ mod tests {
             "contest/latest.py",
             "attestation/verify.go",
             "deploy/nginx/site.conf",
+            "api/openapi-spec/tls.go",
+            "src/main/java/Audit.java",
+            "src/protest/greatest.rb",
         ] {
             assert!(!is_test_path(Path::new(path)), "{path}");
         }

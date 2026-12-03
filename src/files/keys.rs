@@ -50,6 +50,7 @@ pub fn scan(text: &str) -> Vec<Occurrence> {
                 quantum: catalog::ssh_host_key(kind),
                 bits,
                 weak: kind == "ssh-dss",
+                retired: false,
                 what: "SSH public key".to_string(),
             };
             found.push(key.into_occurrence(line_of(text, m.get(1).unwrap().start())));
@@ -70,12 +71,14 @@ struct Key {
     quantum: Quantum,
     bits: Option<u32>,
     weak: bool,
+    /// No longer usable, as an expired certificate is: never urgent.
+    retired: bool,
     what: String,
 }
 
 impl Key {
     fn into_occurrence(self, line: Option<u32>) -> Occurrence {
-        let weak = self.weak || self.bits.is_some_and(|b| b < MIN_RSA_BITS);
+        let weak = !self.retired && (self.weak || self.bits.is_some_and(|b| b < MIN_RSA_BITS));
         Occurrence {
             rule: self.rule.to_string(),
             usage: self.usage,
@@ -100,10 +103,15 @@ fn pem_block(label: &str, body: &str) -> Option<Key> {
     // Legacy encrypted PEM keeps the label but hides the key behind headers.
     let encrypted = body.contains("Proc-Type:");
     let der = decode_pem_body(body);
+    // Source code that names a PEM label, as parsers and their tests do, has no key in between.
+    if der.is_none() && !encrypted {
+        return None;
+    }
     let stored = |rule, (algorithm, bits, quantum): (String, Option<u32>, Quantum), what: &str| Key {
         rule,
         usage: Usage::StoredKey,
         weak: algorithm == "DSA",
+        retired: false,
         algorithm,
         quantum,
         bits,
@@ -141,6 +149,7 @@ fn pem_block(label: &str, body: &str) -> Option<Key> {
                 quantum: catalog::ssh_host_key(&kind),
                 bits,
                 weak: kind == "ssh-dss",
+                retired: false,
                 what: "OpenSSH private key".to_string(),
             })
         }
@@ -150,14 +159,17 @@ fn pem_block(label: &str, body: &str) -> Option<Key> {
 
 fn certificate(der: &[u8]) -> Option<Key> {
     let cert = x509::certificate(der)?;
+    let expired = cert.not_after < crate::timestamp::now();
     Some(Key {
         rule: "certificate.x509",
         usage: Usage::Certificate,
         weak: catalog::is_legacy_signature(&cert.signature.name),
+        retired: expired,
         what: format!(
-            "certificate '{}' signed with {}, expires {}",
+            "certificate '{}' signed with {}, {} {}",
             cert.subject,
             cert.signature.name,
+            if expired { "expired" } else { "expires" },
             cert.expires_on()
         ),
         algorithm: cert.key.name,
