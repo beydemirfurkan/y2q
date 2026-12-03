@@ -78,8 +78,11 @@ there is than on how exposed it is. y2q counts occurrences instead.
 
 Three things keep the counts honest:
 
-- Occurrences under test, documentation and example paths are listed
-  separately and not counted.
+- Occurrences under test, documentation, example and benchmark paths are
+  listed separately and not counted. Vendored code (`vendor`, `node_modules`,
+  `third_party`, `deps`) and type declaration files are not scanned.
+- A weak certificate that has expired is listed under "plan": it can no
+  longer authenticate anything.
 - A classical key exchange in a file that also uses a post-quantum KEM is
   treated as the classical half of a hybrid: it is listed under "plan" with low
   confidence and a note to check that it is never used alone.

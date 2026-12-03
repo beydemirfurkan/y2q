@@ -24,6 +24,10 @@ serde_json = "1.0.154"
 toml = "1.2.3"
 x509-parser = "0.18.1"
 
+# dist reads the homepage for the Homebrew formula.
+[lints.cargo]
+redundant_homepage = "allow"
+
 # The profile that 'dist' will build with
 [profile.dist]
 inherits = "release"

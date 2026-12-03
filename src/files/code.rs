@@ -25,6 +25,9 @@ const RULE_FILES: &[(&str, &str)] = &[
 struct RuleFile {
     /// File extensions the rules apply to, without the dot.
     extensions: Vec<String>,
+    /// No rule in the file applies to lines this pattern matches.
+    #[serde(default)]
+    unless: Option<String>,
     rule: Vec<RuleDef>,
 }
 
@@ -68,6 +71,8 @@ impl Rule {
 }
 
 pub(crate) struct Language {
+    /// Lines the whole rule file leaves alone, such as declarations.
+    unless: Option<Regex>,
     #[cfg_attr(not(test), allow(dead_code))]
     pub name: &'static str,
     extensions: Vec<String>,
@@ -94,7 +99,9 @@ pub(crate) fn languages() -> &'static [Language] {
                         Rule { def, regex, unless }
                     })
                     .collect();
-                Language { name, extensions: file.extensions, set, rules }
+                let unless =
+                    file.unless.as_ref().map(|u| Regex::new(u).unwrap_or_else(|e| panic!("rules/{name}.toml: {e}")));
+                Language { unless, name, extensions: file.extensions, set, rules }
             })
             .collect()
     })
@@ -117,7 +124,7 @@ pub fn scan(extension: &str, text: &str) -> Vec<Occurrence> {
     let beside_pq_kem = post_quantum_kem().is_match(text);
     for language in languages().iter().filter(|l| l.extensions.iter().any(|e| e == extension)) {
         for (index, line) in text.lines().enumerate() {
-            if is_comment(line) {
+            if is_comment(line) || language.unless.as_ref().is_some_and(|unless| unless.is_match(line)) {
                 continue;
             }
             for rule_index in language.set.matches(line) {

@@ -114,7 +114,7 @@ fn render_files(out: &mut String, heading: &str, files: &FileFacts, detail: Deta
     let _ = writeln!(out, "{BOLD}{heading}{BOLD:#}{}{DIM}{scanned}{DIM:#}", gap(heading, &scanned, 0));
 
     let groups = [
-        (Urgency::Now, "secrecy at stake: data recorded today can be decrypted later"),
+        (Urgency::Now, "can be recorded now and decrypted later, or weak today"),
         (Urgency::Plan, "signatures, keys and certificates to migrate by 2035"),
         (Urgency::Ok, "already post-quantum"),
     ];
@@ -166,7 +166,7 @@ fn list(out: &mut String, title: &str, title_width: usize, occurrences: &[&Occur
             Some(line) => format!("{}:{line}", occurrence.path),
             None => occurrence.path.clone(),
         };
-        let left = format!("{:<22} {:<15}", clip(&occurrence.algorithm, 22), occurrence.usage.label());
+        let left = format!("{:<22}  {:<14}", clip(&occurrence.algorithm, 22), occurrence.usage.label());
         let _ = writeln!(out, "    {BOLD}{left}{BOLD:#} {}", clip_start(&location, WIDTH - 4 - 39));
         let _ = writeln!(out, "      {DIM}{}{DIM:#}", clip(&occurrence.evidence, WIDTH - 6));
         if let Some(fix) = &occurrence.fix {
