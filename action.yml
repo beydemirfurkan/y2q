@@ -1,0 +1,115 @@
+name: y2q
+description: Inventory RSA and elliptic-curve cryptography in a repository and fail on new quantum-vulnerable findings
+author: beydemirfurkan
+branding:
+  icon: shield
+  color: purple
+
+inputs:
+  targets:
+    description: What to scan, separated by spaces. Paths, or endpoints such as example.com and ssh://host.
+    default: "."
+  fail-on:
+    description: Fail the step when files have findings this urgent. "now", or "plan" for both. Empty never fails.
+    default: ""
+  fail-under:
+    description: Fail the step when an endpoint scores below this value (0-100).
+    default: ""
+  baseline:
+    description: Path to a baseline file. Findings recorded in it are not counted.
+    default: ""
+  sarif:
+    description: Where to write SARIF for code scanning. Empty writes none.
+    default: y2q.sarif
+  cbom:
+    description: Where to write a CycloneDX 1.6 cryptographic bill of materials. Empty writes none.
+    default: ""
+  args:
+    description: Extra arguments passed to y2q as they are.
+    default: ""
+  version:
+    description: Release to install, such as v0.1.0. "latest" installs the newest release.
+    default: latest
+  token:
+    description: Token used to download the release.
+    default: ${{ github.token }}
+
+outputs:
+  sarif:
+    description: Path of the SARIF file, empty when none was written.
+    value: ${{ inputs.sarif }}
+  cbom:
+    description: Path of the CBOM file, empty when none was written.
+    value: ${{ inputs.cbom }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install y2q
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        Y2Q_VERSION: ${{ inputs.version }}
+        Y2Q_REPOSITORY: beydemirfurkan/y2q
+      run: |
+        set -eo pipefail
+        case "$RUNNER_OS-$RUNNER_ARCH" in
+          Linux-X64) archive=y2q-x86_64-unknown-linux-musl.tar.xz ;;
+          Linux-ARM64) archive=y2q-aarch64-unknown-linux-musl.tar.xz ;;
+          macOS-ARM64) archive=y2q-aarch64-apple-darwin.tar.xz ;;
+          macOS-X64) archive=y2q-x86_64-apple-darwin.tar.xz ;;
+          Windows-X64) archive=y2q-x86_64-pc-windows-msvc.zip ;;
+          *) echo "::error::y2q has no build for $RUNNER_OS $RUNNER_ARCH"; exit 1 ;;
+        esac
+
+        dir="$RUNNER_TEMP/y2q"
+        rm -rf "$dir" && mkdir -p "$dir"
+        if [ "$Y2Q_VERSION" = latest ]; then
+          gh release download --repo "$Y2Q_REPOSITORY" --pattern "$archive" --pattern "$archive.sha256" --dir "$dir"
+        else
+          gh release download "$Y2Q_VERSION" --repo "$Y2Q_REPOSITORY" --pattern "$archive" --pattern "$archive.sha256" --dir "$dir"
+        fi
+
+        cd "$dir"
+        if command -v sha256sum >/dev/null; then
+          sha256sum -c "$archive.sha256"
+        else
+          shasum -a 256 -c "$archive.sha256"
+        fi
+        case "$archive" in
+          *.zip) unzip -q "$archive" ;;
+          *) tar -xf "$archive" ;;
+        esac
+        binary=$(find "$dir" -type f \( -name y2q -o -name y2q.exe \) | head -n 1)
+        dirname "$binary" >> "$GITHUB_PATH"
+        "$binary" --version
+
+    - name: Run y2q
+      shell: bash
+      env:
+        IN_TARGETS: ${{ inputs.targets }}
+        IN_FAIL_ON: ${{ inputs.fail-on }}
+        IN_FAIL_UNDER: ${{ inputs.fail-under }}
+        IN_BASELINE: ${{ inputs.baseline }}
+        IN_SARIF: ${{ inputs.sarif }}
+        IN_CBOM: ${{ inputs.cbom }}
+        IN_ARGS: ${{ inputs.args }}
+      run: |
+        # Targets and extra arguments are split on spaces; nothing is expanded as a pattern.
+        set -f
+        set -- $IN_ARGS
+        if [ -n "$IN_FAIL_ON" ]; then set -- "$@" --fail-on "$IN_FAIL_ON"; fi
+        if [ -n "$IN_FAIL_UNDER" ]; then set -- "$@" --fail-under "$IN_FAIL_UNDER"; fi
+        if [ -n "$IN_BASELINE" ]; then set -- "$@" --baseline "$IN_BASELINE"; fi
+        if [ -n "$IN_SARIF" ]; then set -- "$@" "--sarif=$IN_SARIF"; fi
+        if [ -n "$IN_CBOM" ]; then set -- "$@" "--cbom=$IN_CBOM"; fi
+
+        status=0
+        y2q "$@" $IN_TARGETS > "$RUNNER_TEMP/y2q-report.txt" || status=$?
+        cat "$RUNNER_TEMP/y2q-report.txt"
+        {
+          echo '```'
+          cat "$RUNNER_TEMP/y2q-report.txt"
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
+        exit "$status"

@@ -73,16 +73,29 @@ Findings in tests, documentation and examples are listed separately and kept
 out of the counts. Rules live in [`rules/`](rules); adding one is a few lines of
 TOML, see [docs/rules.md](docs/rules.md).
 
-## Build
+## Install
+
+There is no release yet. Until there is, build from source with a current Rust
+toolchain:
 
 ```sh
 cargo build --release
 ./target/release/y2q example.com
 ```
 
+## In CI
+
+y2q ships a GitHub Action and a container image, and writes SARIF for code
+scanning. See [docs/ci.md](docs/ci.md).
+
 ## How to read the results
 
 See [docs/scoring.md](docs/scoring.md).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). To report a security problem, see
+[SECURITY.md](SECURITY.md).
 
 ## License
 
