@@ -1,0 +1,53 @@
+# Runs the GitHub Action from this repository on every runner type it supports.
+name: action
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - action.yml
+      - .github/workflows/action-test.yml
+
+permissions:
+  contents: read
+
+env:
+  # Pinned until the first stable release; "latest" skips prereleases.
+  Y2Q_RELEASE: v0.1.0-rc.1
+
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Scan and write both files
+        uses: ./
+        with:
+          targets: tests/fixtures/sample/deploy tests/fixtures/sample/keys/rsa1024.pem
+          version: ${{ env.Y2Q_RELEASE }}
+          cbom: cbom.json
+
+      - name: Both files were written
+        shell: bash
+        run: |
+          grep -q '"version": "2.1.0"' y2q.sarif
+          grep -q '"bomFormat": "CycloneDX"' cbom.json
+
+      - name: Scan with a limit that is crossed
+        id: gate
+        continue-on-error: true
+        uses: ./
+        with:
+          targets: tests/fixtures/sample/deploy
+          fail-on: now
+          sarif: ""
+          version: ${{ env.Y2Q_RELEASE }}
+
+      - name: The limit failed the step
+        shell: bash
+        run: test "${{ steps.gate.outcome }}" = failure
