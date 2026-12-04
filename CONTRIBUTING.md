@@ -46,8 +46,11 @@ a missed one, so false positives are treated as bugs.
 Releases are built by [dist](https://axodotdev.github.io/cargo-dist/) when a
 version tag is pushed.
 
-1. Set `version` in `Cargo.toml`, run `cargo build` to update `Cargo.lock`, merge.
+1. Set `version` in `Cargo.toml`, run `cargo build` to update `Cargo.lock`,
+   add the release to `CHANGELOG.md`, merge.
 2. `git tag v0.1.0 && git push origin v0.1.0`
+3. Copy `y2q.rb` from the release assets to `Formula/y2q.rb` in
+   [beydemirfurkan/homebrew-tap](https://github.com/beydemirfurkan/homebrew-tap).
 
 The release workflow builds the archives and installers, creates the GitHub
 release and pushes the container image to `ghcr.io`. After changing

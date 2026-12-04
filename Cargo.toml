@@ -1,6 +1,6 @@
 [package]
 name = "y2q"
-version = "0.1.0-rc.1"
+version = "0.1.0"
 edition = "2024"
 description = "Post-quantum readiness scanner for TLS and SSH endpoints, server configuration, keys and source code"
 license = "Apache-2.0"
