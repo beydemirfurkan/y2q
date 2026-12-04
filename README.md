@@ -14,7 +14,10 @@ source code and dependencies, and tells you what to change first.
 
 [Quick start](#quick-start) · [What it finds](#what-it-finds) · [The web today](#the-web-today) · [In CI](#in-ci) · [AI agents](#ai-agents) · [FAQ](#faq)
 
-![y2q scanning an endpoint, three endpoints and a directory](docs/assets/demo.gif)
+<img src="docs/assets/demo.gif" width="830" alt="y2q scanning cloudflare.com, github.com and ssh://github.com, then a directory of server settings">
+
+<sub>Same company, two answers: GitHub's SSH already uses post-quantum key exchange, its HTTPS does not.<br>
+Then a directory: the line to change, and how.</sub>
 
 </div>
 
