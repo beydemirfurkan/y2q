@@ -24,13 +24,13 @@ def scan(y2q, hosts, jobs, timeout):
     with tempfile.TemporaryDirectory() as tmp:
         listing = pathlib.Path(tmp, "hosts.txt")
         output = pathlib.Path(tmp, "report.json")
-        listing.write_text("\n".join(hosts) + "\n")
+        listing.write_text("\n".join(hosts) + "\n", encoding="utf-8")
         subprocess.run(
             [y2q, "-f", str(listing), f"--json={output}", "--jobs", str(jobs), "--timeout", str(timeout)],
             stdout=subprocess.DEVNULL,
             check=False,
         )
-        report = json.loads(output.read_text())
+        report = json.loads(output.read_text(encoding="utf-8"))
     return {target["target"].rsplit(":", 1)[0]: target for target in report["targets"]}
 
 
@@ -91,7 +91,7 @@ def main():
     args = parser.parse_args()
 
     ranking = []
-    with open(args.tranco) as lines:
+    with open(args.tranco, encoding="utf-8") as lines:
         for line in lines:
             rank, _, domain = line.strip().partition(",")
             if domain:
@@ -101,13 +101,13 @@ def main():
         "tr": [entry for entry in ranking if entry[1].endswith(".tr")][: args.tr],
     }
 
-    version = subprocess.run([args.y2q, "--version"], capture_output=True, text=True, check=True).stdout.strip()
+    version = subprocess.run([args.y2q, "--version"], capture_output=True, text=True, encoding="utf-8", check=True).stdout.strip()
     out = pathlib.Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     for name, ranked in lists.items():
         rows = measure(args.y2q, ranked, args.jobs, args.timeout)
         document = {"tranco_list": args.list_id, "tool": version, "sites": rows}
-        (out / f"sites-{name}.json").write_text(json.dumps(document, indent=1) + "\n")
+        (out / f"sites-{name}.json").write_text(json.dumps(document, indent=1) + "\n", encoding="utf-8")
         answered = sum(1 for row in rows if "error" not in row)
         print(f"{name}: {answered} of {len(rows)} answered")
 

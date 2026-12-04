@@ -93,8 +93,8 @@ def repositories_section(document):
 
 def main():
     data = pathlib.Path(sys.argv[1])
-    world = json.loads((data / "sites-global.json").read_text())
-    turkey = json.loads((data / "sites-tr.json").read_text())
+    world = json.loads((data / "sites-global.json").read_text(encoding="utf-8"))
+    turkey = json.loads((data / "sites-tr.json").read_text(encoding="utf-8"))
     lines = [
         f"# Results, {data.name}",
         "",
@@ -105,8 +105,8 @@ def main():
     lines += sites_section("The 100 highest-ranked .tr domains", turkey, listing=True)
     repositories = data / "repositories.json"
     if repositories.exists():
-        lines += repositories_section(json.loads(repositories.read_text()))
-    (data / "summary.md").write_text("\n".join(lines))
+        lines += repositories_section(json.loads(repositories.read_text(encoding="utf-8")))
+    (data / "summary.md").write_text("\n".join(lines), encoding="utf-8")
     print(f"wrote {data / 'summary.md'}")
 
 
