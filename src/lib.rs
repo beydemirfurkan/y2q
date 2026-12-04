@@ -7,6 +7,7 @@ pub mod baseline;
 pub mod catalog;
 pub mod cbom;
 pub mod files;
+pub mod mcp;
 pub mod model;
 pub mod probe;
 pub mod report;

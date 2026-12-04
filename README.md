@@ -2,7 +2,9 @@
 
 **Find where you still rely on RSA and elliptic curves, and what to move first.**
 
-[Türkçe](README.tr.md)
+[![CI](https://github.com/beydemirfurkan/y2q/actions/workflows/ci.yml/badge.svg)](https://github.com/beydemirfurkan/y2q/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/beydemirfurkan/y2q)](https://github.com/beydemirfurkan/y2q/releases)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 ![y2q scanning an endpoint, three endpoints and a directory](docs/assets/demo.gif)
 
@@ -53,8 +55,68 @@ directory gets counts. Both use three labels:
 | **ok** | Post-quantum or hybrid already. |
 
 Every finding comes with what y2q saw, as a file and line or as the handshake
-it completed, and where y2q knows it, the setting that fixes it. How the score
-is calculated: [docs/scoring.md](docs/scoring.md).
+it completed, and where y2q knows it, the setting that fixes it.
+
+Endpoints:
+
+```console
+$ y2q cloudflare.com github.com ssh://github.com
+cloudflare.com:443 (TLS)                                                  90/100
+  key exchange    X25519MLKEM768 (hybrid post-quantum)                        ok
+  authentication  ECDSA P-256 key, ecdsa-with-SHA256                        plan
+  protocol        TLS 1.3, TLS13_AES_256_GCM_SHA384                           ok
+
+github.com:443 (TLS)                                                      20/100
+  key exchange    x25519 (classical)                                     act now
+  authentication  ECDSA P-256 key, ecdsa-with-SHA256                        plan
+  protocol        TLS 1.3, TLS13_AES_128_GCM_SHA256                           ok
+
+  act now  Key exchange is not post-quantum
+    Sessions use x25519. Someone who records this traffic today could decrypt it
+    once a large quantum computer exists (harvest now, decrypt later).
+    Fix: Enable the hybrid group X25519MLKEM768. OpenSSL 3.5 and newer offer it
+    by default, so check that the server's group list does not leave it out
+    (nginx: remove `ssl_ecdh_curve`, or set `ssl_ecdh_curve
+    X25519MLKEM768:X25519:prime256v1;`). If a CDN or load balancer terminates
+    TLS, enable it there.
+    Seen: handshake completed with x25519; no post-quantum group accepted
+
+github.com:22 (SSH)                                                       90/100
+  key exchange    mlkem768x25519-sha256 (hybrid post-quantum)                 ok
+  authentication  ssh-ed25519, ecdsa-sha2-nistp256, rsa-sha2-512, rsa-s...  plan
+  protocol        SSH-2.0-91c8027f                                            ok
+
+3 endpoints: 3 scanned, mean score 67, 2 with post-quantum key exchange
+How to read this: https://github.com/beydemirfurkan/y2q/blob/main/docs/scoring.md
+```
+
+A directory:
+
+```console
+$ y2q deploy
+deploy (files)                                                           3 files
+  act now      3  can be recorded now and decrypted later, or weak today
+  plan         0  signatures, keys and certificates to migrate by 2035
+  ok           1  already post-quantum
+
+  act now  classical key exchange 2, TLS 1.3 not enabled 1
+    TLS 1.3 not enabled     configuration  nginx/site.conf:3
+      ssl_protocols TLSv1.2;
+      Fix: Enable TLS 1.3: post-quantum key exchange is not defined for older
+      versions.
+    classical key exchange  configuration  nginx/site.conf:4
+      ssl_ecdh_curve X25519:prime256v1;
+      Fix: Put X25519MLKEM768 at the front of the list (it needs OpenSSL 3.5 or
+      newer), or drop the setting to use the library's defaults.
+    classical key exchange  configuration  ssh/sshd_config:3
+      KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256
+      Fix: Put mlkem768x25519-sha256 and sntrup761x25519-sha512 at the front of
+      the list, or drop the line to use OpenSSH's defaults.
+
+How to read this: https://github.com/beydemirfurkan/y2q/blob/main/docs/scoring.md
+```
+
+How the score is calculated: [docs/scoring.md](docs/scoring.md).
 
 ## What it looks at
 
@@ -75,6 +137,30 @@ give it.
 In files, findings under tests, documentation and examples are listed
 separately and kept out of the counts, and vendored code is skipped. A false
 alarm costs the reader more than a miss, so y2q treats false positives as bugs.
+
+## With an AI agent
+
+Finding the old algorithms is the tedious half of a migration, and changing
+them is the other half. A coding agent can do both when the scanner gives it a
+file, a line and a fix, so y2q is built to be run by one: no configuration, no
+prompts, JSON on request.
+
+```sh
+y2q --json .                       # any agent that can run a command
+claude mcp add y2q -- y2q mcp      # as an MCP server, here for Claude Code
+npx skills add beydemirfurkan/y2q  # a skill that teaches the whole loop
+```
+
+A prompt that works as it is:
+
+> Run `y2q --json .` and read the findings. Fix the ones with urgency `now`
+> that are server settings. For `now` findings in code, propose a migration to
+> hybrid key exchange and wait for my answer. List the `plan` findings without
+> changing them. Run y2q again and show me the counts before and after.
+
+The JSON format, the MCP tool and setup for other clients:
+[docs/agents.md](docs/agents.md). Agents working on y2q itself start at
+[AGENTS.md](AGENTS.md).
 
 ## In CI
 
@@ -134,6 +220,14 @@ Method, raw data and the scripts to repeat it: [study/](study/README.md).
 
 The first step in every one of these plans is the same: find out where the old
 algorithms are. That is the step y2q does.
+
+## Next to other tools
+
+y2q does not replace [testssl.sh](https://github.com/testssl/testssl.sh) or
+[ssh-audit](https://github.com/jtesta/ssh-audit). They check an endpoint
+against today's attacks in far more depth. y2q asks one question, about a
+later attacker, and asks it of endpoints, settings and code alike so that the
+answers can be compared and tracked in CI.
 
 ## Limits
 
