@@ -47,7 +47,7 @@ fn json_report_parses_and_counts() {
     let output = y2q(&["--json", SAMPLE]);
     assert_eq!(code(&output), 0);
     let report: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
-    assert_eq!(report["summary"]["inventory"]["act_now"], 10);
+    assert_eq!(report["summary"]["inventory"]["act_now"], 11);
     assert!(report["summary"].get("failed").is_none());
 }
 

@@ -78,8 +78,8 @@ is counted, not scored. Every finding has one label:
 | SSH endpoint | Key exchange and host key algorithms |
 | Keys and certificates | PEM, DER, OpenSSH, certificate requests, Java keystores: algorithm, key size, signature algorithm. Encrypted keys and PKCS#12 files are listed without an algorithm |
 | Server configuration | OpenSSH, nginx, Apache httpd, HAProxy |
-| Source code | Python, JavaScript/TypeScript, Go, Java/Kotlin: cryptography API calls, JWT algorithms |
-| Dependencies | `package.json`, `requirements*.txt`, `pyproject.toml`, `Pipfile`, `go.mod`, `Cargo.toml` |
+| Source code | Python, JavaScript/TypeScript, Go, Java/Kotlin, Rust, C/C++ (OpenSSL), C#, Ruby, PHP: cryptography API calls, JWT algorithms |
+| Dependencies | `package.json`, `requirements*.txt`, `pyproject.toml`, `Pipfile`, `go.mod`, `Cargo.toml`, `pom.xml`, `build.gradle(.kts)`, `*.csproj`, `packages.config` |
 
 - **Network.** An endpoint receives one TLS handshake and a few ClientHello
   messages, or an SSH version and algorithm exchange. No login, no application

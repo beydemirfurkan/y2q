@@ -1,0 +1,84 @@
+# PHP: the OpenSSL and Sodium extensions, phpseclib.
+
+extensions = ["php"]
+
+[[rule]]
+id = "php.openssl.rsa"
+pattern = '''\bOPENSSL_KEYTYPE_RSA\b'''
+algorithm = "RSA"
+usage = "key_generation"
+confidence = "high"
+example = "$key = openssl_pkey_new(['private_key_bits' => 2048, 'private_key_type' => OPENSSL_KEYTYPE_RSA]);"
+
+[[rule]]
+id = "php.openssl.ec"
+pattern = '''\bOPENSSL_KEYTYPE_EC\b'''
+algorithm = "ECC"
+usage = "key_generation"
+confidence = "high"
+example = "$key = openssl_pkey_new(['curve_name' => 'prime256v1', 'private_key_type' => OPENSSL_KEYTYPE_EC]);"
+
+[[rule]]
+id = "php.openssl.dh"
+pattern = '''\bOPENSSL_KEYTYPE_DH\b|\bopenssl_dh_compute_key\s*\('''
+algorithm = "Diffie-Hellman"
+usage = "key_exchange"
+confidence = "high"
+example = "$secret = openssl_dh_compute_key($peer_public, $key);"
+
+[[rule]]
+id = "php.openssl.dsa"
+pattern = '''\bOPENSSL_KEYTYPE_DSA\b'''
+algorithm = "DSA"
+usage = "signature"
+confidence = "high"
+example = "$key = openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_DSA]);"
+
+[[rule]]
+id = "php.openssl.rsa-encrypt"
+pattern = '''\bopenssl_(public_encrypt|private_decrypt)\s*\('''
+algorithm = "RSA"
+usage = "encryption"
+confidence = "high"
+example = "openssl_public_encrypt($data, $sealed, $public_key, OPENSSL_PKCS1_OAEP_PADDING);"
+
+[[rule]]
+id = "php.openssl.derive"
+pattern = '''\bopenssl_pkey_derive\s*\('''
+algorithm = "ECDH"
+usage = "key_exchange"
+confidence = "high"
+example = "$secret = openssl_pkey_derive($peer_public, $private_key);"
+
+[[rule]]
+id = "php.sodium.kx"
+pattern = '''\bsodium_crypto_(box_keypair|box_seed_keypair|kx_keypair|kx_seed_keypair|scalarmult)\s*\('''
+algorithm = "X25519"
+usage = "key_exchange"
+confidence = "high"
+example = "$keypair = sodium_crypto_box_keypair();"
+
+[[rule]]
+id = "php.sodium.sign"
+pattern = '''\bsodium_crypto_sign_(keypair|seed_keypair|detached)\s*\('''
+algorithm = "Ed25519"
+usage = "signature"
+confidence = "high"
+example = "$signature = sodium_crypto_sign_detached($message, $secret_key);"
+counter_example = "$ok = sodium_crypto_sign_verify_detached($signature, $message, $public_key);"
+
+[[rule]]
+id = "php.phpseclib.rsa"
+pattern = '''\bRSA::createKey\s*\('''
+algorithm = "RSA"
+usage = "key_generation"
+confidence = "high"
+example = "$private = RSA::createKey(2048);"
+
+[[rule]]
+id = "php.phpseclib.ec"
+pattern = '''\bEC::createKey\s*\('''
+algorithm = "ECC"
+usage = "key_generation"
+confidence = "high"
+example = "$private = EC::createKey('secp256r1');"

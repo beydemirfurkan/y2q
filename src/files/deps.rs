@@ -13,6 +13,9 @@ enum Ecosystem {
     PyPi,
     Go,
     Cargo,
+    /// Maven and Gradle, by `group:artifact`.
+    Maven,
+    NuGet,
 }
 
 struct Known {
@@ -67,6 +70,15 @@ const KNOWN: &[Known] = &[
     post_quantum(Ecosystem::Cargo, "ml-dsa", "ML-DSA"),
     post_quantum(Ecosystem::Cargo, "pqcrypto", "ML-KEM/ML-DSA"),
     post_quantum(Ecosystem::Cargo, "oqs", "ML-KEM/ML-DSA"),
+    classical(Ecosystem::Maven, "net.i2p.crypto:eddsa", "Ed25519"),
+    classical(Ecosystem::Maven, "org.whispersystems:curve25519-java", "X25519/Ed25519"),
+    classical(Ecosystem::Maven, "org.web3j:crypto", "ECDSA secp256k1"),
+    classical(Ecosystem::Maven, "fr.acinq.secp256k1:secp256k1-kmp-jvm", "ECDSA secp256k1"),
+    post_quantum(Ecosystem::Maven, "org.openquantumsafe:liboqs-java", "ML-KEM/ML-DSA"),
+    classical(Ecosystem::NuGet, "NSec.Cryptography", "X25519/Ed25519"),
+    classical(Ecosystem::NuGet, "Chaos.NaCl.Standard", "X25519/Ed25519"),
+    classical(Ecosystem::NuGet, "NBitcoin.Secp256k1", "ECDSA secp256k1"),
+    classical(Ecosystem::NuGet, "Secp256k1.Net", "ECDSA secp256k1"),
 ];
 
 /// True when the file name is a manifest this module reads.
@@ -80,6 +92,11 @@ fn ecosystem(file_name: &str) -> Option<Ecosystem> {
         "pyproject.toml" | "Pipfile" => Some(Ecosystem::PyPi),
         "go.mod" => Some(Ecosystem::Go),
         "Cargo.toml" => Some(Ecosystem::Cargo),
+        "pom.xml" | "build.gradle" | "build.gradle.kts" => Some(Ecosystem::Maven),
+        "packages.config" | "Directory.Packages.props" => Some(Ecosystem::NuGet),
+        name if name.ends_with(".csproj") || name.ends_with(".fsproj") || name.ends_with(".vbproj") => {
+            Some(Ecosystem::NuGet)
+        }
         name if name.starts_with("requirements") && name.ends_with(".txt") => Some(Ecosystem::PyPi),
         _ => None,
     }
@@ -123,6 +140,8 @@ fn declared(ecosystem: Ecosystem, file_name: &str, text: &str) -> Vec<(u32, Stri
             lines.filter_map(|(n, line)| requirement(line).map(|name| (n, name))).collect()
         }
         Ecosystem::PyPi => python_toml(lines),
+        Ecosystem::Maven => maven(lines),
+        Ecosystem::NuGet => lines.filter_map(|(n, line)| nuget(line).map(|name| (n, name))).collect(),
     }
 }
 
@@ -292,6 +311,53 @@ fn normalise(name: &str) -> String {
     name.to_ascii_lowercase().replace(['_', '.'], "-")
 }
 
+/// pom.xml `<groupId>`/`<artifactId>` pairs and Gradle `group:artifact:version` strings.
+fn maven<'a>(lines: impl Iterator<Item = (u32, &'a str)>) -> Vec<(u32, String)> {
+    let tag = |line: &str, name: &str| {
+        let open = format!("<{name}>");
+        let close = format!("</{name}>");
+        let start = line.find(&open)? + open.len();
+        let end = line[start..].find(&close)? + start;
+        Some(line[start..end].trim().to_string())
+    };
+    let mut found = Vec::new();
+    let mut group: Option<String> = None;
+    for (n, line) in lines {
+        if let Some(g) = tag(line, "groupId") {
+            group = Some(g);
+        }
+        if let (Some(g), Some(artifact)) = (&group, tag(line, "artifactId")) {
+            found.push((n, format!("{g}:{artifact}")));
+            group = None;
+            continue;
+        }
+        // Gradle: implementation("group:artifact:1.0") or implementation 'group:artifact:1.0'
+        let (strings, _) = quoted(line);
+        for coordinate in strings {
+            let parts: Vec<&str> = coordinate.split(':').collect();
+            if parts.len() >= 2 && parts[..2].iter().all(|p| !p.is_empty() && !p.contains(' ')) {
+                found.push((n, format!("{}:{}", parts[0], parts[1])));
+            }
+        }
+    }
+    found
+}
+
+/// `<PackageReference Include="Name" ...>`, `<PackageVersion Include=...>` and
+/// packages.config `<package id="Name" ...>`.
+fn nuget(line: &str) -> Option<String> {
+    let attribute = if line.contains("<PackageReference") || line.contains("<PackageVersion") {
+        "Include=\""
+    } else if line.contains("<package ") {
+        "id=\""
+    } else {
+        return None;
+    };
+    let start = line.find(attribute)? + attribute.len();
+    let end = line[start..].find('"')? + start;
+    Some(line[start..end].to_string())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -372,6 +438,25 @@ mod tests {
         let found = scan("Cargo.toml", text);
         let got: Vec<_> = found.iter().map(|o| (o.line, o.algorithm.as_str())).collect();
         assert_eq!(got, [(Some(9), "ECC P-256"), (Some(11), "Ed25519")]);
+    }
+
+    #[test]
+    fn maven_gradle_and_nuget() {
+        let pom =
+            "<dependency>\n  <groupId>net.i2p.crypto</groupId>\n  <artifactId>eddsa</artifactId>\n</dependency>\n";
+        assert_eq!(scan("pom.xml", pom)[0].line, Some(3));
+        assert_eq!(
+            algorithms("build.gradle.kts", "implementation(\"org.web3j:crypto:4.12.0\")\n"),
+            ["ECDSA secp256k1"]
+        );
+        assert_eq!(
+            algorithms("App.csproj", "<PackageReference Include=\"NSec.Cryptography\" Version=\"24.4.0\" />\n"),
+            ["X25519/Ed25519"]
+        );
+        assert_eq!(
+            algorithms("packages.config", "<package id=\"Secp256k1.Net\" version=\"1.0\" />\n"),
+            ["ECDSA secp256k1"]
+        );
     }
 
     #[test]
