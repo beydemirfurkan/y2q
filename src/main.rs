@@ -74,7 +74,9 @@ enum Command {
     Mcp,
 }
 
-/// Exit status when nothing could be scanned or the input was wrong.
+/// Exit status when a limit given with --fail-on or --fail-under is crossed.
+const EXIT_LIMIT: u8 = 1;
+/// Exit status when a target could not be scanned or the input was wrong.
 const EXIT_ERROR: u8 = 2;
 
 fn main() -> ExitCode {
@@ -103,9 +105,11 @@ fn main() -> ExitCode {
         return fail("no targets given; try `y2q example.com` or `y2q ssh://example.com`");
     }
 
-    let mut targets = Vec::with_capacity(inputs.len());
+    let mut targets: Vec<Target> = Vec::with_capacity(inputs.len());
     for input in &inputs {
         match Target::parse(input) {
+            // The same target twice would be scanned and reported twice.
+            Ok(target) if targets.contains(&target) => {}
             Ok(target) => targets.push(target),
             Err(e) => return fail(&e),
         }
@@ -158,17 +162,25 @@ fn main() -> ExitCode {
         anstream::print!("{}", report::text(&report, cli.verbose));
     }
 
-    if report.summary.scanned == 0 {
+    exit_code(&report, cli.fail_under, cli.fail_on.as_deref())
+}
+
+/// A target that could not be scanned fails the run: a gate cannot pass what
+/// it did not see. Otherwise the limits decide.
+fn exit_code(report: &Report, fail_under: Option<u8>, fail_on: Option<&str>) -> ExitCode {
+    if report.summary.failed > 0 {
+        let failed = report.summary.failed;
+        anstream::eprintln!("y2q: {failed} target{} could not be scanned", if failed == 1 { "" } else { "s" });
         return ExitCode::from(EXIT_ERROR);
     }
     let below = |limit: u8| report.targets.iter().filter_map(|t| t.score).any(|s| s.total < limit);
     let inventory = report.summary.inventory.as_ref();
-    let found = match cli.fail_on.as_deref() {
+    let found = match fail_on {
         Some("now") => inventory.is_some_and(|i| i.act_now > 0),
         Some(_) => inventory.is_some_and(|i| i.act_now + i.plan > 0),
         None => false,
     };
-    if cli.fail_under.is_some_and(below) || found { ExitCode::from(1) } else { ExitCode::SUCCESS }
+    if fail_under.is_some_and(below) || found { ExitCode::from(EXIT_LIMIT) } else { ExitCode::SUCCESS }
 }
 
 fn fail(message: &str) -> ExitCode {

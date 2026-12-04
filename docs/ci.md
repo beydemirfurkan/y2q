@@ -96,4 +96,7 @@ y2q:
 |---|---|
 | 0 | Scan finished and no limit was crossed |
 | 1 | `--fail-on` or `--fail-under` was crossed |
-| 2 | Nothing could be scanned, or the arguments were wrong |
+| 2 | A target could not be scanned, or the arguments were wrong |
+
+An unreachable endpoint fails the run with 2 even when the others pass: a
+gate cannot vouch for what it did not see.

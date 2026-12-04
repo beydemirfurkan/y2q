@@ -101,8 +101,8 @@ is counted, not scored. Every finding has one label:
 | `--write-baseline FILE` | Record the current file findings |
 | `--baseline FILE` | Ignore recorded findings, so only new ones count |
 
-Exit status: `0` scanned, `1` a `--fail-*` limit was crossed, `2` nothing could
-be scanned or the arguments were wrong.
+Exit status: `0` scanned, `1` a `--fail-*` limit was crossed, `2` a target could
+not be scanned or the arguments were wrong.
 
 ```yaml
 - uses: beydemirfurkan/y2q@v0.1.0

@@ -88,4 +88,4 @@ y2q . --baseline .y2q-baseline.json --fail-on now   # exit 1 only on new finding
 ## Exit codes
 
 `0` scanned; `1` a gate set with `--fail-on` or `--fail-under` failed; `2`
-nothing could be scanned or the arguments were wrong.
+a target could not be scanned or the arguments were wrong.

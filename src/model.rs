@@ -295,6 +295,9 @@ pub struct Summary {
     pub targets: usize,
     /// Targets that could be scanned.
     pub scanned: usize,
+    /// Targets that could not be scanned; each carries its `error`.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub failed: usize,
     /// Mean score of the endpoints that could be scanned.
     pub score: Option<u8>,
     /// Endpoints whose key exchange is already post-quantum.
@@ -332,6 +335,7 @@ impl Report {
         let summary = Summary {
             targets: targets.len(),
             scanned: targets.iter().filter(|t| t.error.is_none()).count(),
+            failed: targets.iter().filter(|t| t.error.is_some()).count(),
             score,
             pq_key_exchange: targets.iter().filter(|t| t.pq_key_exchange()).count(),
             inventory,
