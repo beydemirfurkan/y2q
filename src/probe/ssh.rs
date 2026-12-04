@@ -119,4 +119,11 @@ mod tests {
         let mut none = io::Cursor::new(b"HTTP/1.1 400 Bad Request\r\n".to_vec());
         assert!(read_banner(&mut none).is_err());
     }
+
+    #[test]
+    fn hostile_kexinit_packets_never_panic() {
+        for case in crate::testing::mutations(&kexinit("mlkem768x25519-sha256", "ssh-ed25519")) {
+            let _ = parse_kexinit(&case);
+        }
+    }
 }

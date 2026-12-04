@@ -15,5 +15,7 @@ pub mod sarif;
 pub mod scan;
 pub mod score;
 pub mod target;
+#[cfg(test)]
+pub(crate) mod testing;
 pub mod timestamp;
 pub mod x509;

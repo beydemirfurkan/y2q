@@ -239,4 +239,14 @@ mod tests {
         assert_eq!(r.u8(), Some(1));
         assert_eq!(r.u24(), Some(hello.len() - 9));
     }
+
+    #[test]
+    fn hostile_server_hellos_never_panic() {
+        let mut ext = Vec::new();
+        put_ext(&mut ext, 43, &[0x03, 0x04]);
+        put_ext(&mut ext, 51, &[0x11, 0xEC]);
+        for case in crate::testing::mutations(&server_hello(&ext)) {
+            let _ = parse_server_hello(&case);
+        }
+    }
 }
