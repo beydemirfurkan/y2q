@@ -78,11 +78,23 @@ function definitions, benchmark and fuzzing directories, vendored test keys,
 expired certificates and one PEM label in a parser's source. Each of those
 became a fix in y2q before the published run.
 
-The published run has 44 urgent findings, read again: all are real calls or
-real keys. 24 are Go's own cryptography library, 3 are keys in traefik's
-`integration/` test directory, which y2q does not recognise as tests, 3 are
-performance scripts, and 14 are application code that encrypts or agrees on
-keys with RSA or elliptic curves.
+The run with 0.1.0-rc.1 had 44 urgent findings. Repeating it with 0.1.0,
+which added rules for C and reads Java keystores, gave three new ones, read
+by hand like the rest. Two were false positives and became fixes before the
+published run: an OpenSSL fallback under `#elif` reported as turning TLS 1.3
+off ([#22](https://github.com/beydemirfurkan/y2q/pull/22)), and SHA-1 on a
+self-signed Android signing key called weak today
+([#21](https://github.com/beydemirfurkan/y2q/pull/21)).
+
+The published run, made with the 0.1.0 release, has 45 urgent findings: all
+are real calls or real keys. 24 are Go's own cryptography library, 3 are keys
+in traefik's `integration/` test directory, which y2q does not recognise as
+tests, 3 are performance scripts, and 15 are application code that encrypts or
+agrees on keys with RSA or elliptic curves.
+
+Of the 229 domains that did not answer, 189 failed because the name does not
+resolve: infrastructure domains with no web address. Four ended with an `internal_error` alert from the server; OpenSSL 3.5
+gets the same alert from them, with or without a server name.
 
 ## Running it again
 
