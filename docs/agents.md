@@ -28,7 +28,7 @@ A prompt that works as it is:
 |---|---|
 | 0 | Scanned. Findings alone do not change the exit code. |
 | 1 | A gate failed: `--fail-on now`, `--fail-on plan` or `--fail-under N`. |
-| 2 | Nothing could be scanned, or the arguments were wrong. The reason is on standard error. |
+| 2 | A target could not be scanned, or the arguments were wrong. The reason is on standard error, and each failed target carries its `error` in the report. |
 
 ### The JSON report
 
@@ -109,7 +109,8 @@ A prompt that works as it is:
 | `confidence` | `high`, `medium`, `low` |
 | `usage` | `key_exchange`, `encryption`, `signature`, `key_generation`, `stored_key`, `certificate`, `configuration`, `dependency` |
 
-- A target that could not be scanned has `error` and nothing else.
+- A target that could not be scanned has `error` and nothing else;
+  `summary.failed` counts them, and is left out when it is zero.
 - An SSH endpoint has `ssh` in place of `tls`: the `banner`, and `kex` and
   `host_keys` as lists of `{ "name", "quantum" }` in the server's order.
 - `summary.score` is the mean of the endpoint scores; `summary.inventory` is
