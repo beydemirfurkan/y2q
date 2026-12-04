@@ -191,7 +191,9 @@ fn finding_result(target: &str, finding: &Finding) -> Value {
 /// Code scanning resolves relative locations against the repository root.
 fn artifact_location(target: &str, target_is_dir: bool, path: &str, cwd: Option<&Path>) -> Value {
     let joined = if target_is_dir { Path::new(target).join(path) } else { PathBuf::from(path) };
-    let relative = if joined.is_absolute() {
+    // `has_root`, not `is_absolute`: on Windows `\work\repo` has no drive
+    // letter, so it is not absolute, yet it is no relative path either.
+    let relative = if joined.has_root() {
         cwd.and_then(|cwd| joined.strip_prefix(cwd).ok()).map(Path::to_path_buf)
     } else {
         Some(joined.clone())

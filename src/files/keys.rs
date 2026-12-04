@@ -373,4 +373,20 @@ mod tests {
         assert!(scan("-----BEGIN PGP MESSAGE-----\nabc\n-----END PGP MESSAGE-----\n").is_empty());
         assert!(scan("ssh-rsa is an algorithm name, not a key").is_empty());
     }
+
+    #[test]
+    fn hostile_keys_never_panic() {
+        let der = include_bytes!("../../tests/fixtures/sample/keys/cert-rsa.der");
+        for case in crate::testing::mutations(der) {
+            let _ = der_certificate(&case);
+            let _ = pkcs8_key(&case);
+            let _ = sec1_curve(&case);
+            let _ = openssh_private(&case);
+            let _ = ssh_blob(&case);
+        }
+        let pem = include_str!("../../tests/fixtures/sample/keys/id_rsa");
+        for case in crate::testing::mutations(pem.as_bytes()) {
+            let _ = scan(&String::from_utf8_lossy(&case));
+        }
+    }
 }
