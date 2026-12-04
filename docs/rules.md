@@ -55,4 +55,6 @@ key = rsa.generate_private_key(public_exponent=65537, key_size=3072)
 ## A new language
 
 Add `rules/<language>.toml` with an `extensions` list at the top and register
-the file in `RULE_FILES` in `src/files/code.rs`.
+the file in `RULE_FILES` in `src/files/code.rs`. If the language writes
+comments differently from `//` and `/* */`, add it to `comments()` in the same
+file.

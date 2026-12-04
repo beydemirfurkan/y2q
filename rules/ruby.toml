@@ -1,0 +1,75 @@
+# Ruby: OpenSSL, ed25519 and RbNaCl.
+
+extensions = ["rb"]
+
+[[rule]]
+id = "ruby.openssl.rsa"
+pattern = '''\bOpenSSL::PKey::RSA\.(new|generate)\b'''
+algorithm = "RSA"
+usage = "key_generation"
+confidence = "high"
+example = "key = OpenSSL::PKey::RSA.generate(2048)"
+
+[[rule]]
+id = "ruby.openssl.ec"
+pattern = '''\bOpenSSL::PKey::EC\.(new|generate)\b'''
+algorithm = "ECC"
+usage = "key_generation"
+confidence = "high"
+example = "key = OpenSSL::PKey::EC.generate('prime256v1')"
+
+[[rule]]
+id = "ruby.openssl.dh"
+pattern = '''\bOpenSSL::PKey::DH\.(new|generate)\b'''
+algorithm = "Diffie-Hellman"
+usage = "key_exchange"
+confidence = "high"
+example = "dh = OpenSSL::PKey::DH.generate(2048)"
+
+[[rule]]
+id = "ruby.openssl.dsa"
+pattern = '''\bOpenSSL::PKey::DSA\.(new|generate)\b'''
+algorithm = "DSA"
+usage = "signature"
+confidence = "high"
+example = "key = OpenSSL::PKey::DSA.generate(2048)"
+
+[[rule]]
+id = "ruby.openssl.rsa-encrypt"
+pattern = '''\.(public_encrypt|private_decrypt)\b'''
+algorithm = "RSA"
+usage = "encryption"
+confidence = "medium"
+example = "sealed = key.public_encrypt(secret, OpenSSL::PKey::RSA::PKCS1_OAEP_PADDING)"
+
+[[rule]]
+id = "ruby.openssl.derive"
+pattern = '''\.(dh_compute_key|compute_key|derive)\s*\(\s*\w*(peer|public|other)'''
+algorithm = "ECDH"
+usage = "key_exchange"
+confidence = "medium"
+example = "shared = key.derive(peer_key)"
+
+[[rule]]
+id = "ruby.ed25519"
+pattern = '''\bEd25519::SigningKey\.(generate|new)\b'''
+algorithm = "Ed25519"
+usage = "signature"
+confidence = "high"
+example = "signing_key = Ed25519::SigningKey.generate"
+
+[[rule]]
+id = "ruby.rbnacl.box"
+pattern = '''\bRbNaCl::PrivateKey\.generate\b'''
+algorithm = "X25519"
+usage = "key_exchange"
+confidence = "high"
+example = "private_key = RbNaCl::PrivateKey.generate"
+
+[[rule]]
+id = "ruby.rbnacl.sign"
+pattern = '''\bRbNaCl::SigningKey\.generate\b'''
+algorithm = "Ed25519"
+usage = "signature"
+confidence = "high"
+example = "signing_key = RbNaCl::SigningKey.generate"

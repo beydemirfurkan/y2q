@@ -47,6 +47,8 @@ fn inventory_of_the_sample_tree() {
         ("app/main.go", Some(14), "ML-KEM", Fine),
         ("app/main.go", Some(15), "TLS 1.3 turned off", Now),
         ("app/Crypto.java", Some(9), "Diffie-Hellman", Now),
+        // A comment that plans ML-KEM does not make the X25519 below a hybrid.
+        ("app/kex.rs", Some(6), "X25519", Now),
         // The classical half of a hybrid is not an emergency.
         ("app/hybrid.py", Some(6), "X25519", Plan),
         // Dependency manifests.
@@ -59,7 +61,7 @@ fn inventory_of_the_sample_tree() {
 
     // Comment lines, symmetric ciphers, vendored code, `ssl_ecdh_curve auto`
     // and a line marked y2q:ignore add nothing.
-    assert_eq!((facts.count(Now), facts.count(Plan), facts.count(Fine)), (10, 23, 5), "{got:#?}");
+    assert_eq!((facts.count(Now), facts.count(Plan), facts.count(Fine)), (11, 23, 5), "{got:#?}");
     assert!(got.iter().all(|(path, ..)| *path != "deploy/nginx/defaults.conf" && *path != "app/legacy.py"));
     assert_eq!(facts.suppressed, 1);
     assert_eq!(facts.files_skipped, 0);

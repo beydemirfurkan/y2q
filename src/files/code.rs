@@ -17,6 +17,11 @@ const RULE_FILES: &[(&str, &str)] = &[
     ("javascript", include_str!("../../rules/javascript.toml")),
     ("go", include_str!("../../rules/go.toml")),
     ("java", include_str!("../../rules/java.toml")),
+    ("rust", include_str!("../../rules/rust.toml")),
+    ("c", include_str!("../../rules/c.toml")),
+    ("csharp", include_str!("../../rules/csharp.toml")),
+    ("ruby", include_str!("../../rules/ruby.toml")),
+    ("php", include_str!("../../rules/php.toml")),
     ("jwt", include_str!("../../rules/jwt.toml")),
 ];
 
@@ -310,12 +315,29 @@ mod tests {
         assert!(lines_found("py", one_line).is_empty());
         let go = "/*\nkey, _ := rsa.GenerateKey(rand.Reader, 2048)\n*/\nkey, _ := rsa.GenerateKey(rand.Reader, 2048)\n";
         assert_eq!(lines_found("go", go), [Some(4)]);
+        let ruby = "=begin\nkey = OpenSSL::PKey::RSA.generate(2048)\n=end\nkey = OpenSSL::PKey::RSA.generate(2048)\n";
+        assert_eq!(lines_found("rb", ruby), [Some(4)]);
     }
 
     #[test]
     fn a_glob_is_not_a_block_comment() {
         let js = "const files = glob('src/**/*.js');\nconst k = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });\n";
         assert_eq!(lines_found("js", js), [Some(2)]);
+    }
+
+    #[test]
+    fn c_definitions_are_not_uses() {
+        for definition in [
+            "int ECDH_compute_key(void *out, size_t out_len, const EC_POINT *pub_key,",
+            "EC_KEY *EC_KEY_new_by_curve_name(int nid) {",
+            "int DSA_generate_parameters_ex(DSA *dsa, unsigned bits, const uint8_t *seed_in,",
+            "int DH_compute_key(unsigned char *out, const BIGNUM *peers_key, DH *dh) {",
+        ] {
+            assert!(scan("c", definition).is_empty(), "{definition}");
+        }
+        assert_eq!(scan("c", "  return DH_generate_key(dh);").len(), 1);
+        assert_eq!(scan("c", "if (!RSA_sign(EVP_MD_type(rctx->md), tbs, tbslen, sig, &out_len, rsa)) {").len(), 1);
+        assert_eq!(scan("c", "EC_KEY *key = EC_KEY_new_by_curve_name(nid);").len(), 1);
     }
 
     #[test]

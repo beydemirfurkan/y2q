@@ -1,0 +1,116 @@
+# Rust: RustCrypto crates (rsa, p256/p384/k256, x25519-dalek, ed25519-dalek, ml-kem) and ring.
+#
+# Every rule needs an `example` line that the pattern matches; the test suite
+# checks it. Add a `counter_example` when a near miss is worth guarding.
+
+extensions = ["rs"]
+# `use` lines name types; the calls are what count.
+unless = '''^\s*(pub(\([^)]*\))?\s+)?use\s'''
+
+[[rule]]
+id = "rust.rsa.generate"
+pattern = '''\bRsaPrivateKey::new\s*\('''
+algorithm = "RSA"
+usage = "key_generation"
+confidence = "high"
+example = "let private_key = RsaPrivateKey::new(&mut rng, 2048)?;"
+counter_example = "use rsa::{RsaPrivateKey, RsaPublicKey};"
+
+[[rule]]
+id = "rust.rsa.oaep"
+pattern = '''\bOaep::new(::<[^>]+>)?\s*\('''
+algorithm = "RSA-OAEP"
+usage = "encryption"
+confidence = "high"
+example = "let enc = public_key.encrypt(&mut rng, Oaep::new::<Sha256>(), &data)?;"
+
+[[rule]]
+id = "rust.rsa.pkcs1-encrypt"
+pattern = '''\bencrypt\s*\([^)]*\bPkcs1v15Encrypt\b'''
+algorithm = "RSA PKCS#1 v1.5"
+usage = "encryption"
+confidence = "high"
+example = "let enc = public_key.encrypt(&mut rng, Pkcs1v15Encrypt, &data)?;"
+counter_example = "use rsa::Pkcs1v15Encrypt;"
+
+[[rule]]
+id = "rust.rsa.sign"
+pattern = '''\b(pkcs1v15|pss)::(Blinded)?SigningKey(::<[^>]+>)?::(new|random)\s*\('''
+algorithm = "RSA"
+usage = "signature"
+confidence = "high"
+example = "let signing_key = pkcs1v15::SigningKey::<Sha256>::new(private_key);"
+
+[[rule]]
+id = "rust.ecdh"
+pattern = '''\bEphemeralSecret::random\s*\('''
+algorithm = "ECDH"
+usage = "key_exchange"
+confidence = "high"
+example = "let secret = EphemeralSecret::random(&mut OsRng);"
+counter_example = "let secret = EphemeralSecret::random_from_rng(OsRng);"
+
+[[rule]]
+id = "rust.x25519"
+pattern = '''\b(EphemeralSecret|StaticSecret|ReusableSecret)::random_from_rng\s*\('''
+algorithm = "X25519"
+usage = "key_exchange"
+confidence = "high"
+example = "let secret = EphemeralSecret::random_from_rng(OsRng);"
+
+[[rule]]
+id = "rust.ecdsa"
+pattern = '''\b(p256|p384|p521|k256)::ecdsa::SigningKey::(random|from_bytes|from_slice)\s*\('''
+algorithm = "ECDSA"
+usage = "signature"
+confidence = "high"
+example = "let key = p256::ecdsa::SigningKey::random(&mut OsRng);"
+
+[[rule]]
+id = "rust.ed25519"
+pattern = '''\bSigningKey::generate\s*\('''
+algorithm = "Ed25519"
+usage = "signature"
+confidence = "medium"
+example = "let signing_key = SigningKey::generate(&mut csprng);"
+
+[[rule]]
+id = "rust.ring.agreement"
+pattern = '''\bagreement::(X25519|ECDH_P256|ECDH_P384)\b'''
+algorithm = "ECDH"
+usage = "key_exchange"
+confidence = "high"
+example = "let private_key = agreement::EphemeralPrivateKey::generate(&agreement::X25519, &rng)?;"
+
+[[rule]]
+id = "rust.ring.ed25519"
+pattern = '''\bEd25519KeyPair::(generate_pkcs8|from_pkcs8|from_pkcs8_maybe_unchecked|from_seed_unchecked)\s*\('''
+algorithm = "Ed25519"
+usage = "signature"
+confidence = "high"
+example = "let pkcs8 = signature::Ed25519KeyPair::generate_pkcs8(&rng)?;"
+
+[[rule]]
+id = "rust.ring.ecdsa"
+pattern = '''\bEcdsaKeyPair::(generate_pkcs8|from_pkcs8)\s*\('''
+algorithm = "ECDSA"
+usage = "signature"
+confidence = "high"
+example = "let pair = EcdsaKeyPair::from_pkcs8(&ECDSA_P256_SHA256_ASN1_SIGNING, pkcs8.as_ref(), &rng)?;"
+
+[[rule]]
+id = "rust.ring.rsa"
+pattern = '''\bRsaKeyPair::(from_pkcs8|from_der)\s*\('''
+algorithm = "RSA"
+usage = "signature"
+confidence = "high"
+example = "let key_pair = RsaKeyPair::from_der(&private_key_der)?;"
+
+[[rule]]
+id = "rust.mlkem"
+pattern = '''\bMlKem(512|768|1024)::generate\s*\('''
+algorithm = "ML-KEM"
+usage = "key_exchange"
+confidence = "high"
+quantum = "post_quantum"
+example = "let (dk, ek) = MlKem768::generate(&mut rng);"

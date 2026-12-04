@@ -1,0 +1,80 @@
+# C#: System.Security.Cryptography and SslStream settings.
+
+extensions = ["cs"]
+
+[[rule]]
+id = "csharp.rsa"
+pattern = '''\b(RSA\.Create|new\s+RSA(CryptoServiceProvider|Cng|OpenSsl))\s*\('''
+algorithm = "RSA"
+usage = "key_generation"
+confidence = "high"
+example = "using var rsa = RSA.Create(2048);"
+
+[[rule]]
+id = "csharp.rsa-encrypt"
+pattern = '''\bRSAEncryptionPadding\.(Oaep\w*|Pkcs1)\b'''
+algorithm = "RSA"
+usage = "encryption"
+confidence = "high"
+example = "var sealed = rsa.Encrypt(key, RSAEncryptionPadding.OaepSHA256);"
+
+[[rule]]
+id = "csharp.rsa-sign"
+pattern = '''\bRSASignaturePadding\.(Pkcs1|Pss)\b'''
+algorithm = "RSA"
+usage = "signature"
+confidence = "high"
+example = "var sig = rsa.SignData(data, HashAlgorithmName.SHA256, RSASignaturePadding.Pss);"
+
+[[rule]]
+id = "csharp.ecdsa"
+pattern = '''\b(ECDsa\.Create|new\s+ECDsa(Cng|OpenSsl))\s*\('''
+algorithm = "ECDSA"
+usage = "signature"
+confidence = "high"
+example = "using var ecdsa = ECDsa.Create(ECCurve.NamedCurves.nistP256);"
+
+[[rule]]
+id = "csharp.ecdh"
+pattern = '''\b(ECDiffieHellman\.Create|new\s+ECDiffieHellman(Cng|OpenSsl))\s*\('''
+algorithm = "ECDH"
+usage = "key_exchange"
+confidence = "high"
+example = "using var ecdh = ECDiffieHellman.Create(ECCurve.NamedCurves.nistP256);"
+
+[[rule]]
+id = "csharp.dsa"
+pattern = '''\b(DSA\.Create|new\s+DSA(CryptoServiceProvider|Cng|OpenSsl))\s*\('''
+algorithm = "DSA"
+usage = "signature"
+confidence = "high"
+example = "using var dsa = DSA.Create(2048);"
+counter_example = "using var ecdsa = ECDsa.Create(ECCurve.NamedCurves.nistP256);"
+
+[[rule]]
+id = "csharp.mlkem"
+pattern = '''\bMLKem\.(GenerateKey|ImportEncapsulationKey|ImportDecapsulationKey)\s*\('''
+algorithm = "ML-KEM"
+usage = "key_exchange"
+confidence = "high"
+quantum = "post_quantum"
+example = "using var kem = MLKem.GenerateKey(MLKemAlgorithm.MLKem768);"
+
+[[rule]]
+id = "csharp.mldsa"
+pattern = '''\bMLDsa\.(GenerateKey|ImportMLDsaPublicKey|ImportMLDsaPrivateKey)\s*\('''
+algorithm = "ML-DSA"
+usage = "signature"
+confidence = "high"
+quantum = "post_quantum"
+example = "using var key = MLDsa.GenerateKey(MLDsaAlgorithm.MLDsa65);"
+
+[[rule]]
+id = "csharp.tls-version"
+pattern = '''\b(EnabledSslProtocols|SslProtocols|SecurityProtocol)\s*=\s*(SslProtocols|SecurityProtocolType)\.Tls(11|12)?\b'''
+unless = '''Tls13'''
+algorithm = "TLS 1.3 turned off"
+usage = "configuration"
+confidence = "high"
+example = "options.EnabledSslProtocols = SslProtocols.Tls12;"
+counter_example = "options.EnabledSslProtocols = SslProtocols.Tls12 | SslProtocols.Tls13;"

@@ -300,10 +300,10 @@ mod tests {
         let report = call(json!({ "targets": [sample], "limit": 5 }));
         let files = &report["targets"][0]["files"];
         let occurrences = files["occurrences"].as_array().unwrap();
-        assert_eq!(report["summary"]["inventory"]["act_now"], 10);
+        assert_eq!(report["summary"]["inventory"]["act_now"], 11);
         assert_eq!(occurrences.len(), 5);
         assert!(occurrences.iter().all(|o| o["urgency"] == "now" && o["in_tests"] == false));
-        assert_eq!(files["omitted"], 10 + 23 - 5);
+        assert_eq!(files["omitted"], 11 + 23 - 5);
 
         let everything = call(json!({ "targets": [sample], "include_tests": true, "limit": 1000 }));
         assert!(
