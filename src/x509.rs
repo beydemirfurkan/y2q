@@ -22,6 +22,12 @@ pub fn certificate(der: &[u8]) -> Option<Certificate> {
     })
 }
 
+/// True when the certificate names itself as its issuer. Nothing relies on
+/// the signature of such a certificate: it is trusted, or not, as a whole.
+pub fn is_self_signed(der: &[u8]) -> bool {
+    X509Certificate::from_der(der).is_ok_and(|(_, cert)| cert.subject().as_raw() == cert.issuer().as_raw())
+}
+
 /// A certificate signing request: who asks, for which key, signed how.
 pub struct Request {
     pub subject: String,
