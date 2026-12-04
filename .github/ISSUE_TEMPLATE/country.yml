@@ -1,0 +1,28 @@
+name: Add a country to the leaderboard
+description: Measure the highest-ranked domains of a country every week on the post-quantum web leaderboard
+title: "Leaderboard: add "
+labels: ["leaderboard", "good first issue"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Adding a country is one entry in [study/lists.toml](https://github.com/beydemirfurkan/y2q/blob/main/study/lists.toml), so a pull request is often faster than an issue. The next Monday's run measures it and its page appears on https://beydemirfurkan.github.io/y2q/.
+  - type: input
+    id: country
+    attributes:
+      label: Country
+      placeholder: Spain
+    validations:
+      required: true
+  - type: input
+    id: tld
+    attributes:
+      label: Top-level domain
+      placeholder: .es
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything to know
+      description: Optional. For example, a second-level domain most sites use, such as `.com.br`.

@@ -1,0 +1,38 @@
+name: Bug
+description: A crash, a wrong result on an endpoint, or output that is wrong or confusing
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A crash or hang on input that a server or a file controls may be a security problem: report it privately on the **Security** tab instead.
+  - type: textarea
+    id: command
+    attributes:
+      label: Command
+      description: What you ran. For an endpoint, the target as you typed it.
+      render: shell
+      placeholder: y2q smtp://mail.example.com
+    validations:
+      required: true
+  - type: textarea
+    id: got
+    attributes:
+      label: What y2q printed
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: For an endpoint, what another tool shows helps, such as `openssl s_client -connect host:443 -groups X25519MLKEM768`.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: y2q version and system
+      placeholder: y2q 0.1.0 on Ubuntu 24.04
+    validations:
+      required: true
