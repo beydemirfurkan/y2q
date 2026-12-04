@@ -1,9 +1,17 @@
-# Called by release.yml once a release is published: wraps the static Linux
-# binaries of that release in a container image and pushes it to ghcr.io.
+# Called by release.yml once a release is published, or run by hand: wraps
+# the static Linux binaries of that release in a container image and pushes
+# it to ghcr.io.
 name: Publish Docker image
 
 on:
   workflow_call:
+    inputs:
+      plan:
+        required: true
+        type: string
+  # By hand, for a release published outside release.yml. The plan needs only
+  # these fields: {"announcement_tag":"v0.1.1","announcement_is_prerelease":false}
+  workflow_dispatch:
     inputs:
       plan:
         required: true
