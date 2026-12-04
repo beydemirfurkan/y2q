@@ -1,38 +1,38 @@
 # Results, 2026-12-04
 
-Measured with y2q 0.1.0-rc.1. Sites come from Tranco list 94LZ2. Method: [../../README.md](../../README.md).
+Measured with y2q 0.1.0. Sites come from Tranco list 94LZ2. Method: [../../README.md](../../README.md).
 
 ## The 1,000 highest-ranked domains
 
-1000 domains, 765 answered TLS on port 443.
+1000 domains, 771 answered TLS on port 443.
 
 | | Sites | |
 |---|---:|---|
-| Post-quantum key exchange | 472 | 62% |
+| Post-quantum key exchange | 489 | 63% |
 | Classical key exchange, TLS 1.3 | 162 | 21% |
-| No TLS 1.3 | 131 | 17% |
+| No TLS 1.3 | 120 | 16% |
 | Post-quantum certificate | 0 | 0% |
 
-Certificate keys: RSA-2048 484, ECDSA P-256 259, RSA-4096 11, ECDSA P-384 8, RSA-3072 3.
+Certificate keys: RSA-2048 474, ECDSA P-256 275, RSA-4096 11, ECDSA P-384 8, RSA-3072 3.
 
 | Rank | Answered | Post-quantum key exchange |
 |---|---:|---:|
 | 1-100 | 76 | 47 (62%) |
-| 101-500 | 296 | 186 (63%) |
-| 501-1000 | 393 | 239 (61%) |
+| 101-500 | 298 | 189 (63%) |
+| 501-1000 | 397 | 253 (64%) |
 
 ## The 100 highest-ranked .tr domains
 
-100 domains, 97 answered TLS on port 443.
+100 domains, 98 answered TLS on port 443.
 
 | | Sites | |
 |---|---:|---|
-| Post-quantum key exchange | 27 | 28% |
+| Post-quantum key exchange | 28 | 29% |
 | Classical key exchange, TLS 1.3 | 47 | 48% |
-| No TLS 1.3 | 23 | 24% |
+| No TLS 1.3 | 23 | 23% |
 | Post-quantum certificate | 0 | 0% |
 
-Certificate keys: RSA-2048 72, ECDSA P-256 19, RSA-4096 6.
+Certificate keys: RSA-2048 72, ECDSA P-256 20, RSA-4096 6.
 
 | Rank | Domain | Score | Key exchange | Certificate key |
 |---:|---|---:|---|---|
@@ -103,7 +103,7 @@ Certificate keys: RSA-2048 72, ECDSA P-256 19, RSA-4096 6.
 | 22424 | hacettepe.edu.tr | 20 | x25519 | RSA-2048 |
 | 22452 | bkm.com.tr | 10 | secp256r1 | RSA-2048 |
 | 22506 | kariyerkapisi.gov.tr | 10 | secp256r1 | RSA-2048 |
-| 22650 | eshot.gov.tr | | no answer | |
+| 22650 | eshot.gov.tr | 10 | secp256r1 | RSA-2048 |
 | 23005 | pazarium.com.tr | 90 | X25519MLKEM768 | RSA-2048 |
 | 24081 | bilkent.edu.tr | 10 | secp256r1 | ECDSA P-256 |
 | 24439 | flo.com.tr | 90 | X25519MLKEM768 | RSA-2048 |
@@ -121,7 +121,7 @@ Certificate keys: RSA-2048 72, ECDSA P-256 19, RSA-4096 6.
 | 31135 | yok.gov.tr | 20 | x25519 | RSA-2048 |
 | 31258 | trt.com.tr | 20 | x25519 | RSA-2048 |
 | 31420 | vodafone.net.tr | 10 | secp256r1 | RSA-2048 |
-| 31477 | t24.com.tr | 10 | secp256r1 | RSA-2048 |
+| 31477 | t24.com.tr | 90 | X25519MLKEM768 | ECDSA P-256 |
 | 31760 | ankara.edu.tr | 20 | x25519 | RSA-2048 |
 | 32562 | yapikredi.com.tr | 10 | secp256r1 | RSA-2048 |
 | 34649 | deu.edu.tr | 20 | x25519 | RSA-2048 |
@@ -143,100 +143,101 @@ Certificate keys: RSA-2048 72, ECDSA P-256 19, RSA-4096 6.
 
 | | Repositories |
 |---|---:|
-| Any quantum-vulnerable public-key cryptography | 31 (31%) |
-| Key exchange, encryption or settings to act on now | 10 (10%) |
-| Some post-quantum cryptography already | 7 (7%) |
+| Any quantum-vulnerable public-key cryptography | 32 (32%) |
+| Key exchange, encryption or settings to act on now | 11 (11%) |
+| Some post-quantum cryptography already | 8 (8%) |
 
-Most common, act now: ECDH 25, RSA 11, RSA-1024 3, X25519/X448 2, RSA PKCS#1 v1.5 1, RSA-OAEP 1, X25519 1.
+Most common, act now: ECDH 25, RSA 12, RSA-1024 3, X25519/X448 2, RSA PKCS#1 v1.5 1, RSA-OAEP 1, X25519 1.
 
-Most common, plan: RSA (JWT) 108, ECDSA (JWT) 61, RSA 42, ECDH 36, ECDSA 31, Ed25519 28, EdDSA 27, RSA-2048 21, ECC 8, X25519/Ed25519 6, RSA/ECDSA/EdDSA 6, ECDSA P-256 6, RSA-4096 4, RSA-512 1, RSA-1024 1.
+Most common, plan: RSA (JWT) 108, ECDSA (JWT) 61, RSA 43, ECDH 36, ECDSA 31, Ed25519 28, EdDSA 27, RSA-2048 22, ECC 8, RSA/ECDSA/EdDSA 6, ECDSA P-256 6, X25519/Ed25519 5, RSA-4096 4, RSA-512 1, RSA-1024 1.
 
 | Repository | Language | Files | Act now | Plan | Post-quantum |
 |---|---|---:|---:|---:|---:|
-| golang/go | Go | 15027 | 24 | 69 | 28 |
-| infiniflow/ragflow | Go | 6726 | 4 | 5 | 0 |
-| traefik/traefik | Go | 2389 | 3 | 6 | 6 |
-| n8n-io/n8n | TypeScript | 37491 | 2 | 65 | 0 |
-| openclaw/openclaw | TypeScript | 67992 | 2 | 42 | 0 |
-| stablyai/orca | TypeScript | 39477 | 2 | 25 | 0 |
-| nodejs/node | JavaScript | 15233 | 2 | 12 | 0 |
+| golang/go | Go | 15029 | 24 | 69 | 28 |
+| infiniflow/ragflow | Go | 6785 | 4 | 5 | 0 |
+| traefik/traefik | Go | 2388 | 3 | 6 | 6 |
+| n8n-io/n8n | TypeScript | 37543 | 2 | 65 | 0 |
+| openclaw/openclaw | TypeScript | 68063 | 2 | 42 | 0 |
+| stablyai/orca | TypeScript | 40091 | 2 | 25 | 0 |
+| nodejs/node | JavaScript | 15251 | 2 | 12 | 0 |
 | yt-dlp/yt-dlp | Python | 1226 | 2 | 2 | 0 |
 | react/create-react-app | JavaScript | 510 | 2 | 0 | 0 |
-| anomalyco/opencode | TypeScript | 14508 | 1 | 5 | 0 |
-| kubernetes/kubernetes | Go | 25510 | 0 | 31 | 0 |
-| elastic/elasticsearch | Java | 52984 | 0 | 20 | 0 |
-| langflow-ai/langflow | Python | 11820 | 0 | 12 | 0 |
-| langgenius/dify | Python | 17759 | 0 | 12 | 0 |
+| netdata/netdata | Go | 14820 | 1 | 8 | 1 |
+| anomalyco/opencode | TypeScript | 14553 | 1 | 5 | 0 |
+| kubernetes/kubernetes | Go | 25515 | 0 | 31 | 0 |
+| elastic/elasticsearch | Java | 53080 | 0 | 20 | 2 |
+| langflow-ai/langflow | Python | 11822 | 0 | 12 | 0 |
+| langgenius/dify | Python | 18725 | 0 | 12 | 0 |
 | JuliusBrussee/caveman | Go | 1880 | 0 | 9 | 0 |
-| NousResearch/hermes-agent | Python | 28950 | 0 | 9 | 0 |
-| grafana/grafana | Go | 24935 | 0 | 9 | 5 |
-| Significant-Gravitas/AutoGPT | Python | 11027 | 0 | 8 | 0 |
+| grafana/grafana | Go | 24958 | 0 | 9 | 5 |
+| NousResearch/hermes-agent | Python | 29099 | 0 | 8 | 0 |
+| Significant-Gravitas/AutoGPT | Python | 11032 | 0 | 8 | 0 |
 | caddyserver/caddy | Go | 780 | 0 | 7 | 3 |
-| netdata/netdata | Go | 14725 | 0 | 7 | 1 |
-| spring-projects/spring-boot | Java | 11528 | 0 | 7 | 0 |
+| spring-projects/spring-boot | Java | 11587 | 0 | 7 | 0 |
 | syncthing/syncthing | Go | 878 | 0 | 6 | 0 |
-| microsoft/vscode | TypeScript | 21306 | 0 | 4 | 0 |
-| dbeaver/dbeaver | Java | 12701 | 0 | 3 | 0 |
-| apache/dubbo | Java | 5116 | 0 | 2 | 0 |
-| fatedier/frp | Go | 548 | 0 | 2 | 0 |
-| microsoft/TypeScript | Go | 69651 | 0 | 2 | 0 |
-| moby/moby | Go | 3468 | 0 | 2 | 1 |
+| microsoft/vscode | TypeScript | 21330 | 0 | 4 | 0 |
+| dbeaver/dbeaver | Java | 12703 | 0 | 3 | 0 |
+| apache/dubbo | Java | 5117 | 0 | 2 | 0 |
+| fatedier/frp | Go | 549 | 0 | 2 | 0 |
+| microsoft/TypeScript | Go | 69653 | 0 | 2 | 0 |
+| moby/moby | Go | 3475 | 0 | 2 | 1 |
 | TauricResearch/TradingAgents | TypeScript | 233 | 0 | 1 | 0 |
-| excalidraw/excalidraw | TypeScript | 1110 | 0 | 1 | 0 |
-| ollama/ollama | Go | 1704 | 0 | 1 | 0 |
+| excalidraw/excalidraw | TypeScript | 1144 | 0 | 1 | 0 |
+| ollama/ollama | Go | 1717 | 0 | 1 | 0 |
+| termux/termux-app | Java | 323 | 0 | 1 | 0 |
 | 521xueweihan/HelloGitHub | Python | 270 | 0 | 0 | 0 |
 | AUTOMATIC1111/stable-diffusion-webui | Python | 297 | 0 | 0 | 0 |
 | Chalarangelo/30-seconds-of-code | JavaScript | 1116 | 0 | 0 | 0 |
 | CyC2018/CS-Notes | JavaScript | 1950 | 0 | 0 | 0 |
 | DietrichGebert/ponytail | JavaScript | 173 | 0 | 0 | 0 |
 | EbookFoundation/free-programming-books | Python | 234 | 0 | 0 | 0 |
-| Graphify-Labs/graphify | Python | 1372 | 0 | 0 | 0 |
+| Graphify-Labs/graphify | Python | 1385 | 0 | 0 | 0 |
 | Leonxlnx/taste-skill | JavaScript | 1502 | 0 | 0 | 0 |
 | MisterBooo/LeetCodeAnimation | Java | 225 | 0 | 0 | 0 |
-| NationalSecurityAgency/ghidra | Java | 19266 | 0 | 0 | 0 |
-| ReactiveX/RxJava | Java | 2244 | 0 | 0 | 0 |
+| NationalSecurityAgency/ghidra | Java | 19267 | 0 | 0 | 0 |
+| ReactiveX/RxJava | Java | 2259 | 0 | 0 | 0 |
 | Snailclimb/JavaGuide | JavaScript | 523 | 0 | 0 | 0 |
-| TeamNewPipe/NewPipe | Java | 4568 | 0 | 0 | 0 |
-| TheAlgorithms/Java | Java | 1698 | 0 | 0 | 0 |
+| TeamNewPipe/NewPipe | Java | 4570 | 0 | 0 | 0 |
+| TheAlgorithms/Java | Java | 1700 | 0 | 0 | 0 |
 | TheAlgorithms/Python | Python | 1723 | 0 | 0 | 0 |
-| addyosmani/agent-skills | JavaScript | 289 | 0 | 0 | 0 |
+| addyosmani/agent-skills | JavaScript | 290 | 0 | 0 | 0 |
 | affaan-m/ECC | JavaScript | 4904 | 0 | 0 | 0 |
-| airbnb/javascript | JavaScript | 59 | 0 | 0 | 0 |
+| airbnb/javascript | JavaScript | 63 | 0 | 0 | 0 |
 | anthropics/claude-code | TypeScript | 3449 | 0 | 0 | 0 |
 | anthropics/skills | Python | 407 | 0 | 0 | 0 |
 | ashishps1/awesome-system-design-resources | Java | 24 | 0 | 0 | 0 |
-| avelino/awesome-go | Go | 55 | 0 | 0 | 0 |
+| avelino/awesome-go | Go | 57 | 0 | 0 | 0 |
 | axios/axios | JavaScript | 520 | 0 | 0 | 0 |
-| clash-verge-rev/clash-verge-rev | TypeScript | 765 | 0 | 0 | 0 |
-| deepseek-ai/deepseek-harness | TypeScript | 24092 | 0 | 0 | 0 |
+| clash-verge-rev/clash-verge-rev | TypeScript | 774 | 0 | 0 | 0 |
+| deepseek-ai/deepseek-harness | TypeScript | 24103 | 0 | 0 | 0 |
 | donnemartin/system-design-primer | Python | 60 | 0 | 0 | 0 |
 | doocs/advanced-java | Java | 108 | 0 | 0 | 0 |
-| earendil-works/pi | TypeScript | 6691 | 0 | 0 | 0 |
-| firecrawl/firecrawl | TypeScript | 1508 | 0 | 0 | 0 |
+| earendil-works/pi | TypeScript | 6939 | 0 | 0 | 0 |
+| firecrawl/firecrawl | TypeScript | 1509 | 0 | 0 | 0 |
 | freeCodeCamp/freeCodeCamp | TypeScript | 20082 | 0 | 0 | 0 |
-| garrytan/gstack | TypeScript | 5395 | 0 | 0 | 0 |
+| garrytan/gstack | TypeScript | 5405 | 0 | 0 | 0 |
 | gin-gonic/gin | Go | 130 | 0 | 0 | 0 |
 | github/spec-kit | Python | 1087 | 0 | 0 | 0 |
 | gohugoio/hugo | Go | 2330 | 0 | 0 | 0 |
 | google/guava | Java | 3327 | 0 | 0 | 0 |
-| huggingface/transformers | Python | 6353 | 0 | 0 | 0 |
+| huggingface/transformers | Python | 6355 | 0 | 0 | 0 |
 | iluwatar/java-design-patterns | Java | 3198 | 0 | 0 | 0 |
 | iptv-org/iptv | TypeScript | 576 | 0 | 0 | 0 |
 | jeecgboot/JeecgBoot | Java | 3524 | 0 | 0 | 0 |
-| jesseduffield/lazygit | Go | 1574 | 0 | 0 | 0 |
+| jesseduffield/lazygit | Go | 1575 | 0 | 0 | 0 |
 | junegunn/fzf | Go | 163 | 0 | 0 | 0 |
 | kdn251/interviews | Java | 525 | 0 | 0 | 0 |
 | langchain-ai/langchain | Python | 3171 | 0 | 0 | 0 |
-| louislam/uptime-kuma | JavaScript | 951 | 0 | 0 | 0 |
+| louislam/uptime-kuma | JavaScript | 952 | 0 | 0 | 0 |
 | lysine-dev/retrofit | Java | 1108 | 0 | 0 | 0 |
 | macrozheng/mall | Java | 683 | 0 | 0 | 0 |
 | microsoft/Web-Dev-For-Beginners | JavaScript | 5847 | 0 | 0 | 0 |
 | microsoft/markitdown | Python | 155 | 0 | 0 | 0 |
-| morluto/rea | TypeScript | 10142 | 0 | 0 | 0 |
-| mrdoob/three.js | JavaScript | 4744 | 0 | 0 | 0 |
-| mui/material-ui | JavaScript | 40439 | 0 | 0 | 0 |
-| nektos/act | Go | 456 | 0 | 0 | 1 |
-| nextlevelbuilder/ui-ux-pro-max-skill | Python | 715 | 0 | 0 | 0 |
+| morluto/rea | TypeScript | 10155 | 0 | 0 | 0 |
+| mrdoob/three.js | JavaScript | 4748 | 0 | 0 | 0 |
+| mui/material-ui | JavaScript | 40446 | 0 | 0 | 0 |
+| nektos/act | Go | 459 | 0 | 0 | 1 |
+| nextlevelbuilder/ui-ux-pro-max-skill | Python | 719 | 0 | 0 | 0 |
 | nilbuild/developer-roadmap | TypeScript | 11480 | 0 | 0 | 0 |
 | practical-tutorials/project-based-learning | Python | 14 | 0 | 0 | 0 |
 | prometheus/prometheus | Go | 1762 | 0 | 0 | 0 |
@@ -244,12 +245,11 @@ Most common, plan: RSA (JWT) 108, ECDSA (JWT) 61, RSA 42, ECDH 36, ECDSA 31, Ed2
 | react/react | JavaScript | 7224 | 0 | 0 | 0 |
 | shadcn-ui/ui | TypeScript | 6368 | 0 | 0 | 0 |
 | skylot/jadx | Java | 2539 | 0 | 0 | 0 |
-| spring-projects/spring-framework | Java | 11349 | 0 | 0 | 0 |
-| termux/termux-app | Java | 322 | 0 | 0 | 0 |
+| spring-projects/spring-framework | Java | 11350 | 0 | 0 | 0 |
 | trekhleb/javascript-algorithms | JavaScript | 631 | 0 | 0 | 0 |
 | tt-a1i/archify | JavaScript | 1818 | 0 | 0 | 0 |
 | twbs/bootstrap | JavaScript | 663 | 0 | 0 | 0 |
-| vercel/next.js | JavaScript | 32677 | 0 | 0 | 0 |
+| vercel/next.js | JavaScript | 32701 | 0 | 0 | 0 |
 | vinta/awesome-python | Python | 143 | 0 | 0 | 0 |
 | vuejs/vue | TypeScript | 505 | 0 | 0 | 0 |
 | yangshun/tech-interview-handbook | TypeScript | 512 | 0 | 0 | 0 |
