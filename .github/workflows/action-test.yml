@@ -11,10 +11,6 @@ on:
 permissions:
   contents: read
 
-env:
-  # Pinned until the first stable release; "latest" skips prereleases.
-  Y2Q_RELEASE: v0.1.0-rc.1
-
 jobs:
   run:
     strategy:
@@ -29,7 +25,6 @@ jobs:
         uses: ./
         with:
           targets: tests/fixtures/sample/deploy tests/fixtures/sample/keys/rsa1024.pem
-          version: ${{ env.Y2Q_RELEASE }}
           cbom: cbom.json
 
       - name: Both files were written
@@ -46,7 +41,6 @@ jobs:
           targets: tests/fixtures/sample/deploy
           fail-on: now
           sarif: ""
-          version: ${{ env.Y2Q_RELEASE }}
 
       - name: The limit failed the step
         shell: bash
