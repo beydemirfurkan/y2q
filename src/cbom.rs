@@ -11,7 +11,7 @@ use std::sync::OnceLock;
 use regex::Regex;
 use serde_json::{Value, json};
 
-use crate::catalog::Quantum;
+use crate::catalog::{self, Quantum};
 use crate::model::{Algorithm, Occurrence, Report, SshFacts, TlsFacts, Usage};
 use crate::timestamp;
 
@@ -175,7 +175,7 @@ impl Builder {
         let mut references = Vec::new();
         let mut add = |builder: &mut Builder, algorithms: &[Algorithm], role: Role| {
             // Extension markers travel in the same list but are not algorithms.
-            for algorithm in algorithms.iter().filter(|a| !is_ssh_marker(&a.name)) {
+            for algorithm in algorithms.iter().filter(|a| !catalog::is_ssh_marker(&a.name)) {
                 references.push(builder.algorithm(&algorithm.name, role, algorithm.quantum, place.clone()));
             }
         };
@@ -233,10 +233,6 @@ impl AlgorithmAsset {
     }
 }
 
-fn is_ssh_marker(name: &str) -> bool {
-    name.starts_with("ext-info-") || name.starts_with("kex-strict-")
-}
-
 fn unique(mut references: Vec<String>) -> Vec<String> {
     let mut seen = std::collections::BTreeSet::new();
     references.retain(|reference| seen.insert(reference.clone()));
@@ -253,7 +249,7 @@ fn slug(name: &str) -> String {
 fn primitive(name: &str, role: Role, quantum: Quantum) -> &'static str {
     let lower = name.to_ascii_lowercase();
     let has = |words: &[&str]| words.iter().any(|word| lower.contains(word));
-    if has(&["mlkem", "ml-kem", "kyber", "sntrup", "frodo"]) {
+    if catalog::mentions_post_quantum_kem(name) {
         "kem"
     } else if has(&["ml-dsa", "mldsa", "slh-dsa", "falcon", "ecdsa", "eddsa", "ed25519", "ed448"])
         || lower.starts_with("dsa")

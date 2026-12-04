@@ -5,6 +5,7 @@
 //! to harvest-now-decrypt-later: traffic recorded today can be decrypted once a
 //! quantum computer exists. Signatures can only be attacked at connection time.
 
+use crate::assess::{self, Authentication, KeyExchange};
 use crate::model::{Score, SshFacts, TlsFacts};
 
 pub const KEY_EXCHANGE_MAX: u8 = 70;
@@ -16,53 +17,30 @@ const KEY_EXCHANGE_AVAILABLE: u8 = 45;
 /// Classical signatures that are sound against today's attackers.
 const AUTHENTICATION_CLASSICAL: u8 = 10;
 
-const MIN_RSA_BITS: u32 = 2048;
-
 pub fn tls(facts: &TlsFacts) -> Score {
-    let key_exchange = if facts.selected_group.as_ref().is_some_and(|g| g.quantum.is_safe()) {
-        KEY_EXCHANGE_MAX
-    } else if !facts.pq_groups.is_empty() {
-        KEY_EXCHANGE_AVAILABLE
-    } else {
-        0
-    };
-    let authentication = match facts.certificates.first() {
-        None => 0,
-        Some(leaf) if leaf.key.quantum.is_safe() && leaf.signature.quantum.is_safe() => AUTHENTICATION_MAX,
-        Some(_) if tls_certificate_is_weak(facts) => 0,
-        Some(_) => AUTHENTICATION_CLASSICAL,
-    };
     let protocol = if facts.tls13 { PROTOCOL_MAX } else { 0 };
-    total(key_exchange, authentication, protocol)
-}
-
-/// Weak against today's attackers: a short RSA key or an MD5/SHA-1 signature on the leaf.
-pub fn tls_certificate_is_weak(facts: &TlsFacts) -> bool {
-    facts.certificates.first().is_some_and(|leaf| {
-        leaf.key_bits.is_some_and(|bits| bits < MIN_RSA_BITS)
-            || crate::catalog::is_legacy_signature(&leaf.signature.name)
-    })
+    total(key_exchange(assess::tls_key_exchange(facts)), authentication(assess::tls_authentication(facts)), protocol)
 }
 
 pub fn ssh(facts: &SshFacts) -> Score {
-    let key_exchange = if facts.kex.iter().any(|k| k.quantum.is_safe()) { KEY_EXCHANGE_MAX } else { 0 };
-    let authentication = if facts.host_keys.iter().any(|k| k.quantum.is_safe()) {
-        AUTHENTICATION_MAX
-    } else if ssh_host_keys_are_weak(facts) {
-        0
-    } else {
-        AUTHENTICATION_CLASSICAL
-    };
-    let protocol = if facts.banner.starts_with("SSH-2.0-") { PROTOCOL_MAX } else { 0 };
-    total(key_exchange, authentication, protocol)
+    let protocol = if assess::ssh_protocol_is_current(facts) { PROTOCOL_MAX } else { 0 };
+    total(key_exchange(assess::ssh_key_exchange(facts)), authentication(assess::ssh_authentication(facts)), protocol)
 }
 
-/// Weak against today's attackers: nothing better than SHA-1 RSA or DSA on offer.
-pub fn ssh_host_keys_are_weak(facts: &SshFacts) -> bool {
-    !facts.host_keys.iter().any(|k| {
-        let n = k.name.as_str();
-        n.contains("ed25519") || n.contains("ed448") || n.starts_with("ecdsa-sha2-") || n.starts_with("rsa-sha2-")
-    })
+fn key_exchange(state: KeyExchange) -> u8 {
+    match state {
+        KeyExchange::PostQuantum => KEY_EXCHANGE_MAX,
+        KeyExchange::Available => KEY_EXCHANGE_AVAILABLE,
+        KeyExchange::Classical | KeyExchange::NoTls13 => 0,
+    }
+}
+
+fn authentication(state: Authentication) -> u8 {
+    match state {
+        Authentication::PostQuantum => AUTHENTICATION_MAX,
+        Authentication::Classical | Authentication::Unknown => AUTHENTICATION_CLASSICAL,
+        Authentication::Missing | Authentication::Weak => 0,
+    }
 }
 
 fn total(key_exchange: u8, authentication: u8, protocol: u8) -> Score {

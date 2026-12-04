@@ -4,7 +4,7 @@
 use std::io::{self, BufRead, BufReader, Read, Write};
 use std::time::Duration;
 
-use super::{Reader, connect};
+use super::{Reader, connect, invalid};
 
 const SSH_MSG_KEXINIT: u8 = 20;
 const MAX_PACKET: usize = 256 * 1024;
@@ -35,10 +35,6 @@ pub fn probe(host: &str, port: u16, timeout: Duration) -> io::Result<SshAnnounce
 
     let (kex, host_keys) = parse_kexinit(&packet).ok_or_else(|| invalid("malformed SSH KEXINIT packet"))?;
     Ok(SshAnnouncement { banner, kex, host_keys })
-}
-
-fn invalid(msg: &str) -> io::Error {
-    io::Error::new(io::ErrorKind::InvalidData, msg.to_string())
 }
 
 /// Servers may send free-text lines before the line starting with `SSH-`.

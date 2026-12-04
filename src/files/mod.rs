@@ -130,7 +130,7 @@ pub fn scan(root: &Path) -> io::Result<FileFacts> {
 
     let mut occurrences = found.into_inner().unwrap();
     occurrences.sort_by(|a, b| (a.in_tests, a.urgency, &a.path, a.line).cmp(&(b.in_tests, b.urgency, &b.path, b.line)));
-    Ok(FileFacts { files_scanned: scanned.into_inner(), occurrences, baselined: 0 })
+    Ok(FileFacts { files_scanned: scanned.into_inner(), occurrences, ..FileFacts::default() })
 }
 
 /// `None` when the file was not read: too large, unreadable, or binary.
@@ -224,12 +224,7 @@ pub(crate) fn urgency(usage: Usage, quantum: Quantum, weak: bool) -> Urgency {
 }
 
 pub(crate) fn clip(line: &str) -> String {
-    if line.chars().count() <= MAX_EVIDENCE_CHARS {
-        return line.to_string();
-    }
-    let mut clipped: String = line.chars().take(MAX_EVIDENCE_CHARS - 3).collect();
-    clipped.push_str("...");
-    clipped
+    crate::text::clip(line, MAX_EVIDENCE_CHARS)
 }
 
 #[cfg(test)]

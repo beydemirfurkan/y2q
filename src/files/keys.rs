@@ -9,7 +9,6 @@ use crate::catalog::{self, Quantum};
 use crate::model::{Confidence, Occurrence, Usage};
 use crate::x509;
 
-const MIN_RSA_BITS: u32 = 2048;
 const WEAK_FIX: &str = "Replace this key: it is weak against today's attackers, with or without quantum computers.";
 
 fn pem_begin() -> &'static Regex {
@@ -78,7 +77,7 @@ struct Key {
 
 impl Key {
     fn into_occurrence(self, line: Option<u32>) -> Occurrence {
-        let weak = !self.retired && (self.weak || self.bits.is_some_and(|b| b < MIN_RSA_BITS));
+        let weak = !self.retired && (self.weak || self.bits.is_some_and(catalog::is_short_rsa));
         Occurrence {
             rule: self.rule.to_string(),
             usage: self.usage,

@@ -10,7 +10,7 @@ use std::time::Duration;
 
 use serde_json::{Map, Value, json};
 
-use crate::model::Report;
+use crate::model::{FileFacts, Report, Urgency};
 use crate::scan;
 use crate::target::Target;
 
@@ -221,27 +221,21 @@ fn run(arguments: &Value) -> Result<Value, String> {
     let include_tests = arguments.get("include_tests").and_then(Value::as_bool).unwrap_or(false);
     let limit = arguments.get("limit").and_then(Value::as_u64).unwrap_or(DEFAULT_LIMIT).max(1) as usize;
 
-    let report = Report::new(scan::scan_all(&targets, TIMEOUT, JOBS));
-    let mut report = serde_json::to_value(&report).map_err(|e| e.to_string())?;
-    for target in report["targets"].as_array_mut().into_iter().flatten() {
-        if let Some(files) = target.get_mut("files").and_then(Value::as_object_mut) {
-            trim(files, include_tests, limit);
-        }
+    // The summary is counted before trimming, so it still describes everything.
+    let mut report = Report::new(scan::scan_all(&targets, TIMEOUT, JOBS));
+    for files in report.targets.iter_mut().filter_map(|t| t.files.as_mut()) {
+        trim(files, include_tests, limit);
     }
-    Ok(report)
+    serde_json::to_value(report).map_err(|e| e.to_string())
 }
 
 /// Keeps what an agent can act on: no findings that need nothing done, the
 /// most urgent first, and no more than fit in a reply.
-fn trim(files: &mut Map<String, Value>, include_tests: bool, limit: usize) {
-    let Some(Value::Array(occurrences)) = files.get_mut("occurrences") else { return };
-    occurrences.retain(|o| o["urgency"] != "ok" && (include_tests || o["in_tests"] != true));
-    occurrences.sort_by_key(|o| (o["in_tests"] == true, o["urgency"] != "now"));
-    let omitted = occurrences.len().saturating_sub(limit);
-    occurrences.truncate(limit);
-    if omitted > 0 {
-        files.insert("omitted".into(), json!(omitted));
-    }
+fn trim(files: &mut FileFacts, include_tests: bool, limit: usize) {
+    files.occurrences.retain(|o| o.urgency != Urgency::Ok && (include_tests || !o.in_tests));
+    files.occurrences.sort_by_key(|o| (o.in_tests, o.urgency));
+    files.omitted = files.occurrences.len().saturating_sub(limit);
+    files.occurrences.truncate(limit);
 }
 
 #[cfg(test)]

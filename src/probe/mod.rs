@@ -25,6 +25,11 @@ pub(crate) fn connect(host: &str, port: u16, timeout: Duration) -> io::Result<Tc
     Err(last)
 }
 
+/// An answer that does not follow the protocol.
+pub(crate) fn invalid(msg: impl Into<String>) -> io::Error {
+    io::Error::new(io::ErrorKind::InvalidData, msg.into())
+}
+
 /// Bounds-checked reader for big-endian wire formats.
 pub(crate) struct Reader<'a> {
     buf: &'a [u8],
@@ -62,5 +67,49 @@ impl<'a> Reader<'a> {
 
     pub fn is_empty(&self) -> bool {
         self.buf.is_empty()
+    }
+}
+
+/// Writers for the TLS wire format, shared by the hand-built ClientHellos.
+pub(crate) mod wire {
+    pub fn put_u16(out: &mut Vec<u8>, value: usize) {
+        out.extend_from_slice(&(value as u16).to_be_bytes());
+    }
+
+    pub fn put_ext(out: &mut Vec<u8>, kind: u16, data: &[u8]) {
+        out.extend_from_slice(&kind.to_be_bytes());
+        put_u16(out, data.len());
+        out.extend_from_slice(data);
+    }
+
+    pub fn u16_list(values: &[u16]) -> Vec<u8> {
+        let mut out = Vec::with_capacity(2 + values.len() * 2);
+        put_u16(&mut out, values.len() * 2);
+        for v in values {
+            out.extend_from_slice(&v.to_be_bytes());
+        }
+        out
+    }
+
+    /// The server_name extension body for one host name.
+    pub fn server_name(name: &str) -> Vec<u8> {
+        let name = name.as_bytes();
+        let mut data = Vec::new();
+        put_u16(&mut data, name.len() + 3);
+        data.push(0); // host_name
+        put_u16(&mut data, name.len());
+        data.extend_from_slice(name);
+        data
+    }
+
+    /// A ClientHello `body` in one handshake record, with the record version
+    /// old servers expect.
+    pub fn client_hello_record(body: &[u8]) -> Vec<u8> {
+        let mut record = vec![22, 0x03, 0x01];
+        put_u16(&mut record, body.len() + 4);
+        record.push(1); // client_hello
+        record.extend_from_slice(&[(body.len() >> 16) as u8, (body.len() >> 8) as u8, body.len() as u8]);
+        record.extend_from_slice(body);
+        record
     }
 }
