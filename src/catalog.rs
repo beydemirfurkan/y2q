@@ -40,6 +40,13 @@ impl Quantum {
     }
 }
 
+/// True when a name or a line of code mentions a post-quantum KEM: ML-KEM,
+/// Kyber, NTRU Prime or FrodoKEM, in any of the spellings libraries use.
+pub fn mentions_post_quantum_kem(text: &str) -> bool {
+    let lower = text.to_ascii_lowercase();
+    ["mlkem", "ml-kem", "ml_kem", "kyber", "sntrup", "ntruprime", "frodo"].iter().any(|k| lower.contains(k))
+}
+
 pub struct TlsGroup {
     pub id: u16,
     pub name: &'static str,
@@ -207,6 +214,14 @@ mod tests {
         assert_eq!(ssh_host_key("rsa-sha2-512"), Quantum::Vulnerable);
         assert_eq!(ssh_host_key("ssh-mldsa65"), Quantum::PostQuantum);
         assert_eq!(ssh_host_key("made-up"), Quantum::Unknown);
+    }
+
+    #[test]
+    fn recognises_post_quantum_kem_names() {
+        for name in ["X25519MLKEM768", "ML_KEM_768", "ml-kem-1024", "sntrup761x25519-sha512", "Kyber768"] {
+            assert!(mentions_post_quantum_kem(name), "{name}");
+        }
+        assert!(!mentions_post_quantum_kem("curve25519-sha256"));
     }
 
     #[test]

@@ -2,6 +2,8 @@
 //! public-key cryptography. General-purpose crypto libraries are left out:
 //! depending on them says nothing about which algorithms are used.
 
+use std::collections::HashSet;
+
 use crate::catalog::Quantum;
 use crate::model::{Confidence, Occurrence, Usage};
 
@@ -86,9 +88,10 @@ fn ecosystem(file_name: &str) -> Option<Ecosystem> {
 pub fn scan(file_name: &str, text: &str) -> Vec<Occurrence> {
     let Some(ecosystem) = ecosystem(file_name) else { return Vec::new() };
     let mut found = Vec::new();
-    for (index, line) in text.lines().enumerate() {
-        let Some(name) = dependency_name(ecosystem, file_name, line) else { continue };
-        let Some(known) = KNOWN.iter().find(|k| k.ecosystem == ecosystem && k.name == name) else { continue };
+    for (line, name) in declared(ecosystem, file_name, text) {
+        let Some(known) = KNOWN.iter().find(|k| k.ecosystem == ecosystem && k.name.eq_ignore_ascii_case(&name)) else {
+            continue;
+        };
         found.push(Occurrence {
             rule: "dependency".to_string(),
             usage: Usage::Dependency,
@@ -98,7 +101,7 @@ pub fn scan(file_name: &str, text: &str) -> Vec<Occurrence> {
             confidence: Confidence::Low,
             path: String::new(),
             in_tests: false,
-            line: Some(index as u32 + 1),
+            line: Some(line),
             evidence: format!("depends on {}", known.name),
             fix: None,
         });
@@ -106,43 +109,187 @@ pub fn scan(file_name: &str, text: &str) -> Vec<Occurrence> {
     found
 }
 
-/// The package a manifest line declares, normalised for lookup.
-///
-/// Manifests are read line by line. That is enough for the one-dependency-
-/// per-line layout every package manager writes, and it keeps line numbers.
-fn dependency_name(ecosystem: Ecosystem, file_name: &str, line: &str) -> Option<String> {
-    let line = line.trim();
+/// The packages a manifest declares, with the line each is on. Manifests are
+/// read line by line, which is enough for the one-dependency-per-line layout
+/// every package manager writes and keeps line numbers; only the sections
+/// that list dependencies are read.
+fn declared(ecosystem: Ecosystem, file_name: &str, text: &str) -> Vec<(u32, String)> {
+    let lines = text.lines().enumerate().map(|(i, line)| (i as u32 + 1, line.trim()));
     match ecosystem {
-        // "name": "^1.0.0",
-        Ecosystem::Npm => {
-            let (name, rest) = line.strip_prefix('"')?.split_once('"')?;
-            let version = rest.trim_start().strip_prefix(':')?.trim_start();
-            version.starts_with('"').then(|| name.to_string())
+        Ecosystem::Npm => npm(text),
+        Ecosystem::Go => go(lines),
+        Ecosystem::Cargo => cargo(lines),
+        Ecosystem::PyPi if file_name.ends_with(".txt") => {
+            lines.filter_map(|(n, line)| requirement(line).map(|name| (n, name))).collect()
         }
-        // require lines: `module/path v1.2.3`, optionally after `require`.
-        Ecosystem::Go => {
-            let mut words = line.trim_start_matches("require").split_whitespace();
-            let (module, version) = (words.next()?, words.next()?);
-            version.starts_with('v').then(|| module.to_string())
-        }
-        // name = "1" or name = { version = "1" }
-        Ecosystem::Cargo => {
-            let (name, _) = line.split_once('=')?;
-            let name = name.trim().trim_matches('"');
-            (!name.is_empty() && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_'))
-                .then(|| name.to_string())
-        }
-        Ecosystem::PyPi => {
-            // pyproject lists requirements as quoted strings; poetry and Pipfile use `name = "..."`.
-            let line = if file_name.ends_with(".txt") { line } else { line.trim_start_matches(['"', '\'']) };
-            let end =
-                line.find(|c: char| !(c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'))).unwrap_or(line.len());
-            let (name, rest) = line.split_at(end);
-            let rest = rest.trim_start();
-            let declared = rest.is_empty() || rest.starts_with(['=', '<', '>', '~', '!', '[', ';', '"', '\'', ',']);
-            (!name.is_empty() && declared).then(|| name.to_ascii_lowercase().replace(['_', '.'], "-"))
+        Ecosystem::PyPi => python_toml(lines),
+    }
+}
+
+/// package.json: names under the dependency objects, found by parsing; then
+/// the line where each is declared.
+fn npm(text: &str) -> Vec<(u32, String)> {
+    let Ok(manifest) = serde_json::from_str::<serde_json::Value>(text) else { return Vec::new() };
+    let mut names = HashSet::new();
+    for section in ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"] {
+        if let Some(map) = manifest.get(section).and_then(|v| v.as_object()) {
+            names.extend(map.keys().cloned());
         }
     }
+    let mut found = Vec::new();
+    for (index, line) in text.lines().enumerate() {
+        let Some((name, rest)) = line.trim().strip_prefix('"').and_then(|l| l.split_once('"')) else { continue };
+        let value = rest.trim_start().strip_prefix(':').map(str::trim_start);
+        if value.is_some_and(|v| v.starts_with('"')) && names.remove(name) {
+            found.push((index as u32 + 1, name.to_string()));
+        }
+    }
+    found
+}
+
+/// go.mod: `require module v1.2.3` lines and the lines of `require ( ... )` blocks.
+fn go<'a>(lines: impl Iterator<Item = (u32, &'a str)>) -> Vec<(u32, String)> {
+    let mut found = Vec::new();
+    let mut in_require = false;
+    for (n, line) in lines {
+        let line = line.split("//").next().unwrap_or("").trim();
+        if in_require {
+            if line == ")" {
+                in_require = false;
+                continue;
+            }
+        } else if line == "require (" {
+            in_require = true;
+            continue;
+        }
+        let entry = if in_require { Some(line) } else { line.strip_prefix("require ") };
+        let mut words = entry.unwrap_or("").split_whitespace();
+        if let (Some(module), Some(version)) = (words.next(), words.next())
+            && version.starts_with('v')
+        {
+            found.push((n, module.to_string()));
+        }
+    }
+    found
+}
+
+/// The `[section]` a TOML header line opens, without brackets.
+fn toml_header(line: &str) -> Option<&str> {
+    let inner = line.strip_prefix('[')?.split(']').next()?;
+    Some(inner.trim_matches(['[', ' ']))
+}
+
+/// `name = ...` at the start of a TOML line.
+fn toml_key(line: &str) -> Option<&str> {
+    let (key, _) = line.split_once('=')?;
+    let key = key.trim().trim_matches('"');
+    (!key.is_empty() && key.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_' || c == '.'))
+        .then_some(key)
+}
+
+/// Cargo.toml: keys of `[dependencies]`, `[dev-dependencies]`,
+/// `[build-dependencies]`, `[workspace.dependencies]` and their
+/// `[target.'cfg(...)'.*]` forms, and `[dependencies.name]` headers.
+fn cargo<'a>(lines: impl Iterator<Item = (u32, &'a str)>) -> Vec<(u32, String)> {
+    let is_table = |section: &str| {
+        let last = section.rsplit('.').next().unwrap_or(section);
+        matches!(last, "dependencies" | "dev-dependencies" | "build-dependencies")
+    };
+    let mut found = Vec::new();
+    let mut listing = false;
+    for (n, line) in lines {
+        if let Some(section) = toml_header(line) {
+            listing = is_table(section);
+            // `[dependencies.rsa]` declares one dependency in a table of its own.
+            if let Some((parent, name)) = section.rsplit_once('.')
+                && is_table(parent)
+            {
+                found.push((n, name.trim_matches('"').to_string()));
+            }
+            continue;
+        }
+        if listing && let Some(name) = toml_key(line) {
+            found.push((n, name.to_string()));
+        }
+    }
+    found
+}
+
+/// pyproject.toml and Pipfile: PEP 621 `dependencies` and optional
+/// dependency arrays, `[dependency-groups]`, and the name tables of Poetry and
+/// Pipenv.
+fn python_toml<'a>(lines: impl Iterator<Item = (u32, &'a str)>) -> Vec<(u32, String)> {
+    let named_table = |section: &str| {
+        matches!(section, "packages" | "dev-packages" | "tool.poetry.dependencies" | "tool.poetry.dev-dependencies")
+            || (section.starts_with("tool.poetry.group.") && section.ends_with(".dependencies"))
+    };
+    let mut found = Vec::new();
+    let mut section = String::new();
+    let mut in_array = false;
+    for (n, line) in lines {
+        if in_array {
+            let (strings, closed) = quoted(line);
+            found.extend(strings.iter().filter_map(|s| requirement(s)).map(|name| (n, name)));
+            in_array = !closed;
+            continue;
+        }
+        if let Some(header) = toml_header(line) {
+            section = header.to_string();
+            continue;
+        }
+        let Some(key) = toml_key(line) else { continue };
+        let value = line.split_once('=').map_or("", |(_, v)| v.trim_start());
+        let array = match section.as_str() {
+            "project" => key == "dependencies",
+            "project.optional-dependencies" | "dependency-groups" => true,
+            _ => false,
+        };
+        if array && value.starts_with('[') {
+            let (strings, closed) = quoted(value);
+            found.extend(strings.iter().filter_map(|s| requirement(s)).map(|name| (n, name)));
+            in_array = !closed;
+        } else if named_table(&section) && key != "python" {
+            found.push((n, normalise(key)));
+        }
+    }
+    found
+}
+
+/// The quoted strings on a line of a TOML array, and whether the array closes
+/// on it. A `]` inside quotes, as in `ecdsa[gmpy2]`, does not close it.
+fn quoted(line: &str) -> (Vec<String>, bool) {
+    let mut strings = Vec::new();
+    let mut current: Option<(char, String)> = None;
+    let mut closed = false;
+    for c in line.chars() {
+        match &mut current {
+            Some((quote, text)) if c == *quote => {
+                strings.push(std::mem::take(text));
+                current = None;
+            }
+            Some((_, text)) => text.push(c),
+            None if c == '"' || c == '\'' => current = Some((c, String::new())),
+            None if c == ']' => closed = true,
+            None if c == '#' => break,
+            None => {}
+        }
+    }
+    (strings, closed)
+}
+
+/// The project a requirement line or string names: `rsa>=4.9`, `ecdsa[gmpy2]`.
+fn requirement(line: &str) -> Option<String> {
+    let line = line.trim();
+    let end = line.find(|c: char| !(c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'))).unwrap_or(line.len());
+    let (name, rest) = line.split_at(end);
+    let rest = rest.trim_start();
+    let declared = rest.is_empty() || rest.starts_with(['=', '<', '>', '~', '!', '[', ';', '@', '(']);
+    (!name.is_empty() && declared).then(|| normalise(name))
+}
+
+/// PEP 503 normalisation: case and separators do not matter.
+fn normalise(name: &str) -> String {
+    name.to_ascii_lowercase().replace(['_', '.'], "-")
 }
 
 #[cfg(test)]
@@ -165,6 +312,12 @@ mod tests {
     }
 
     #[test]
+    fn package_json_outside_dependencies_is_not_a_dependency() {
+        let text = "{\n  \"scripts\": {\n    \"elliptic\": \"node gen.js\"\n  }\n}\n";
+        assert!(scan("package.json", text).is_empty());
+    }
+
+    #[test]
     fn python_manifests() {
         assert_eq!(
             algorithms("requirements.txt", "requests==2.32\nrsa>=4.9\nPyNaCl\n# ecdsa\n"),
@@ -172,9 +325,28 @@ mod tests {
         );
         assert_eq!(algorithms("requirements-dev.txt", "ecdsa[gmpy2]==0.19\n"), ["ECDSA"]);
         assert_eq!(
-            algorithms("pyproject.toml", "dependencies = [\n  \"ecdsa>=0.19\",\n  \"rsa-tools\",\n]\n"),
+            algorithms(
+                "pyproject.toml",
+                "[project]\ndependencies = [\n  \"ecdsa[gmpy2]>=0.19\",\n  \"rsa-tools\",\n]\n"
+            ),
             ["ECDSA"]
         );
+        assert_eq!(algorithms("pyproject.toml", "[project]\ndependencies = [\"rsa>=4\", \"httpx\"]\n"), ["RSA"]);
+        assert_eq!(
+            algorithms("pyproject.toml", "[tool.poetry.dependencies]\npython = \"^3.12\"\nPyNaCl = \"^1.5\"\n"),
+            ["X25519/Ed25519"]
+        );
+        assert_eq!(
+            algorithms("Pipfile", "[packages]\necdsa = \"*\"\n\n[requires]\npython_version = \"3.12\"\n"),
+            ["ECDSA"]
+        );
+    }
+
+    #[test]
+    fn python_settings_are_not_dependencies() {
+        // A tool setting or an extra named after a library is not a dependency on it.
+        let text = "[tool.ruff]\nrsa = true\n\n[project.optional-dependencies]\nsigning = [\"requests\"]\n";
+        assert!(scan("pyproject.toml", text).is_empty());
     }
 
     #[test]
@@ -183,6 +355,8 @@ mod tests {
             algorithms("go.mod", "require (\n\tgithub.com/cloudflare/circl v1.6.1\n\tgolang.org/x/crypto v0.40.0\n)\n"),
             ["ML-KEM/ML-DSA"]
         );
+        assert_eq!(algorithms("go.mod", "require filippo.io/edwards25519 v1.1.0 // indirect\n"), ["Ed25519"]);
+        assert!(algorithms("go.mod", "replace (\n\tfilippo.io/edwards25519 v1.1.0 => ../ed\n)\n").is_empty());
         assert_eq!(
             algorithms(
                 "Cargo.toml",
@@ -190,6 +364,14 @@ mod tests {
             ),
             ["RSA", "X25519"]
         );
+    }
+
+    #[test]
+    fn cargo_reads_only_dependency_tables() {
+        let text = "[package]\nname = \"x\"\n\n[features]\necdsa = []\nrsa = [\"dep:rsa\"]\n\n[target.'cfg(unix)'.dependencies]\np256 = \"0.13\"\n\n[dependencies.ed25519-dalek]\nversion = \"2\"\n";
+        let found = scan("Cargo.toml", text);
+        let got: Vec<_> = found.iter().map(|o| (o.line, o.algorithm.as_str())).collect();
+        assert_eq!(got, [(Some(9), "ECC P-256"), (Some(11), "Ed25519")]);
     }
 
     #[test]

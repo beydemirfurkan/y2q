@@ -16,7 +16,7 @@ example = "shared = private_key.exchange(ec.ECDH(), peer_public_key)"
 | Field | Meaning |
 |---|---|
 | `id` | Unique, starts with the file name: `python.`, `go.`, ... |
-| `pattern` | A [Rust regex](https://docs.rs/regex/latest/regex/#syntax), matched against one line at a time. Comment lines are skipped. |
+| `pattern` | A [Rust regex](https://docs.rs/regex/latest/regex/#syntax), matched against one line at a time. Comment lines, block comments and Python docstrings are skipped. |
 | `algorithm` | What the report shows. Keep it short. |
 | `usage` | `key_exchange`, `encryption`, `signature`, `key_generation` or `configuration`. Decides the urgency: key exchange, encryption and configuration are "act now", the rest "plan". |
 | `confidence` | `high` for a specific API call, `medium` for an identifier that usually means this, `low` for a hint. |
@@ -30,7 +30,8 @@ to every rule in the file; the JavaScript rules use it to skip function
 definitions and type declarations.
 
 `cargo test` checks that every example matches, every counter-example does
-not, ids are unique, and no example line is matched by two rules.
+not, ids are unique, and no example line is matched by two rules in any of
+the file's extensions.
 
 ## Good rules
 

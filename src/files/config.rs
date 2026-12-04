@@ -6,7 +6,7 @@ use std::sync::OnceLock;
 
 use regex::Regex;
 
-use crate::catalog::Quantum;
+use crate::catalog::{self, Quantum};
 use crate::model::{Confidence, Occurrence, Urgency, Usage};
 
 const CONFIG_NAMES: &[&str] = &["sshd_config", "ssh_config", "nginx.conf", "httpd.conf", "apache2.conf", "haproxy.cfg"];
@@ -104,8 +104,7 @@ pub fn scan(text: &str) -> Vec<Occurrence> {
 }
 
 fn is_pq(name: &str) -> bool {
-    let n = name.to_ascii_lowercase();
-    n.contains("mlkem") || n.contains("sntrup") || n.contains("kyber")
+    catalog::mentions_post_quantum_kem(name)
 }
 
 /// `KexAlgorithms` takes a list, or a list prefixed with `+` (append), `-`
@@ -122,8 +121,9 @@ fn ssh_kex(value: &str) -> Verdict {
 }
 
 fn tls_groups(value: &str) -> Verdict {
-    // Template placeholders cannot be judged.
-    if value.contains("{{") || value.contains("${") {
+    // Template placeholders cannot be judged, and nginx's `auto` is the
+    // library's default list, which has X25519MLKEM768 from OpenSSL 3.5 on.
+    if value.contains("{{") || value.contains("${") || value.eq_ignore_ascii_case("auto") {
         return Verdict::Neutral;
     }
     if value.split([':', ',']).any(is_pq) {
@@ -194,6 +194,7 @@ mod tests {
         assert_eq!(rules("ssl_protocols TLSv1.2;"), [("config.nginx.ssl-protocols".into(), Urgency::Now)]);
         assert!(rules("ssl_protocols TLSv1.2 TLSv1.3;").is_empty());
         assert!(rules("ssl_ecdh_curve {{ curves }};").is_empty());
+        assert!(rules("  ssl_ecdh_curve auto;").is_empty());
     }
 
     #[test]
