@@ -8,7 +8,7 @@
   var buttons = document.querySelectorAll(".lists button");
   var wraps = document.querySelectorAll(".table-wrap");
   var empty = document.querySelector(".find .empty");
-  var current = "global";
+  var current = document.querySelector(".table-wrap").dataset.list;
 
   function show(list) {
     current = list;
@@ -47,8 +47,9 @@
   window.addEventListener("hashchange", follow);
   follow();
 
-  // Badge builder: only domains in the lists have a badge.
+  // Badge builder, on the home page: only domains in the lists have a badge.
   var input = document.getElementById("badge-domain");
+  if (!input) return;
   var result = document.querySelector(".badge-result");
   var missing = document.querySelector(".badge-missing");
   var code = document.querySelector(".badge-code");

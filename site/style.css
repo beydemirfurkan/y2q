@@ -85,7 +85,7 @@ section > p { max-width: var(--measure); }
   gap: 2px;
   max-width: 60rem;
 }
-.mosaic-tr { grid-template-columns: repeat(25, 1fr); max-width: 30rem; }
+.mosaic-small { grid-template-columns: repeat(20, 1fr); max-width: 36rem; gap: 3px; }
 .cell { aspect-ratio: 1; border-radius: 2px; display: block; }
 .cell:hover { outline: 2px solid var(--ink); outline-offset: 1px; }
 .pq { background: var(--pq); }
@@ -169,6 +169,26 @@ table.sites .via { color: var(--muted); font-size: 0.85em; }
 table.sites tr:target, table.sites tr.found { background: #fff6d6; }
 .empty, .badge-missing { color: var(--muted); }
 
+/* Countries, most post-quantum first; the bar is the share. */
+table.countries { border-collapse: collapse; width: 100%; max-width: 48rem; font-size: 0.95rem; }
+table.countries th, table.countries td { padding: 0.5rem 0.75rem 0.5rem 0; border-bottom: 1px solid var(--rule); text-align: left; }
+table.countries th { font-weight: 600; }
+table.countries .num { text-align: right; font-variant-numeric: tabular-nums; }
+table.countries td.bar { position: relative; width: 14rem; }
+table.countries td.bar span {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 0.6rem;
+  width: calc(var(--share) * 9rem);
+  transform: translateY(-50%);
+  background: var(--pq);
+  border-radius: 2px;
+}
+.add { color: var(--muted); }
+.crumb { margin: 1.5rem 0 0; }
+.hero h1 code { font-size: 0.85em; }
+
 /* Trend */
 svg.trend { width: 100%; max-width: 40rem; height: auto; font: 0.8rem var(--sans); }
 svg.trend .grid { stroke: var(--rule); }
@@ -209,6 +229,9 @@ footer p { max-width: var(--measure); margin: 0; }
 
 @media (max-width: 40rem) {
   .mosaic { grid-template-columns: repeat(25, 1fr); }
+  .mosaic-small { grid-template-columns: repeat(10, 1fr); }
+  table.countries td.bar { width: auto; }
+  table.countries td.bar span { display: none; }
   table.sites th:nth-child(4), table.sites td:nth-child(4),
   table.sites th:nth-child(5), table.sites td:nth-child(5) { display: none; }
   .controls input { min-width: 0; width: 100%; }

@@ -1,0 +1,63 @@
+# The domain lists the website measurement covers, in the order the
+# leaderboard shows them. Each comes from the same Tranco ranking.
+#
+# To add a country, add an entry with its country-code top-level domain as
+# the id. The list is the `size` highest-ranked domains ending in `.<id>`
+# (or in `suffix`, when set). Check that Tranco has enough of them:
+#
+#   grep -c '\.de$' top-1m.csv
+#
+# The first run after the change measures it; its page appears on the
+# leaderboard then.
+
+[[list]]
+id = "global"
+name = "Top 1,000"
+size = 1000
+# No suffix: the highest-ranked domains of any kind.
+suffix = ""
+
+[[list]]
+id = "tr"
+name = "Türkiye"
+size = 100
+
+[[list]]
+id = "de"
+name = "Germany"
+size = 100
+
+[[list]]
+id = "uk"
+name = "United Kingdom"
+size = 100
+
+[[list]]
+id = "fr"
+name = "France"
+size = 100
+
+[[list]]
+id = "nl"
+name = "Netherlands"
+size = 100
+
+[[list]]
+id = "it"
+name = "Italy"
+size = 100
+
+[[list]]
+id = "jp"
+name = "Japan"
+size = 100
+
+[[list]]
+id = "in"
+name = "India"
+size = 100
+
+[[list]]
+id = "br"
+name = "Brazil"
+size = 100
