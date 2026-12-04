@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: beydemirfurkan/y2q@v0.1.0
+      - uses: beydemirfurkan/y2q@v0.1.1
         with:
           fail-on: now
           baseline: .y2q-baseline.json
@@ -68,7 +68,7 @@ jobs:
   endpoints:
     runs-on: ubuntu-latest
     steps:
-      - uses: beydemirfurkan/y2q@v0.1.0
+      - uses: beydemirfurkan/y2q@v0.1.1
         with:
           targets: example.com api.example.com ssh://git.example.com
           fail-under: 70
