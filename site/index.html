@@ -14,24 +14,21 @@
   <div class="controls">
     <label for="search">Domain</label>
     <input id="search" type="search" placeholder="github.com" autocomplete="off" spellcheck="false">
-    <div class="lists" role="group" aria-label="List">
-      <button type="button" data-list="global" aria-pressed="true">Top 1,000</button>
-      <button type="button" data-list="tr" aria-pressed="false">Top 100 .tr</button>
-    </div>
+    <div class="lists" role="group" aria-label="List">{{list_buttons}}</div>
   </div>
   <p class="empty" hidden>No domain in this list matches <code class="query"></code>.
   The list covers the highest-ranked domains only; scan any site with
   <code>y2q <span class="query"></span></code>.</p>
-  <div class="table-wrap" data-list="global">{{table_global}}</div>
-  <div class="table-wrap" data-list="tr" hidden>{{table_tr}}</div>
+  {{tables}}
 </section>
 
-<section aria-labelledby="tr-title">
-  <h2 id="tr-title">Türkiye</h2>
-  <p>{{tr_pq}} of the {{tr_answered}} highest-ranked <code>.tr</code> domains that answer use
-  post-quantum key exchange, {{tr_pq_share}} against {{pq_share}} for the web as a whole.</p>
-  {{mosaic_tr}}
-  {{legend_tr}}
+<section aria-labelledby="countries-title">
+  <h2 id="countries-title">By country</h2>
+  <p>The 100 highest-ranked domains under each country's top-level domain, from the same ranking.</p>
+  {{countries}}
+  <p class="add">Your country is missing? Adding it is one entry in
+  <a href="{{repo}}/blob/main/study/lists.toml">study/lists.toml</a>; the next Monday measures it.
+  <a href="{{repo}}/issues/new?template=country.yml">Ask for it</a> or send the pull request.</p>
 </section>
 
 <section aria-labelledby="trend-title">
@@ -60,7 +57,8 @@
 <section aria-labelledby="method-title">
   <h2 id="method-title">How it is measured</h2>
   <p>Every Monday a GitHub Actions runner takes the newest <a href="https://tranco-list.eu">Tranco</a>
-  ranking and runs y2q against its first 1,000 domains and its first 100 under <code>.tr</code>.
+  ranking and runs y2q against its first 1,000 domains and the first 100 under each country's
+top-level domain.
   y2q completes one handshake listing X25519MLKEM768 first, as Chrome and Firefox do, and records
   what the server picks. When a bare domain does not answer, <code>www.</code> is tried.</p>
   <p>A domain is measured from one place at one time; a CDN can answer differently elsewhere.

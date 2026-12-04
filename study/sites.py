@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Measures post-quantum readiness of the most visited websites.
 
-Takes a Tranco ranking, scans the first N domains and the first M domains
-under .tr with y2q, and writes one compact record per domain.
+Takes a Tranco ranking and scans, with y2q, the lists in study/lists.toml:
+the highest-ranked domains, and the highest-ranked domains of each country.
+Writes one compact record per domain, in sites-<list>.json.
 
     python3 study/sites.py --tranco top-1m.csv --list-id 94LZ2 --out study/data/2026-12-04
 
@@ -15,6 +16,18 @@ import json
 import pathlib
 import subprocess
 import tempfile
+import tomllib
+
+LISTS = pathlib.Path(__file__).with_name("lists.toml")
+
+
+def load_lists(path):
+    """The lists to measure: id, display name, size and domain suffix."""
+    with open(path, "rb") as file:
+        lists = tomllib.load(file)["list"]
+    for entry in lists:
+        entry.setdefault("suffix", "." + entry["id"])
+    return lists
 
 
 def scan(y2q, hosts, jobs, timeout):
@@ -84,8 +97,8 @@ def main():
     parser.add_argument("--list-id", required=True, help="Tranco list id, for the record")
     parser.add_argument("--out", required=True, help="directory for the results")
     parser.add_argument("--y2q", default="target/release/y2q")
-    parser.add_argument("--top", type=int, default=1000)
-    parser.add_argument("--tr", type=int, default=100)
+    parser.add_argument("--lists", default=str(LISTS), help="the lists to measure")
+    parser.add_argument("--only", help="measure only these list ids, comma separated")
     parser.add_argument("--jobs", type=int, default=32)
     parser.add_argument("--timeout", type=int, default=8)
     args = parser.parse_args()
@@ -96,9 +109,11 @@ def main():
             rank, _, domain = line.strip().partition(",")
             if domain:
                 ranking.append((int(rank), domain))
+    wanted = set(args.only.split(",")) if args.only else None
     lists = {
-        "global": ranking[: args.top],
-        "tr": [entry for entry in ranking if entry[1].endswith(".tr")][: args.tr],
+        entry["id"]: [ranked for ranked in ranking if ranked[1].endswith(entry["suffix"])][: entry["size"]]
+        for entry in load_lists(args.lists)
+        if wanted is None or entry["id"] in wanted
     }
 
     version = subprocess.run([args.y2q, "--version"], capture_output=True, text=True, encoding="utf-8", check=True).stdout.strip()

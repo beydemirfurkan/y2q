@@ -30,7 +30,9 @@ and benchmarks are left out of the counts, and vendored code is not scanned.
 - **Websites:** the [Tranco](https://tranco-list.eu) ranking, which combines
   several popularity lists and is made for research that needs to be repeated.
   The list id is recorded in every result file. The global set is the first
-  1,000 domains; the Turkish set is the first 100 domains ending in `.tr`.
+  1,000 domains; each country set is the first 100 domains under that
+  country's top-level domain. The sets are listed in [lists.toml](lists.toml);
+  the published December run covered the global and `.tr` sets.
 - **Repositories:** the 20 most starred repositories on GitHub for each of
   Python, JavaScript, TypeScript, Go and Java, as GitHub's search returns them
   on the day of the run. The commit that was scanned is recorded.
