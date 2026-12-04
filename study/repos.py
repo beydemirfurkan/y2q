@@ -32,9 +32,14 @@ def most_starred(language, count):
 def inventory(y2q, work, entry):
     clone = work / entry["repository"].replace("/", "__")
     shutil.rmtree(clone, ignore_errors=True)
+    if clone.exists():
+        # Windows cannot always delete paths over 260 characters.
+        raise SystemExit(f"{clone} is left from an earlier run; delete it or pass a new --work")
     try:
         subprocess.run(
-            ["git", "clone", "--quiet", "--depth", "1", f"https://github.com/{entry['repository']}", str(clone)],
+            # Some repositories have paths longer than Windows allows by default.
+            ["git", "-c", "core.longpaths=true", "clone", "--quiet", "--depth", "1",
+             f"https://github.com/{entry['repository']}", str(clone)],
             check=True,
             capture_output=True,
             timeout=1800,
