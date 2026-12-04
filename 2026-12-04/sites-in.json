@@ -1,0 +1,1299 @@
+{
+ "tranco_list": "94LV2",
+ "tool": "y2q 0.1.0",
+ "sites": [
+  {
+   "rank": 681,
+   "domain": "amazon.in",
+   "host": "amazon.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1318,
+   "domain": "rajasthan.gov.in",
+   "host": "rajasthan.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1356,
+   "domain": "gst.gov.in",
+   "host": "gst.gov.in",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1434,
+   "domain": "bihar.gov.in",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 1464,
+   "domain": "uidai.gov.in",
+   "host": "uidai.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1477,
+   "domain": "wb.gov.in",
+   "error": "timed out"
+  },
+  {
+   "rank": 1499,
+   "domain": "mp.gov.in",
+   "error": "Network unreachable (os error 101)"
+  },
+  {
+   "rank": 1512,
+   "domain": "epfindia.gov.in",
+   "host": "www.epfindia.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1535,
+   "domain": "aajtak.in",
+   "host": "aajtak.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 1536,
+   "domain": "goodreturns.in",
+   "host": "goodreturns.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 1546,
+   "domain": "parivahan.gov.in",
+   "host": "parivahan.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 1547,
+   "domain": "up.gov.in",
+   "error": "timed out"
+  },
+  {
+   "rank": 1549,
+   "domain": "indianrail.gov.in",
+   "host": "indianrail.gov.in",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "RSA key transport",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1553,
+   "domain": "redbus.in",
+   "host": "redbus.in",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1586,
+   "domain": "screener.in",
+   "host": "screener.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1612,
+   "domain": "shopsy.in",
+   "host": "shopsy.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1636,
+   "domain": "ewaybillgst.gov.in",
+   "error": "timed out"
+  },
+  {
+   "rank": 1685,
+   "domain": "pmkisan.gov.in",
+   "host": "pmkisan.gov.in",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1705,
+   "domain": "digitallocker.gov.in",
+   "host": "digitallocker.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1707,
+   "domain": "dord.gov.in",
+   "host": "dord.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-384",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 1752,
+   "domain": "bpcl.in",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 1795,
+   "domain": "google.co.in",
+   "host": "google.co.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "MLKEM1024"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 1919,
+   "domain": "lnkd.in",
+   "host": "lnkd.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1943,
+   "domain": "groww.in",
+   "host": "groww.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2110,
+   "domain": "examinationservices.nic.in",
+   "host": "examinationservices.nic.in",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3480,
+   "domain": "karnataka.gov.in",
+   "error": "timed out"
+  },
+  {
+   "rank": 3818,
+   "domain": "indiapost.gov.in",
+   "host": "indiapost.gov.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3827,
+   "domain": "indiatoday.in",
+   "host": "indiatoday.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 3874,
+   "domain": "digilocker.gov.in",
+   "host": "digilocker.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3931,
+   "domain": "ibps.in",
+   "host": "ibps.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4022,
+   "domain": "linkmake.in",
+   "host": "linkmake.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 4042,
+   "domain": "egramswaraj.gov.in",
+   "error": "timed out"
+  },
+  {
+   "rank": 4215,
+   "domain": "kerala.gov.in",
+   "host": "kerala.gov.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 4231,
+   "domain": "registry.in",
+   "host": "registry.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4976,
+   "domain": "mybharat.gov.in",
+   "host": "mybharat.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5401,
+   "domain": "airtel.in",
+   "host": "airtel.in",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5457,
+   "domain": "maharashtra.gov.in",
+   "host": "maharashtra.gov.in",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp384r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5603,
+   "domain": "porter.in",
+   "host": "porter.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 5958,
+   "domain": "zoho.in",
+   "host": "zoho.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6026,
+   "domain": "bajajfinserv.in",
+   "host": "bajajfinserv.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 6285,
+   "domain": "zepto.co.in",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 6288,
+   "domain": "incometax.gov.in",
+   "host": "www.incometax.gov.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 6341,
+   "domain": "ap.gov.in",
+   "error": "timed out"
+  },
+  {
+   "rank": 6366,
+   "domain": "olx.in",
+   "host": "olx.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6370,
+   "domain": "angelone.in",
+   "host": "angelone.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6463,
+   "domain": "mca.gov.in",
+   "host": "mca.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6491,
+   "domain": "goindigo.in",
+   "host": "goindigo.in",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6528,
+   "domain": "tn.gov.in",
+   "host": "tn.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 6683,
+   "domain": "irctc.co.in",
+   "host": "irctc.co.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha384WithRSAEncryption"
+  },
+  {
+   "rank": 6692,
+   "domain": "gujarat.gov.in",
+   "error": "Network unreachable (os error 101)"
+  },
+  {
+   "rank": 6717,
+   "domain": "nobroker.in",
+   "host": "nobroker.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6837,
+   "domain": "bank.in",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 6998,
+   "domain": "mohfw.gov.in",
+   "host": "mohfw.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-384",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 7252,
+   "domain": "hpcl.co.in",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 7348,
+   "domain": "education.gov.in",
+   "host": "education.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-384",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 7366,
+   "domain": "livescore.in",
+   "host": "livescore.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 7440,
+   "domain": "eci.gov.in",
+   "host": "eci.gov.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 7509,
+   "domain": "npci.org.in",
+   "host": "npci.org.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 7727,
+   "domain": "mahaonline.gov.in",
+   "error": "timed out"
+  },
+  {
+   "rank": 7780,
+   "domain": "district.in",
+   "host": "district.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 7818,
+   "domain": "jharkhand.gov.in",
+   "host": "jharkhand.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 7943,
+   "domain": "esic.gov.in",
+   "error": "timed out"
+  },
+  {
+   "rank": 8048,
+   "domain": "cashify.in",
+   "host": "cashify.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 8053,
+   "domain": "mxplayer.in",
+   "host": "mxplayer.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 8126,
+   "domain": "hubble.in",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 8174,
+   "domain": "skyscanner.co.in",
+   "host": "skyscanner.co.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 8242,
+   "domain": "gem.gov.in",
+   "error": "timed out"
+  },
+  {
+   "rank": 8245,
+   "domain": "apollopharmacy.in",
+   "host": "apollopharmacy.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 8250,
+   "domain": "ndtv.in",
+   "host": "ndtv.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 8256,
+   "domain": "mponline.gov.in",
+   "host": "mponline.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 8474,
+   "domain": "scholarships.gov.in",
+   "host": "scholarships.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 8627,
+   "domain": "samarth.edu.in",
+   "host": "samarth.edu.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 8649,
+   "domain": "indiatv.in",
+   "host": "indiatv.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 8713,
+   "domain": "railyatri.in",
+   "host": "railyatri.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 8759,
+   "domain": "tanishq.co.in",
+   "host": "tanishq.co.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 8771,
+   "domain": "ssc.gov.in",
+   "host": "ssc.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 8785,
+   "domain": "reliancedigital.in",
+   "host": "reliancedigital.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 8935,
+   "domain": "decathlon.in",
+   "host": "decathlon.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 8974,
+   "domain": "runnr.in",
+   "host": "runnr.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 9038,
+   "domain": "udyamregistration.gov.in",
+   "host": "udyamregistration.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 9051,
+   "domain": "proteantech.in",
+   "host": "proteantech.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 9128,
+   "domain": "nha.gov.in",
+   "host": "nha.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 9184,
+   "domain": "upsdc.gov.in",
+   "error": "timed out"
+  },
+  {
+   "rank": 9224,
+   "domain": "titan.co.in",
+   "host": "titan.co.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 9235,
+   "domain": "pgportal.gov.in",
+   "host": "pgportal.gov.in",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 9253,
+   "domain": "allahabadhighcourt.in",
+   "host": "allahabadhighcourt.in",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp384r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 9256,
+   "domain": "lsgkerala.gov.in",
+   "host": "lsgkerala.gov.in",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha384WithRSAEncryption"
+  },
+  {
+   "rank": 9273,
+   "domain": "upsssc.gov.in",
+   "error": "timed out"
+  },
+  {
+   "rank": 9287,
+   "domain": "wcd.gov.in",
+   "host": "wcd.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 9343,
+   "domain": "csc.gov.in",
+   "error": "timed out"
+  },
+  {
+   "rank": 9455,
+   "domain": "learncbse.in",
+   "host": "learncbse.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 9509,
+   "domain": "epfo.gov.in",
+   "host": "epfo.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 9533,
+   "domain": "indianoil.in",
+   "error": "timed out"
+  },
+  {
+   "rank": 9624,
+   "domain": "udiseplus.gov.in",
+   "host": "udiseplus.gov.in",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 9643,
+   "domain": "cisf.gov.in",
+   "host": "cisf.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 9703,
+   "domain": "kvs.gov.in",
+   "host": "kvs.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 9734,
+   "domain": "meripehchaan.gov.in",
+   "host": "meripehchaan.gov.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 9746,
+   "domain": "tatasteel.co.in",
+   "host": "tatasteel.co.in",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp521r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 9813,
+   "domain": "ipowatch.in",
+   "host": "ipowatch.in",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 9857,
+   "domain": "upbhulekh.gov.in",
+   "host": "upbhulekh.gov.in",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  }
+ ]
+}

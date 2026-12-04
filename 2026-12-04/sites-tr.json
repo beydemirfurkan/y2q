@@ -19,12 +19,30 @@
   {
    "rank": 1397,
    "domain": "turkiye.gov.tr",
-   "error": "Network unreachable (os error 101)"
+   "host": "turkiye.gov.tr",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
   },
   {
    "rank": 1416,
    "domain": "meb.gov.tr",
-   "error": "timed out"
+   "host": "meb.gov.tr",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
   },
   {
    "rank": 1433,
@@ -45,7 +63,16 @@
   {
    "rank": 1585,
    "domain": "osym.gov.tr",
-   "error": "timed out"
+   "host": "osym.gov.tr",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
   },
   {
    "rank": 3170,
@@ -464,12 +491,30 @@
   {
    "rank": 14859,
    "domain": "tcmb.gov.tr",
-   "error": "timed out"
+   "host": "tcmb.gov.tr",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha512WithRSAEncryption"
   },
   {
    "rank": 14877,
    "domain": "gib.gov.tr",
-   "error": "timed out"
+   "host": "gib.gov.tr",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
   },
   {
    "rank": 14936,
@@ -523,7 +568,16 @@
   {
    "rank": 17179,
    "domain": "boun.edu.tr",
-   "error": "timed out"
+   "host": "boun.edu.tr",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
   },
   {
    "rank": 17247,
@@ -701,16 +755,14 @@
   {
    "rank": 19917,
    "domain": "koctas.com.tr",
-   "host": "www.koctas.com.tr",
-   "score": 90,
-   "key_exchange_score": 70,
-   "tls13": true,
-   "version": "TLS 1.3",
-   "group": "X25519MLKEM768",
-   "group_quantum": "hybrid",
-   "pq_groups": [
-    "X25519MLKEM768"
-   ],
+   "host": "koctas.com.tr",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
    "certificate_key": "RSA-2048",
    "certificate_signature": "sha256WithRSAEncryption"
   },
@@ -789,7 +841,16 @@
   {
    "rank": 20758,
    "domain": "uyap.gov.tr",
-   "error": "timed out"
+   "host": "uyap.gov.tr",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
   },
   {
    "rank": 20787,
@@ -991,7 +1052,16 @@
   {
    "rank": 26281,
    "domain": "istanbul.edu.tr",
-   "error": "timed out"
+   "host": "istanbul.edu.tr",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
   },
   {
    "rank": 26822,
@@ -1110,7 +1180,16 @@
   {
    "rank": 31141,
    "domain": "yok.gov.tr",
-   "error": "timed out"
+   "host": "yok.gov.tr",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
   },
   {
    "rank": 31300,
@@ -1335,7 +1414,16 @@
   {
    "rank": 39552,
    "domain": "ktb.gov.tr",
-   "error": "timed out"
+   "host": "ktb.gov.tr",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
   }
  ]
 }
