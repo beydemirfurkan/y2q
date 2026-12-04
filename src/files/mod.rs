@@ -196,14 +196,14 @@ fn scan_file(path: &Path, relative: &Path) -> Outcome {
 /// The file as text: UTF-8, or UTF-16 with a byte order mark, as Windows
 /// tools write configuration. `None` for binary files.
 fn decode(bytes: &[u8]) -> Option<String> {
-    let utf16 = |chunk: &[u8], little: bool| {
-        let pair = [chunk[0], chunk[1]];
-        if little { u16::from_le_bytes(pair) } else { u16::from_be_bytes(pair) }
-    };
     match bytes {
         [0xFF, 0xFE, rest @ ..] | [0xFE, 0xFF, rest @ ..] => {
             let little = bytes[0] == 0xFF;
-            let units: Vec<u16> = rest.chunks_exact(2).map(|c| utf16(c, little)).collect();
+            let (pairs, _) = rest.as_chunks::<2>();
+            let units: Vec<u16> = pairs
+                .iter()
+                .map(|&pair| if little { u16::from_le_bytes(pair) } else { u16::from_be_bytes(pair) })
+                .collect();
             Some(String::from_utf16_lossy(&units))
         }
         _ if bytes.iter().take(4096).any(|&b| b == 0) => None,
