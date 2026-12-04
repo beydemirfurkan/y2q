@@ -165,6 +165,10 @@ TypeScript, Go, Java), 32 use RSA, Diffie-Hellman or elliptic curves outside
 their tests, and 11 have findings to act on now: 45 in all, each read by
 hand.
 
+The measurement repeats every Monday:
+**[the post-quantum web](https://beydemirfurkan.github.io/y2q/)** has every domain, a
+badge for each, and the [December report](https://beydemirfurkan.github.io/y2q/report/2026-12.html).
+
 Is your site in the majority or the minority? `y2q your-domain.com` takes
 seconds.
 

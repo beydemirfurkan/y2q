@@ -1,0 +1,73 @@
+<header class="hero">
+  <h1>{{pq}} of the {{answered}} most visited domains that answer use post&#8209;quantum key exchange.</h1>
+  <p class="dek">Traffic to the other {{exposed}} can be recorded today and decrypted once a large
+  quantum computer exists. Each square below is one of the 1,000 highest-ranked domains, in order
+  of rank.</p>
+  {{mosaic_global}}
+  {{legend_global}}
+  <p class="meta">Measured {{date}} from {{vantage}} with {{tool}}, Tranco list {{tranco}}.
+  <a href="report/2026-12.html">Read what the December measurement found</a>.</p>
+</header>
+
+<section class="find" aria-labelledby="find-title">
+  <h2 id="find-title">Find a site</h2>
+  <div class="controls">
+    <label for="search">Domain</label>
+    <input id="search" type="search" placeholder="github.com" autocomplete="off" spellcheck="false">
+    <div class="lists" role="group" aria-label="List">
+      <button type="button" data-list="global" aria-pressed="true">Top 1,000</button>
+      <button type="button" data-list="tr" aria-pressed="false">Top 100 .tr</button>
+    </div>
+  </div>
+  <p class="empty" hidden>No domain in this list matches <code class="query"></code>.
+  The list covers the highest-ranked domains only; scan any site with
+  <code>y2q <span class="query"></span></code>.</p>
+  <div class="table-wrap" data-list="global">{{table_global}}</div>
+  <div class="table-wrap" data-list="tr" hidden>{{table_tr}}</div>
+</section>
+
+<section aria-labelledby="tr-title">
+  <h2 id="tr-title">Türkiye</h2>
+  <p>{{tr_pq}} of the {{tr_answered}} highest-ranked <code>.tr</code> domains that answer use
+  post-quantum key exchange, {{tr_pq_share}} against {{pq_share}} for the web as a whole.</p>
+  {{mosaic_tr}}
+  {{legend_tr}}
+</section>
+
+<section aria-labelledby="trend-title">
+  <h2 id="trend-title">Over time</h2>
+  {{trend}}
+</section>
+
+<section class="badge" aria-labelledby="badge-title">
+  <h2 id="badge-title">Show your result</h2>
+  <p>Every domain in these lists has a badge that follows the weekly measurement.
+  Type yours to get the Markdown for a README or a status page.</p>
+  <div class="controls">
+    <label for="badge-domain">Domain</label>
+    <input id="badge-domain" type="text" placeholder="cloudflare.com" autocomplete="off" spellcheck="false">
+  </div>
+  <div class="badge-result" hidden>
+    <p><img class="badge-preview" alt=""></p>
+    <pre><code class="badge-code"></code></pre>
+    <button type="button" class="copy">Copy Markdown</button>
+  </div>
+  <p class="badge-missing" hidden>This domain is not in the lists. Scan it with
+  <code>y2q <span class="query"></span></code>, or add y2q to its CI with the
+  <a href="{{repo}}#in-ci">GitHub Action</a>.</p>
+</section>
+
+<section aria-labelledby="method-title">
+  <h2 id="method-title">How it is measured</h2>
+  <p>Every Monday a GitHub Actions runner takes the newest <a href="https://tranco-list.eu">Tranco</a>
+  ranking and runs y2q against its first 1,000 domains and its first 100 under <code>.tr</code>.
+  y2q completes one handshake listing X25519MLKEM768 first, as Chrome and Firefox do, and records
+  what the server picks. When a bare domain does not answer, <code>www.</code> is tried.</p>
+  <p>A domain is measured from one place at one time; a CDN can answer differently elsewhere.
+  Ranks are of domains, not websites, so infrastructure domains with no web server show up as
+  no answer. Being on this page is not an accusation: RSA and elliptic curves are not broken today.
+  <a href="{{repo}}/tree/main/study">Method, scripts and every result</a>.</p>
+  <p>Check your own server, mail or SSH:</p>
+  <pre><code>curl --proto '=https' --tlsv1.2 -LsSf {{repo}}/releases/latest/download/y2q-installer.sh | sh
+y2q your-domain.com smtp://mail.your-domain.com ssh://your-domain.com</code></pre>
+</section>
