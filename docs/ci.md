@@ -53,6 +53,10 @@ git add .y2q-baseline.json
 From then on the job fails only when a change adds a finding. Re-run the
 command when you have removed some and want the file to shrink.
 
+One baseline can cover several directories (`y2q services/a services/b
+--write-baseline ...`). It then matches each finding within its own
+directory, so the same file in two services is tracked twice.
+
 ### Checking endpoints on a schedule
 
 ```yaml
