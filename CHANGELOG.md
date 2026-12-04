@@ -63,6 +63,13 @@ The first stable release.
 - A certificate signed with an algorithm y2q does not know is no longer
   called quantum-vulnerable. ([#14])
 - SARIF locations on Windows. ([#9])
+- A host name that does not resolve reads the same on every system, not in
+  the language of Windows. ([#20])
+- A self-signed certificate signed with SHA-1, such as an Android signing key,
+  is no longer called weak today. ([#21])
+- OpenSSL fallbacks for builds without TLS 1.3, under `#elif`, `#else` or a
+  version check, are no longer reported as turning TLS 1.3 off. Rules can set
+  `unless_previous`. ([#22])
 
 [#9]: https://github.com/beydemirfurkan/y2q/pull/9
 [#10]: https://github.com/beydemirfurkan/y2q/pull/10
@@ -74,6 +81,9 @@ The first stable release.
 [#16]: https://github.com/beydemirfurkan/y2q/pull/16
 [#17]: https://github.com/beydemirfurkan/y2q/pull/17
 [#18]: https://github.com/beydemirfurkan/y2q/pull/18
+[#20]: https://github.com/beydemirfurkan/y2q/pull/20
+[#21]: https://github.com/beydemirfurkan/y2q/pull/21
+[#22]: https://github.com/beydemirfurkan/y2q/pull/22
 
 ## 0.1.0-rc.1 - 2026-12-03
 
