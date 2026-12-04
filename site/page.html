@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} · y2q</title>
+<meta name="description" content="{{description}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="https://beydemirfurkan.github.io/y2q/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="{{root}}style.css">
+<script src="{{root}}site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="top">
+  <a class="home" href="{{root}}index.html">y2q <span>the post-quantum web</span></a>
+  <ul>
+    <li><a href="{{root}}report/2026-12.html">December report</a></li>
+    <li><a href="{{repo}}#quick-start">Scan your site</a></li>
+    <li><a href="{{repo}}">GitHub</a></li>
+  </ul>
+</nav>
+<main id="main">
+{{body}}
+</main>
+<footer>
+  <p>Measured with <a href="{{repo}}">y2q</a>, an open source scanner for quantum-vulnerable cryptography.
+  Each domain receives one TLS handshake and a few ClientHello messages, no HTTP request.
+  Data and method: <a href="{{repo}}/tree/main/study">study/</a>. No cookies, no analytics, no fonts from elsewhere.</p>
+</footer>
+</body>
+</html>

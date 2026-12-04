@@ -6,6 +6,11 @@ needed to repeat it is in this directory.
 
 Latest results: [data/2026-12-04/summary.md](data/2026-12-04/summary.md).
 
+The website measurement repeats every Monday on a GitHub Actions runner
+([leaderboard.yml](../.github/workflows/leaderboard.yml)); each run is kept on
+the `leaderboard-data` branch and shown at
+[beydemirfurkan.github.io/y2q](https://beydemirfurkan.github.io/y2q/).
+
 ## What is measured
 
 **Websites.** For each domain, y2q completes one TLS handshake in which it

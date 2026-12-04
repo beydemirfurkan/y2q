@@ -1,0 +1,126 @@
+# The post-quantum web leaderboard on GitHub Pages.
+#
+# Every Monday: measure the newest Tranco top 1,000 and top 100 .tr with the
+# latest y2q release, keep the result on the leaderboard-data branch, then
+# rebuild and publish the site from every run so far. A push that changes the
+# site only rebuilds it.
+name: leaderboard
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      measure:
+        description: Measure the sites before building
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths:
+      - site/**
+      - .github/workflows/leaderboard.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: leaderboard
+  cancel-in-progress: false
+
+jobs:
+  measure:
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.measure)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Download the latest y2q release
+        run: |
+          archive=y2q-x86_64-unknown-linux-musl.tar.xz
+          gh release download --repo "$GITHUB_REPOSITORY" --pattern "$archive" --pattern "$archive.sha256" --dir "$RUNNER_TEMP"
+          (cd "$RUNNER_TEMP" && sha256sum -c "$archive.sha256")
+          tar -xJf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          install -m 755 "$(find "$RUNNER_TEMP" -type f -name y2q | head -1)" "$RUNNER_TEMP/y2q"
+          "$RUNNER_TEMP/y2q" --version
+
+      - name: Download the newest Tranco list
+        id: tranco
+        run: |
+          id=$(curl -fsSL https://tranco-list.eu/top-1m-id)
+          curl -fsSL -o "$RUNNER_TEMP/top-1m.csv" "https://tranco-list.eu/download/$id/1000000"
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          head -3 "$RUNNER_TEMP/top-1m.csv"
+
+      - name: Check out the data branch
+        run: |
+          if git fetch --depth 1 origin leaderboard-data; then
+            git worktree add runs FETCH_HEAD
+            git -C runs switch -c leaderboard-data
+          else
+            git worktree add --orphan -b leaderboard-data runs
+          fi
+
+      - name: Measure
+        env:
+          TRANCO: ${{ steps.tranco.outputs.id }}
+        run: |
+          day=$(date -u +%F)
+          python3 study/sites.py --tranco "$RUNNER_TEMP/top-1m.csv" --list-id "$TRANCO" \
+            --out "runs/$day" --y2q "$RUNNER_TEMP/y2q"
+          printf '{"date": "%s", "vantage": "a GitHub Actions runner"}\n' "$day" > "runs/$day/meta.json"
+
+      - name: Keep the result
+        working-directory: runs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Measure $(date -u +%F)"
+          git push origin leaderboard-data
+
+  build:
+    needs: measure
+    if: always() && needs.measure.result != 'failure' && needs.measure.result != 'cancelled'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Fetch every run
+        run: |
+          if git fetch --depth 1 origin leaderboard-data; then
+            git worktree add runs FETCH_HEAD
+          else
+            mkdir runs
+          fi
+
+      - name: Build
+        run: |
+          args="--run study/data/2026-12-04"
+          for run in runs/*/; do
+            [ -f "$run/sites-global.json" ] && args="$args --run $run"
+          done
+          python3 site/build.py $args --out _site
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

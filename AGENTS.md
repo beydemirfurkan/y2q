@@ -36,6 +36,7 @@ cargo build --release
 | `src/mcp.rs` | `y2q mcp`, the Model Context Protocol server |
 | `tests/fixtures/sample/` | A small project with one of everything y2q detects |
 | `study/` | The readiness measurement: scripts, method, results |
+| `site/` | The weekly leaderboard on GitHub Pages, built from study runs by `site/build.py` |
 
 ## Common changes
 

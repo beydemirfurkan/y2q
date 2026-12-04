@@ -1,0 +1,103 @@
+<article class="report">
+<header>
+  <h1>Most of the web is post&#8209;quantum now. Most of .gov.tr is not.</h1>
+  <p class="dek">On 4 December 2026, y2q measured the 1,000 most visited domains, the 100 most
+  visited <code>.tr</code> domains and the 100 most starred repositories on GitHub. This is what it
+  found, and what it means for anyone running a server.</p>
+</header>
+
+<h2>Why key exchange, why now</h2>
+<p>A large quantum computer would break RSA, Diffie-Hellman and elliptic-curve cryptography. None
+exists yet, and none of these is broken today. The risk starts earlier for one part of TLS: the key
+exchange. Someone who records an HTTPS session today can keep it until such a computer exists and
+then read it. Certificates and signatures are different: forging one needs the quantum computer at
+the moment of the attack, so they can wait for the post-quantum certificates browsers do not trust
+yet.</p>
+<p>The fix for key exchange already ships. Chrome 131, Firefox 132 and OpenSSL 3.5 use the hybrid
+group X25519MLKEM768 by default, which stays as strong as X25519 even if ML-KEM fails. The
+question is how many servers answer with it.</p>
+
+<h2>The web: 63%</h2>
+<figure>
+  {{mosaic_global}}
+  {{legend_global}}
+  <figcaption>The 1,000 highest-ranked domains in the Tranco list, in order of rank, as a browser
+  would connect to them.</figcaption>
+</figure>
+<p>771 of the 1,000 domains answered on port 443; most of the rest are infrastructure domains
+with no web server. Of those 771, 489 negotiate X25519MLKEM768 with a browser-like client: 63%.
+The share hardly changes with rank: 62% of the top 100, 63% of ranks 101 to 500, 64% of ranks
+501 to 1,000.</p>
+<p>The servers that support post-quantum key exchange go further than browsers need. 110 of them
+also accept SecP256r1MLKEM768, and 45 accept pure ML-KEM-1024. None of the 771 serves a
+post-quantum certificate, which is expected: no browser accepts one yet.</p>
+
+<h2>The other 282</h2>
+<p>162 domains speak TLS 1.3 but agree on a classical group, x25519 or a NIST curve. For them
+the change is configuration: put X25519MLKEM768 in the server's group list, or stop overriding a
+library default that already has it. 120 domains do not speak TLS 1.3 at all, and post-quantum key
+exchange is not defined for older versions, so they need a newer TLS stack first.</p>
+<p>One answer stood out. The bare domain <code>huawei.com</code> negotiates
+<code>AES256-SHA256</code>: RSA key transport, with no forward secrecy at all. Anyone who obtains
+that server's private key, by any means and at any time, can decrypt every recorded session. Its
+<code>www.</code> host uses ECDHE. OpenSSL 3.5 gets the same answer.</p>
+
+<h2>Türkiye: 29%, and none of .gov.tr</h2>
+<figure>
+  {{mosaic_tr}}
+  {{legend_tr}}
+  <figcaption>The 100 highest-ranked <code>.tr</code> domains, in order of rank.</figcaption>
+</figure>
+<p>98 of the 100 highest-ranked <code>.tr</code> domains answered, and 28 of them use
+post-quantum key exchange: 29%, less than half the global share. The split by second-level domain
+is sharper:</p>
+<table class="plain">
+  <thead><tr><th>Domains</th><th>Answered</th><th>Post-quantum</th><th>No TLS 1.3</th></tr></thead>
+  <tbody>
+    <tr><td><code>.com.tr</code></td><td>55</td><td>25</td><td>11</td></tr>
+    <tr><td><code>.gov.tr</code></td><td>25</td><td>0</td><td>7</td></tr>
+    <tr><td><code>.edu.tr</code></td><td>13</td><td>2</td><td>2</td></tr>
+  </tbody>
+</table>
+<p>None of the 25 government domains negotiates post-quantum key exchange, including
+<code>turkiye.gov.tr</code>, the portal for e-Devlet services. Seven do not support TLS 1.3. These
+are the sessions that carry identity numbers, tax records and health data, the kind of traffic that
+stays sensitive for decades, which is exactly what harvest now, decrypt later is about.</p>
+
+<h2>Same company, two answers</h2>
+<p><code>github.com</code> over HTTPS negotiates x25519, classical. <code>github.com</code> over
+SSH negotiates <code>mlkem768x25519-sha256</code>, post-quantum, the same choice OpenSSH 10 makes
+by default. One organisation runs both. Post-quantum key exchange is no longer a research problem;
+it is a setting in whichever stack answers, and the work left is finding the stacks where it is
+off.</p>
+
+<h2>In code: 45 places to act now</h2>
+<p>y2q also scanned the 20 most starred repositories in each of Python, JavaScript, TypeScript, Go
+and Java. 32 of the 100 use RSA, Diffie-Hellman or elliptic curves outside their tests, mostly
+signatures and certificates that can migrate over the coming years. 11 have findings to act on now,
+45 in all, each read by hand: 24 are Go's own cryptography library, 15 are application code that
+encrypts or agrees on keys with RSA or elliptic curves, 3 are test keys and 3 are performance
+scripts.</p>
+
+<h2>What to do</h2>
+<ul>
+  <li><strong>Web servers.</strong> With OpenSSL 3.5 or newer, remove <code>ssl_ecdh_curve</code>
+  from nginx, or put <code>X25519MLKEM768</code> first in it. Behind a CDN or a load balancer,
+  turn it on there.</li>
+  <li><strong>SSH.</strong> OpenSSH 10 uses <code>mlkem768x25519-sha256</code> by default; check
+  that <code>KexAlgorithms</code> does not remove it.</li>
+  <li><strong>Old stacks.</strong> Without TLS 1.3 there is no post-quantum key exchange. Upgrade
+  first.</li>
+  <li><strong>Everything else.</strong> Find out where the rest is:
+  <code>y2q your-domain.com smtp://mail.your-domain.com ssh://your-domain.com .</code></li>
+</ul>
+
+<h2>What this measurement is not</h2>
+<p>Each domain was measured once, from one network. Large sites answer differently from different
+places. Tranco ranks domains, not websites. The <code>.tr</code> list is the highest-ranked
+domains under <code>.tr</code>, not the sites people in Türkiye visit most, which include many
+<code>.com</code> domains. Repository findings come from rules that read one line at a time.
+Nothing here says a site is insecure today. The data, the scripts and the method are in
+<a href="{{repo}}/tree/main/study">study/</a>; the measurement repeats every Monday on the
+<a href="../index.html">leaderboard</a>.</p>
+</article>
