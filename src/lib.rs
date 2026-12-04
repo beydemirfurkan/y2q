@@ -9,13 +9,19 @@ pub mod cbom;
 pub mod files;
 pub mod mcp;
 pub mod model;
-pub mod probe;
 pub mod report;
 pub mod sarif;
 pub mod scan;
-pub mod score;
 pub mod target;
+
+// How a scan works inside; not part of the library's interface.
+pub(crate) mod assess;
+pub(crate) mod findings;
+pub(crate) mod pool;
+pub(crate) mod probe;
+pub(crate) mod score;
 #[cfg(test)]
 pub(crate) mod testing;
-pub mod timestamp;
-pub mod x509;
+pub(crate) mod text;
+pub(crate) mod timestamp;
+pub(crate) mod x509;

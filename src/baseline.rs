@@ -122,7 +122,7 @@ mod tests {
     fn target(occurrences: Vec<Occurrence>) -> Vec<TargetReport> {
         let mut report = TargetReport::failed(".".into(), Protocol::Files, String::new());
         report.error = None;
-        report.files = Some(FileFacts { files_scanned: 1, occurrences, baselined: 0 });
+        report.files = Some(FileFacts { files_scanned: 1, occurrences, ..Default::default() });
         vec![report]
     }
 

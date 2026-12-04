@@ -9,7 +9,8 @@ use std::io::{self, Read, Write};
 use std::net::IpAddr;
 use std::time::Duration;
 
-use super::{Reader, connect};
+use super::wire::{client_hello_record, put_ext, put_u16, server_name, u16_list};
+use super::{Reader, connect, invalid};
 use crate::catalog::{SECP256R1, SECP384R1, TLS_PQ_PROBES, X25519, X25519MLKEM768};
 
 /// The order current browsers use: hybrid first, classical fallbacks after.
@@ -37,7 +38,6 @@ pub enum GroupAnswer {
 
 #[derive(Debug, Default)]
 pub struct GroupSurvey {
-    pub tls13: bool,
     /// Group picked from the browser-ordered list.
     pub selected: Option<u16>,
     /// Post-quantum groups accepted when offered alone.
@@ -58,7 +58,7 @@ pub fn survey(host: &str, port: u16, timeout: Duration) -> io::Result<GroupSurve
             pq_supported.push(group);
         }
     }
-    Ok(GroupSurvey { tls13: true, selected: Some(selected), pq_supported })
+    Ok(GroupSurvey { selected: Some(selected), pq_supported })
 }
 
 /// Offers `groups` in one ClientHello and reports what the server does.
@@ -67,6 +67,7 @@ pub fn offer(host: &str, port: u16, groups: &[u16], timeout: Duration) -> io::Re
     let mut session_id = [0u8; 32];
     getrandom::fill(&mut random).map_err(io::Error::other)?;
     getrandom::fill(&mut session_id).map_err(io::Error::other)?;
+
     let sni = host.parse::<IpAddr>().is_err().then_some(host);
 
     let mut stream = connect(host, port, timeout)?;
@@ -92,24 +93,14 @@ pub fn offer(host: &str, port: u16, groups: &[u16], timeout: Duration) -> io::Re
             _ => GroupAnswer::Refused,
         }),
         22 => parse_server_hello(&body).ok_or_else(|| invalid("malformed ServerHello")),
-        other => Err(invalid(&format!("unexpected TLS record type {other}; is this a TLS port?"))),
+        other => Err(invalid(format!("unexpected TLS record type {other}; is this a TLS port?"))),
     }
-}
-
-fn invalid(msg: &str) -> io::Error {
-    io::Error::new(io::ErrorKind::InvalidData, msg.to_string())
 }
 
 fn client_hello(sni: Option<&str>, groups: &[u16], random: &[u8; 32], session_id: &[u8; 32]) -> Vec<u8> {
     let mut ext = Vec::new();
     if let Some(name) = sni {
-        let name = name.as_bytes();
-        let mut data = Vec::new();
-        put_u16(&mut data, name.len() + 3);
-        data.push(0); // host_name
-        put_u16(&mut data, name.len());
-        data.extend_from_slice(name);
-        put_ext(&mut ext, 0, &data);
+        put_ext(&mut ext, 0, &server_name(name));
     }
     put_ext(&mut ext, 43, &[2, 0x03, 0x04]); // supported_versions: TLS 1.3
     put_ext(&mut ext, 10, &u16_list(groups)); // supported_groups
@@ -126,32 +117,7 @@ fn client_hello(sni: Option<&str>, groups: &[u16], random: &[u8; 32], session_id
     body.extend_from_slice(&[1, 0]); // no compression
     put_u16(&mut body, ext.len());
     body.extend_from_slice(&ext);
-
-    let mut record = vec![22, 0x03, 0x01];
-    put_u16(&mut record, body.len() + 4);
-    record.push(1); // client_hello
-    record.extend_from_slice(&[(body.len() >> 16) as u8, (body.len() >> 8) as u8, body.len() as u8]);
-    record.extend_from_slice(&body);
-    record
-}
-
-fn put_u16(out: &mut Vec<u8>, value: usize) {
-    out.extend_from_slice(&(value as u16).to_be_bytes());
-}
-
-fn put_ext(out: &mut Vec<u8>, kind: u16, data: &[u8]) {
-    out.extend_from_slice(&kind.to_be_bytes());
-    put_u16(out, data.len());
-    out.extend_from_slice(data);
-}
-
-fn u16_list(values: &[u16]) -> Vec<u8> {
-    let mut out = Vec::with_capacity(2 + values.len() * 2);
-    put_u16(&mut out, values.len() * 2);
-    for v in values {
-        out.extend_from_slice(&v.to_be_bytes());
-    }
-    out
+    client_hello_record(&body)
 }
 
 /// Reads a ServerHello or HelloRetryRequest. Both carry the chosen group in
@@ -230,6 +196,16 @@ mod tests {
     }
 
     #[test]
+    fn hostile_server_hellos_never_panic() {
+        let mut ext = Vec::new();
+        put_ext(&mut ext, 43, &[0x03, 0x04]);
+        put_ext(&mut ext, 51, &[0x11, 0xEC]);
+        for case in crate::testing::mutations(&server_hello(&ext)) {
+            let _ = parse_server_hello(&case);
+        }
+    }
+
+    #[test]
     fn client_hello_lengths_are_consistent() {
         let hello = client_hello(Some("example.com"), &[0x11EC, 0x001D], &[1; 32], &[2; 32]);
         assert_eq!(hello[0], 22);
@@ -238,15 +214,5 @@ mod tests {
         let mut r = Reader::new(&hello[5..]);
         assert_eq!(r.u8(), Some(1));
         assert_eq!(r.u24(), Some(hello.len() - 9));
-    }
-
-    #[test]
-    fn hostile_server_hellos_never_panic() {
-        let mut ext = Vec::new();
-        put_ext(&mut ext, 43, &[0x03, 0x04]);
-        put_ext(&mut ext, 51, &[0x11, 0xEC]);
-        for case in crate::testing::mutations(&server_hello(&ext)) {
-            let _ = parse_server_hello(&case);
-        }
     }
 }

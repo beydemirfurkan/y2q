@@ -218,6 +218,9 @@ pub struct FileFacts {
     /// Occurrences left out because the baseline already records them.
     #[serde(skip_serializing_if = "is_zero")]
     pub baselined: usize,
+    /// Occurrences left out of this report to keep it short.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub omitted: usize,
 }
 
 impl FileFacts {
@@ -258,17 +261,22 @@ pub struct TargetReport {
 }
 
 impl TargetReport {
-    pub fn failed(target: String, protocol: Protocol, error: String) -> Self {
+    /// A report with nothing in it yet.
+    pub fn empty(target: String, protocol: Protocol) -> Self {
         TargetReport {
             target,
             protocol,
-            error: Some(error),
+            error: None,
             score: None,
             tls: None,
             ssh: None,
             files: None,
             findings: Vec::new(),
         }
+    }
+
+    pub fn failed(target: String, protocol: Protocol, error: String) -> Self {
+        TargetReport { error: Some(error), ..TargetReport::empty(target, protocol) }
     }
 
     /// True when sessions recorded today stay safe from a future quantum computer.

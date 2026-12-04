@@ -24,11 +24,13 @@ cargo build --release
 |---|---|
 | `src/main.rs` | Command line: flags, output files, exit codes |
 | `src/target.rs` | Decides whether an argument is an endpoint or a path |
+| `src/scan.rs` | Runs the probes for each target and collects what they saw |
 | `src/probe/` | TLS and SSH: what is sent and how the answer is read |
 | `src/files/` | Keys and certificates, server settings, source code rules, dependencies |
 | `rules/*.toml` | Source code rules, one file per language, compiled into the binary |
 | `src/catalog.rs` | Which algorithm is quantum-vulnerable: the one place that decides |
-| `src/score.rs` | Endpoint score; explained in `docs/scoring.md` |
+| `src/assess.rs` | Judges an endpoint once: key exchange and authentication verdicts |
+| `src/score.rs`, `src/findings.rs` | Points and findings from those verdicts; scoring explained in `docs/scoring.md` |
 | `src/report.rs`, `src/sarif.rs`, `src/cbom.rs` | Text and JSON, SARIF 2.1.0, CycloneDX 1.6 |
 | `src/baseline.rs` | Baseline files for CI |
 | `src/mcp.rs` | `y2q mcp`, the Model Context Protocol server |

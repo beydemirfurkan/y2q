@@ -11,6 +11,14 @@ pub const NIST_DEPRECATED_AFTER: u16 = 2030;
 /// ...and disallowed after this one.
 pub const NIST_DISALLOWED_AFTER: u16 = 2035;
 
+/// Shorter RSA keys are weak against today's attackers, quantum computer or not.
+pub const MIN_RSA_BITS: u32 = 2048;
+
+/// True for an RSA modulus that is too short even without a quantum computer.
+pub fn is_short_rsa(bits: u32) -> bool {
+    bits < MIN_RSA_BITS
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Quantum {
@@ -38,6 +46,19 @@ impl Quantum {
             Quantum::Unknown => "unknown",
         }
     }
+
+    /// The standing of something that needs both parts to hold, such as a
+    /// certificate's key and the signature on it: the weaker part wins, and
+    /// an unknown part is never guessed to be vulnerable.
+    pub fn both(self, other: Quantum) -> Quantum {
+        use Quantum::*;
+        match (self, other) {
+            (Vulnerable, _) | (_, Vulnerable) => Vulnerable,
+            (Unknown, _) | (_, Unknown) => Unknown,
+            (Hybrid, _) | (_, Hybrid) => Hybrid,
+            (PostQuantum, PostQuantum) => PostQuantum,
+        }
+    }
 }
 
 /// True when a name or a line of code mentions a post-quantum KEM: ML-KEM,
@@ -45,6 +66,11 @@ impl Quantum {
 pub fn mentions_post_quantum_kem(text: &str) -> bool {
     let lower = text.to_ascii_lowercase();
     ["mlkem", "ml-kem", "ml_kem", "kyber", "sntrup", "ntruprime", "frodo"].iter().any(|k| lower.contains(k))
+}
+
+/// SSH key exchange lists carry protocol markers next to the algorithms.
+pub fn is_ssh_marker(name: &str) -> bool {
+    name.starts_with("ext-info-") || name.starts_with("kex-strict-")
 }
 
 pub struct TlsGroup {
@@ -90,12 +116,12 @@ pub fn tls_group(id: u16) -> (String, Quantum) {
 /// Classifies an SSH key exchange method name. Returns `None` for entries that
 /// are protocol markers rather than algorithms.
 pub fn ssh_kex(name: &str) -> Option<Quantum> {
-    if name.starts_with("ext-info-") || name.starts_with("kex-strict-") {
+    if is_ssh_marker(name) {
         return None;
     }
     let n = name.to_ascii_lowercase();
     // Every post-quantum SSH key exchange deployed so far is a hybrid.
-    if ["mlkem", "sntrup", "kyber", "frodo", "ntruprime"].iter().any(|k| n.contains(k)) {
+    if mentions_post_quantum_kem(&n) {
         return Some(Quantum::Hybrid);
     }
     if ["curve25519", "curve448", "ecdh-", "diffie-hellman", "rsa1024", "rsa2048"].iter().any(|k| n.starts_with(k)) {
@@ -117,6 +143,18 @@ pub fn ssh_host_key(name: &str) -> Quantum {
         return Quantum::Vulnerable;
     }
     Quantum::Unknown
+}
+
+/// True for SSH host key algorithms that are sound against today's
+/// attackers: EdDSA, ECDSA and RSA with SHA-2. `ssh-rsa` (SHA-1) and
+/// `ssh-dss` are not.
+pub fn ssh_host_key_is_sound(name: &str) -> bool {
+    let n = name.to_ascii_lowercase();
+    ssh_host_key(&n).is_safe()
+        || n.contains("ed25519")
+        || n.contains("ed448")
+        || n.starts_with("ecdsa-sha2-")
+        || n.starts_with("rsa-sha2-")
 }
 
 /// X.509 signature algorithm, by dotted OID.
@@ -214,6 +252,24 @@ mod tests {
         assert_eq!(ssh_host_key("rsa-sha2-512"), Quantum::Vulnerable);
         assert_eq!(ssh_host_key("ssh-mldsa65"), Quantum::PostQuantum);
         assert_eq!(ssh_host_key("made-up"), Quantum::Unknown);
+    }
+
+    #[test]
+    fn the_weaker_part_decides() {
+        use Quantum::*;
+        assert_eq!(PostQuantum.both(Vulnerable), Vulnerable);
+        assert_eq!(PostQuantum.both(Unknown), Unknown);
+        assert_eq!(Unknown.both(Vulnerable), Vulnerable);
+        assert_eq!(Hybrid.both(PostQuantum), Hybrid);
+        assert_eq!(PostQuantum.both(PostQuantum), PostQuantum);
+    }
+
+    #[test]
+    fn ssh_host_keys_sound_today() {
+        assert!(ssh_host_key_is_sound("rsa-sha2-512"));
+        assert!(ssh_host_key_is_sound("sk-ssh-ed25519@openssh.com"));
+        assert!(!ssh_host_key_is_sound("ssh-rsa"));
+        assert!(!ssh_host_key_is_sound("ssh-dss"));
     }
 
     #[test]
