@@ -56,6 +56,8 @@ fn inventory_of_the_sample_tree() {
 
     // Comment lines, symmetric ciphers and vendored code add nothing.
     assert_eq!((facts.count(Now), facts.count(Plan), facts.count(Fine)), (10, 22, 4), "{got:#?}");
+    // `ssl_ecdh_curve auto` is OpenSSL's default list, which is post-quantum from 3.5 on.
+    assert!(got.iter().all(|(path, ..)| *path != "deploy/nginx/defaults.conf"));
 
     // Test code is reported but kept out of the counts.
     let in_tests: Vec<&str> = facts.occurrences.iter().filter(|o| o.in_tests).map(|o| o.path.as_str()).collect();

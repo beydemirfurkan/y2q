@@ -1,15 +1,15 @@
 //! Matches source code against the rules in `rules/*.toml`.
 //!
 //! A rule is a regular expression tied to an algorithm and what it is used
-//! for. Rules look at one line at a time and skip comment lines; they find API
-//! calls and identifiers, not data flow.
+//! for. Rules look at one line at a time and skip comments, docstrings and
+//! block comments; they find API calls and identifiers, not data flow.
 
 use std::sync::OnceLock;
 
 use regex::{Regex, RegexSet};
 use serde::Deserialize;
 
-use crate::catalog::Quantum;
+use crate::catalog::{self, Quantum};
 use crate::model::{Confidence, Occurrence, Urgency, Usage};
 
 const RULE_FILES: &[(&str, &str)] = &[
@@ -112,19 +112,16 @@ pub fn applies(extension: &str) -> bool {
     languages().iter().any(|l| l.extensions.iter().any(|e| e == extension))
 }
 
-fn post_quantum_kem() -> &'static Regex {
-    static RE: OnceLock<Regex> = OnceLock::new();
-    RE.get_or_init(|| Regex::new(r"(?i)ml[-_]?kem|kyber|sntrup|frodo").unwrap())
-}
-
 pub fn scan(extension: &str, text: &str) -> Vec<Occurrence> {
-    let mut found = Vec::new();
+    let code = code_lines(extension, text);
     // A classical key exchange next to a post-quantum KEM is usually the
-    // classical half of a hybrid, which is the recommended construction.
-    let beside_pq_kem = post_quantum_kem().is_match(text);
+    // classical half of a hybrid, which is the recommended construction. Only
+    // code counts: a comment that plans a migration is not a hybrid.
+    let beside_pq_kem = code.iter().any(|(_, line)| catalog::mentions_post_quantum_kem(line));
+    let mut found = Vec::new();
     for language in languages().iter().filter(|l| l.extensions.iter().any(|e| e == extension)) {
-        for (index, line) in text.lines().enumerate() {
-            if is_comment(line) || language.unless.as_ref().is_some_and(|unless| unless.is_match(line)) {
+        for &(index, line) in &code {
+            if language.unless.as_ref().is_some_and(|unless| unless.is_match(line)) {
                 continue;
             }
             for rule_index in language.set.matches(line) {
@@ -156,15 +153,97 @@ pub fn scan(extension: &str, text: &str) -> Vec<Occurrence> {
 
 const HYBRID_NOTE: &str = "This file also uses a post-quantum KEM, so this is probably the classical half of a hybrid. Check that no code path uses it alone.";
 
-fn is_comment(line: &str) -> bool {
-    let line = line.trim_start();
-    line.starts_with("//") || line.starts_with('#') || line.starts_with('*') || line.starts_with("/*")
+/// How comments are written in a language.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Comments {
+    /// `#` lines and triple-quoted docstrings.
+    Python,
+    /// `#` lines and `=begin`/`=end` blocks.
+    Ruby,
+    /// `#` lines only: YAML.
+    Hash,
+    /// `//` lines and `/* */` blocks.
+    CLike,
+    /// `//`, `#` and `/* */`.
+    Php,
+}
+
+fn comments(extension: &str) -> Comments {
+    match extension {
+        "py" => Comments::Python,
+        "rb" => Comments::Ruby,
+        "yaml" | "yml" => Comments::Hash,
+        "php" => Comments::Php,
+        _ => Comments::CLike,
+    }
+}
+
+const TRIPLE_QUOTES: [&str; 2] = ["\"\"\"", "'''"];
+
+/// The lines that hold code, with their index. Comment lines, docstrings and
+/// lines inside block comments or multi-line strings are left out. A block
+/// comment counts only when a line starts with it: `/*` inside a string, as in
+/// a glob, does not start one.
+fn code_lines<'a>(extension: &str, text: &'a str) -> Vec<(usize, &'a str)> {
+    let style = comments(extension);
+    let mut lines = Vec::new();
+    // The delimiter that ends the block the scan is inside, if any.
+    let mut inside: Option<&str> = None;
+    for (index, line) in text.lines().enumerate() {
+        let trimmed = line.trim_start();
+        if let Some(end) = inside {
+            let closed = if end == "=end" { trimmed.starts_with(end) } else { line.contains(end) };
+            if closed {
+                inside = None;
+            }
+            continue;
+        }
+        let comment = match style {
+            Comments::Python => {
+                let unprefixed = trimmed.trim_start_matches(['r', 'R', 'b', 'B', 'u', 'U', 'f', 'F']);
+                let mut docstring = false;
+                for quotes in TRIPLE_QUOTES {
+                    // An odd count leaves a string open after this line.
+                    if line.matches(quotes).count() % 2 == 1 {
+                        inside = Some(quotes);
+                    }
+                    docstring |= unprefixed.starts_with(quotes);
+                }
+                trimmed.starts_with('#') || docstring
+            }
+            Comments::Ruby => {
+                if trimmed.starts_with("=begin") {
+                    inside = Some("=end");
+                }
+                trimmed.starts_with('#') || inside.is_some()
+            }
+            Comments::Hash => trimmed.starts_with('#'),
+            Comments::CLike | Comments::Php => {
+                let block = trimmed.starts_with("/*");
+                if block && !trimmed[2..].contains("*/") {
+                    inside = Some("*/");
+                }
+                // ` * ...` continues a block comment whose start was missed.
+                let continuation = trimmed == "*" || trimmed.starts_with("* ") || trimmed.starts_with("*/");
+                let hash = style == Comments::Php && trimmed.starts_with('#') && !trimmed.starts_with("#[");
+                trimmed.starts_with("//") || block || continuation || hash
+            }
+        };
+        if !comment {
+            lines.push((index, line));
+        }
+    }
+    lines
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
     use std::collections::HashSet;
+
+    fn lines_found(extension: &str, text: &str) -> Vec<Option<u32>> {
+        scan(extension, text).iter().map(|o| o.line).collect()
+    }
 
     #[test]
     fn every_rule_matches_its_example_and_not_its_counter_example() {
@@ -198,10 +277,20 @@ mod tests {
     fn an_example_line_yields_exactly_one_occurrence() {
         // Overlapping rules would report the same line twice.
         for language in languages() {
-            let extension = &language.extensions[0];
-            for Rule { def: rule, .. } in &language.rules {
-                let hits: Vec<_> = scan(extension, &rule.example).into_iter().map(|o| o.rule).collect();
-                assert_eq!(hits, std::slice::from_ref(&rule.id), "example of {} is matched by {hits:?}", rule.id);
+            for extension in &language.extensions {
+                for Rule { def: rule, .. } in &language.rules {
+                    // JWT names are checked in the languages they are written in.
+                    if language.name == "jwt" && extension != &language.extensions[0] {
+                        continue;
+                    }
+                    let hits: Vec<_> = scan(extension, &rule.example).into_iter().map(|o| o.rule).collect();
+                    assert_eq!(
+                        hits,
+                        std::slice::from_ref(&rule.id),
+                        "example of {} in a .{extension} file is matched by {hits:?}",
+                        rule.id
+                    );
+                }
             }
         }
     }
@@ -211,5 +300,34 @@ mod tests {
         assert!(scan("py", "# key = rsa.generate_private_key(65537, 2048)").is_empty());
         assert!(scan("go", "// rsa.GenerateKey(rand.Reader, 2048)").is_empty());
         assert_eq!(scan("go", "key, _ := rsa.GenerateKey(rand.Reader, 2048)").len(), 1);
+    }
+
+    #[test]
+    fn docstrings_and_block_comments_are_skipped() {
+        let python = "def make():\n    \"\"\"Example:\n\n    key = rsa.generate_private_key(65537, 2048)\n    \"\"\"\n    return rsa.generate_private_key(65537, 2048)\n";
+        assert_eq!(lines_found("py", python), [Some(6)]);
+        let one_line = "def make():\n    \"\"\"rsa.generate_private_key(65537, 2048)\"\"\"\n";
+        assert!(lines_found("py", one_line).is_empty());
+        let go = "/*\nkey, _ := rsa.GenerateKey(rand.Reader, 2048)\n*/\nkey, _ := rsa.GenerateKey(rand.Reader, 2048)\n";
+        assert_eq!(lines_found("go", go), [Some(4)]);
+    }
+
+    #[test]
+    fn a_glob_is_not_a_block_comment() {
+        let js = "const files = glob('src/**/*.js');\nconst k = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });\n";
+        assert_eq!(lines_found("js", js), [Some(2)]);
+    }
+
+    #[test]
+    fn javascript_private_fields_are_code() {
+        assert_eq!(scan("js", "  #key = crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });").len(), 1);
+    }
+
+    #[test]
+    fn a_comment_about_ml_kem_does_not_make_a_hybrid() {
+        let planned = "# TODO: migrate to ML-KEM\nshared = key.exchange(ec.ECDH(), peer)\n";
+        assert_eq!(scan("py", planned)[0].urgency, Urgency::Now);
+        let hybrid = "from kyber_py.ml_kem import ML_KEM_768\nshared = key.exchange(ec.ECDH(), peer)\n";
+        assert_eq!(scan("py", hybrid)[0].urgency, Urgency::Plan);
     }
 }
