@@ -7,9 +7,7 @@ mod deps;
 mod keys;
 
 use std::io::{self, Read};
-use std::path::{Path, PathBuf};
-use std::sync::Mutex;
-use std::sync::atomic::{AtomicUsize, Ordering};
+use std::path::{Component, Path, PathBuf};
 
 use ignore::WalkBuilder;
 
@@ -19,6 +17,8 @@ use crate::model::{FileFacts, Occurrence, Urgency, Usage};
 /// Larger files are generated or binary far more often than they are source.
 const MAX_FILE_BYTES: u64 = 2 * 1024 * 1024;
 const MAX_EVIDENCE_CHARS: usize = 140;
+/// Written on a line, or on the line above it, to leave that line out.
+const IGNORE_MARKER: &str = "y2q:ignore";
 
 /// Directories that hold other people's code or build output. Version control
 /// ignore files are honoured as well.
@@ -90,69 +90,96 @@ const TEST_FILE_WORDS: &[&str] = &[
     "bench",
 ];
 
+/// What became of one file.
+enum Outcome {
+    /// Read; the occurrences found and how many `y2q:ignore` left out.
+    Read { occurrences: Vec<Occurrence>, suppressed: usize },
+    /// A binary file y2q has nothing to say about: an image, an archive.
+    Binary,
+    /// Too large, or could not be read.
+    Skipped,
+}
+
 pub fn scan(root: &Path) -> io::Result<FileFacts> {
     std::fs::metadata(root)?;
+    let mut walk_errors = 0;
     let paths: Vec<PathBuf> = WalkBuilder::new(root)
         .hidden(false)
         // The same directory must give the same inventory on every machine.
         .git_global(false)
-        .filter_entry(|entry| !entry.file_name().to_str().is_some_and(|name| SKIPPED_DIRS.contains(&name)))
+        .filter_entry(|entry| {
+            !(entry.file_type().is_some_and(|t| t.is_dir())
+                && entry.file_name().to_str().is_some_and(|name| SKIPPED_DIRS.contains(&name)))
+        })
         .build()
-        .filter_map(Result::ok)
+        .filter_map(|entry| entry.inspect_err(|_| walk_errors += 1).ok())
         .filter(|entry| entry.file_type().is_some_and(|t| t.is_file()))
         .map(|entry| entry.into_path())
         .collect();
 
-    let next = AtomicUsize::new(0);
-    let scanned = AtomicUsize::new(0);
-    let found = Mutex::new(Vec::new());
-    let workers = std::thread::available_parallelism().map_or(4, |n| n.get()).min(paths.len().max(1));
-    std::thread::scope(|scope| {
-        for _ in 0..workers {
-            scope.spawn(|| {
-                while let Some(path) = paths.get(next.fetch_add(1, Ordering::Relaxed)) {
-                    let Some(mut occurrences) = scan_file(path) else { continue };
-                    scanned.fetch_add(1, Ordering::Relaxed);
-                    if occurrences.is_empty() {
-                        continue;
-                    }
-                    let shown = display_path(root, path);
-                    let in_tests = is_test_path(path.strip_prefix(root).unwrap_or(path));
-                    for occurrence in &mut occurrences {
-                        occurrence.path = shown.clone();
-                        occurrence.in_tests = in_tests;
-                    }
-                    found.lock().unwrap().append(&mut occurrences);
-                }
-            });
-        }
+    let workers = std::thread::available_parallelism().map_or(4, |n| n.get());
+    let outcomes = crate::pool::map(&paths, workers, |path| {
+        let relative = path.strip_prefix(root).ok().filter(|p| !p.as_os_str().is_empty()).unwrap_or(path);
+        scan_file(path, relative)
     });
 
-    let mut occurrences = found.into_inner().unwrap();
-    occurrences.sort_by(|a, b| (a.in_tests, a.urgency, &a.path, a.line).cmp(&(b.in_tests, b.urgency, &b.path, b.line)));
-    Ok(FileFacts { files_scanned: scanned.into_inner(), occurrences, ..FileFacts::default() })
+    let mut facts = FileFacts { files_skipped: walk_errors, ..FileFacts::default() };
+    for (path, outcome) in paths.iter().zip(outcomes) {
+        match outcome {
+            Outcome::Read { mut occurrences, suppressed } => {
+                facts.files_scanned += 1;
+                facts.suppressed += suppressed;
+                let shown = display_path(root, path);
+                let in_tests = is_test_path(path.strip_prefix(root).unwrap_or(path));
+                for occurrence in &mut occurrences {
+                    occurrence.path = shown.clone();
+                    occurrence.in_tests = in_tests;
+                }
+                facts.occurrences.append(&mut occurrences);
+            }
+            Outcome::Binary => {}
+            Outcome::Skipped => facts.files_skipped += 1,
+        }
+    }
+    facts
+        .occurrences
+        .sort_by(|a, b| (a.in_tests, a.urgency, &a.path, a.line).cmp(&(b.in_tests, b.urgency, &b.path, b.line)));
+    Ok(facts)
 }
 
-/// `None` when the file was not read: too large, unreadable, or binary.
-fn scan_file(path: &Path) -> Option<Vec<Occurrence>> {
-    let name = path.file_name()?.to_str()?;
+/// `relative` is the path below the scanned root, which is what decides
+/// whether a file looks like server configuration.
+fn scan_file(path: &Path, relative: &Path) -> Outcome {
+    let Some(name) = path.file_name().and_then(|n| n.to_str()) else { return Outcome::Skipped };
     let extension = path.extension().and_then(|e| e.to_str()).unwrap_or("").to_ascii_lowercase();
 
-    let mut file = std::fs::File::open(path).ok()?;
-    if file.metadata().ok()?.len() > MAX_FILE_BYTES {
-        return None;
+    let Ok(mut file) = std::fs::File::open(path) else { return Outcome::Skipped };
+    if !file.metadata().is_ok_and(|m| m.len() <= MAX_FILE_BYTES) {
+        return Outcome::Skipped;
     }
     let mut bytes = Vec::new();
-    file.read_to_end(&mut bytes).ok()?;
-
-    if bytes.iter().take(4096).any(|&b| b == 0) {
-        let der = DER_EXTENSIONS.contains(&extension.as_str()).then(|| keys::der_certificate(&bytes)).flatten();
-        return der.map(|certificate| vec![certificate]);
+    if file.read_to_end(&mut bytes).is_err() {
+        return Outcome::Skipped;
     }
-    let text = String::from_utf8_lossy(&bytes);
+
+    let text = match decode(&bytes) {
+        Some(text) => text,
+        None => {
+            let found = if DER_EXTENSIONS.contains(&extension.as_str()) {
+                keys::der_certificate(&bytes).into_iter().collect()
+            } else {
+                keys::keystore(&extension, &bytes)
+            };
+            return if found.is_empty() {
+                Outcome::Binary
+            } else {
+                Outcome::Read { occurrences: found, suppressed: 0 }
+            };
+        }
+    };
 
     let mut found = keys::scan(&text);
-    if config::applies(path) {
+    if config::applies(relative) {
         found.extend(config::scan(&text));
     }
     // Type declaration files describe an API; they do not use it.
@@ -162,12 +189,54 @@ fn scan_file(path: &Path) -> Option<Vec<Occurrence>> {
     if deps::applies(name) {
         found.extend(deps::scan(name, &text));
     }
-    Some(found)
+    let (occurrences, suppressed) = drop_ignored(found, &text);
+    Outcome::Read { occurrences, suppressed }
 }
 
+/// The file as text: UTF-8, or UTF-16 with a byte order mark, as Windows
+/// tools write configuration. `None` for binary files.
+fn decode(bytes: &[u8]) -> Option<String> {
+    let utf16 = |chunk: &[u8], little: bool| {
+        let pair = [chunk[0], chunk[1]];
+        if little { u16::from_le_bytes(pair) } else { u16::from_be_bytes(pair) }
+    };
+    match bytes {
+        [0xFF, 0xFE, rest @ ..] | [0xFE, 0xFF, rest @ ..] => {
+            let little = bytes[0] == 0xFF;
+            let units: Vec<u16> = rest.chunks_exact(2).map(|c| utf16(c, little)).collect();
+            Some(String::from_utf16_lossy(&units))
+        }
+        _ if bytes.iter().take(4096).any(|&b| b == 0) => None,
+        _ => Some(String::from_utf8_lossy(bytes).into_owned()),
+    }
+}
+
+/// Leaves out occurrences on a line that says `y2q:ignore`, or right below one.
+fn drop_ignored(occurrences: Vec<Occurrence>, text: &str) -> (Vec<Occurrence>, usize) {
+    if !text.contains(IGNORE_MARKER) {
+        return (occurrences, 0);
+    }
+    let marked: Vec<u32> =
+        text.lines().enumerate().filter(|(_, line)| line.contains(IGNORE_MARKER)).map(|(i, _)| i as u32 + 1).collect();
+    let before = occurrences.len();
+    let kept: Vec<Occurrence> = occurrences
+        .into_iter()
+        .filter(|o| !o.line.is_some_and(|line| marked.contains(&line) || marked.contains(&line.saturating_sub(1))))
+        .collect();
+    let suppressed = before - kept.len();
+    (kept, suppressed)
+}
+
+/// Where the occurrence is, below the scanned root and with forward slashes.
+/// A file scanned on its own keeps the path it was given, without `./`.
 fn display_path(root: &Path, path: &Path) -> String {
     let relative = path.strip_prefix(root).ok().filter(|p| !p.as_os_str().is_empty()).unwrap_or(path);
-    relative.to_string_lossy().replace('\\', "/")
+    let parts: Vec<String> = relative
+        .components()
+        .filter(|c| !matches!(c, Component::CurDir))
+        .map(|c| c.as_os_str().to_string_lossy().into_owned())
+        .collect();
+    parts.join("/").replace('\\', "/")
 }
 
 /// True for paths that hold tests, documentation or examples. `relative` is
@@ -279,5 +348,25 @@ mod tests {
     fn paths_are_shown_relative_to_the_scanned_root() {
         assert_eq!(display_path(Path::new("repo"), Path::new("repo/src/a.py")), "src/a.py");
         assert_eq!(display_path(Path::new("repo/key.pem"), Path::new("repo/key.pem")), "repo/key.pem");
+        assert_eq!(display_path(Path::new("./key.pem"), Path::new("./key.pem")), "key.pem");
+    }
+
+    #[test]
+    fn reads_utf16_and_skips_binary() {
+        let utf16: Vec<u8> =
+            [0xFF, 0xFE].into_iter().chain("KexAlgorithms x".encode_utf16().flat_map(u16::to_le_bytes)).collect();
+        assert_eq!(decode(&utf16).as_deref(), Some("KexAlgorithms x"));
+        assert_eq!(decode(b"plain"), Some("plain".into()));
+        assert_eq!(decode(b"\x89PNG\0\0"), None);
+    }
+
+    #[test]
+    fn y2q_ignore_covers_its_line_and_the_next() {
+        let text = "a = 1\n# y2q:ignore legacy peer\nk = rsa.generate_private_key(65537, 2048)\nk2 = rsa.generate_private_key(65537, 2048)\n";
+        let found = code::scan("py", text);
+        assert_eq!(found.len(), 2);
+        let (kept, suppressed) = drop_ignored(found, text);
+        assert_eq!((kept.len(), suppressed), (1, 1));
+        assert_eq!(kept[0].line, Some(4));
     }
 }

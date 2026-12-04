@@ -1,5 +1,6 @@
 //! Reads algorithms out of X.509 certificates and public keys.
 
+use x509_parser::certification_request::X509CertificationRequest;
 use x509_parser::prelude::{FromDer, X509Certificate};
 use x509_parser::public_key::PublicKey;
 use x509_parser::x509::{SubjectPublicKeyInfo, X509Name};
@@ -15,6 +16,27 @@ pub fn certificate(der: &[u8]) -> Option<Certificate> {
         subject: common_name(cert.subject()),
         issuer: common_name(cert.issuer()),
         not_after: crate::timestamp::rfc3339(cert.validity().not_after.timestamp()),
+        key: Algorithm { name: key, quantum: key_quantum },
+        key_bits,
+        signature: Algorithm { name: signature, quantum: signature_quantum },
+    })
+}
+
+/// A certificate signing request: who asks, for which key, signed how.
+pub struct Request {
+    pub subject: String,
+    pub key: Algorithm,
+    pub key_bits: Option<u32>,
+    pub signature: Algorithm,
+}
+
+pub fn certification_request(der: &[u8]) -> Option<Request> {
+    let (_, csr) = X509CertificationRequest::from_der(der).ok()?;
+    let info = &csr.certification_request_info;
+    let (signature, signature_quantum) = catalog::signature_oid(&csr.signature_algorithm.algorithm.to_id_string());
+    let (key, key_bits, key_quantum) = describe_key(&info.subject_pki);
+    Some(Request {
+        subject: common_name(&info.subject),
         key: Algorithm { name: key, quantum: key_quantum },
         key_bits,
         signature: Algorithm { name: signature, quantum: signature_quantum },

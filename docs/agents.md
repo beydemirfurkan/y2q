@@ -111,6 +111,9 @@ A prompt that works as it is:
 
 - A target that could not be scanned has `error` and nothing else;
   `summary.failed` counts them, and is left out when it is zero.
+- `files.files_skipped`, `files.suppressed` and `files.omitted`, when present,
+  count files too large or unreadable to scan, occurrences marked
+  `y2q:ignore`, and occurrences the MCP server left out to keep a reply short.
 - A STARTTLS endpoint is named with its scheme: `smtp://mx.example.com:25`.
 - An SSH endpoint has `ssh` in place of `tls`: the `banner`, and `kex` and
   `host_keys` as lists of `{ "name", "quantum" }` in the server's order.

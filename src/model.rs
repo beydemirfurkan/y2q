@@ -214,10 +214,16 @@ fn is_zero(count: &usize) -> bool {
 #[derive(Debug, Clone, Default, Serialize)]
 pub struct FileFacts {
     pub files_scanned: usize,
+    /// Files that were not read: larger than the size limit, or unreadable.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub files_skipped: usize,
     pub occurrences: Vec<Occurrence>,
     /// Occurrences left out because the baseline already records them.
     #[serde(skip_serializing_if = "is_zero")]
     pub baselined: usize,
+    /// Occurrences left out because the line, or the one above it, says `y2q:ignore`.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub suppressed: usize,
     /// Occurrences left out of this report to keep it short.
     #[serde(skip_serializing_if = "is_zero")]
     pub omitted: usize,
@@ -289,6 +295,8 @@ impl TargetReport {
 #[derive(Debug, Clone, Serialize)]
 pub struct Inventory {
     pub files_scanned: usize,
+    #[serde(skip_serializing_if = "is_zero")]
+    pub files_skipped: usize,
     pub act_now: usize,
     pub plan: usize,
     /// Occurrences in tests, documentation and examples; not part of the counts above.
@@ -296,6 +304,9 @@ pub struct Inventory {
     /// Occurrences the baseline already records; not part of the counts above.
     #[serde(skip_serializing_if = "is_zero")]
     pub baselined: usize,
+    /// Occurrences marked `y2q:ignore`; not part of the counts above.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub suppressed: usize,
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -335,10 +346,12 @@ impl Report {
         let files: Vec<&FileFacts> = targets.iter().filter_map(|t| t.files.as_ref()).collect();
         let inventory = (!files.is_empty()).then(|| Inventory {
             files_scanned: files.iter().map(|f| f.files_scanned).sum(),
+            files_skipped: files.iter().map(|f| f.files_skipped).sum(),
             act_now: files.iter().map(|f| f.count(Urgency::Now)).sum(),
             plan: files.iter().map(|f| f.count(Urgency::Plan)).sum(),
             in_tests: files.iter().map(|f| f.in_tests()).sum(),
             baselined: files.iter().map(|f| f.baselined).sum(),
+            suppressed: files.iter().map(|f| f.suppressed).sum(),
         });
         let summary = Summary {
             targets: targets.len(),

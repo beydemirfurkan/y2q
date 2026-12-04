@@ -33,6 +33,17 @@ definitions and type declarations.
 not, ids are unique, and no example line is matched by two rules in any of
 the file's extensions.
 
+## Leaving a line out
+
+A line that contains `y2q:ignore`, or the line right below such a comment, is
+left out of the counts, for code, configuration, keys and manifests alike.
+Say why next to the marker; the report counts ignored lines separately.
+
+```python
+# y2q:ignore the partner's HSM only takes RSA; tracked in SEC-142
+key = rsa.generate_private_key(public_exponent=65537, key_size=3072)
+```
+
 ## Good rules
 
 - Match the call, not the import. One use should give one occurrence.

@@ -76,7 +76,7 @@ is counted, not scored. Every finding has one label:
 |---|---|
 | TLS endpoint | Negotiated key exchange group, post-quantum groups the server accepts, TLS versions down to SSL 3.0, certificate chain; directly or after STARTTLS (SMTP, IMAP, POP3, LDAP, PostgreSQL) |
 | SSH endpoint | Key exchange and host key algorithms |
-| Keys and certificates | PEM, DER, OpenSSH: algorithm, key size, signature algorithm |
+| Keys and certificates | PEM, DER, OpenSSH, certificate requests, Java keystores: algorithm, key size, signature algorithm. Encrypted keys and PKCS#12 files are listed without an algorithm |
 | Server configuration | OpenSSH, nginx, Apache httpd, HAProxy |
 | Source code | Python, JavaScript/TypeScript, Go, Java/Kotlin: cryptography API calls, JWT algorithms |
 | Dependencies | `package.json`, `requirements*.txt`, `pyproject.toml`, `Pipfile`, `go.mod`, `Cargo.toml` |
@@ -85,7 +85,9 @@ is counted, not scored. Every finding has one label:
   messages, or an SSH version and algorithm exchange. No login, no application
   data.
 - **Files.** Findings in tests, documentation and examples are listed
-  separately and not counted. Vendored directories are not scanned.
+  separately and not counted. Vendored directories are not scanned. A line
+  that says `y2q:ignore`, or the line below it, is left out and counted as
+  ignored. Files over 2 MiB are skipped and counted as such.
 - **Not detected.** Algorithm names passed through variables (rules match one
   line at a time), IPsec, container images, cloud key management services.
 - **Vantage point.** An endpoint is measured from where y2q runs. A CDN can
