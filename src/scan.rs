@@ -132,13 +132,40 @@ fn scan_ssh(target: &Endpoint, dial: &Dial) -> TargetReport {
     }
 }
 
+/// The reason a connection failed, in the same words on every system. The
+/// system's own message is in its language: Windows says "No such host is
+/// known" in English and something else in Turkish.
 fn explain(e: &std::io::Error) -> String {
     use std::io::ErrorKind::*;
+    // WSAHOST_NOT_FOUND, WSATRY_AGAIN and WSANO_DATA from Windows Sockets.
+    let windows_lookup = cfg!(windows) && matches!(e.raw_os_error(), Some(11001 | 11002 | 11004));
     match e.kind() {
         TimedOut | WouldBlock => "timed out".into(),
         ConnectionRefused => "connection refused".into(),
         UnexpectedEof | ConnectionReset | ConnectionAborted => "connection closed by the server".into(),
-        _ if e.to_string().contains("lookup address") => "host name does not resolve".into(),
+        _ if windows_lookup || e.to_string().contains("lookup address") => "host name does not resolve".into(),
         _ => e.to_string(),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::io::{Error, ErrorKind};
+
+    #[test]
+    fn failures_read_the_same_everywhere() {
+        assert_eq!(explain(&Error::from(ErrorKind::TimedOut)), "timed out");
+        assert_eq!(explain(&Error::from(ErrorKind::ConnectionReset)), "connection closed by the server");
+        let unix = Error::other("failed to lookup address information: Name or service not known");
+        assert_eq!(explain(&unix), "host name does not resolve");
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn windows_lookup_errors_do_not_depend_on_the_language() {
+        for code in [11001, 11004] {
+            assert_eq!(explain(&Error::from_raw_os_error(code)), "host name does not resolve");
+        }
     }
 }
