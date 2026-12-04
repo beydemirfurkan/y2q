@@ -40,7 +40,7 @@ impl<'a> Dial<'a> {
     pub fn open(&self) -> io::Result<TcpStream> {
         let mut stream = connect(self.host, self.port, self.timeout)?;
         if let Some(protocol) = self.starttls {
-            starttls::negotiate(protocol, &mut stream)?;
+            starttls::negotiate(protocol, self.server_name.unwrap_or(self.host), &mut stream)?;
         }
         Ok(stream)
     }

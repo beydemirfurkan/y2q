@@ -17,7 +17,7 @@ pub struct Endpoint {
     pub host: String,
     pub port: u16,
     pub protocol: Protocol,
-    /// For TLS behind a plain-text upgrade: SMTP, IMAP, POP3, LDAP, PostgreSQL.
+    /// For TLS behind a plain-text upgrade: SMTP, IMAP, POP3, LDAP, PostgreSQL, XMPP, FTP.
     pub starttls: Option<Starttls>,
     /// TLS server name to send instead of `host`, as given with `--sni`.
     pub server_name: Option<String>,
@@ -59,6 +59,7 @@ impl Endpoint {
             Some("imaps") => (Some(Protocol::Tls), None, Some(993)),
             Some("pop3s") => (Some(Protocol::Tls), None, Some(995)),
             Some("ldaps") => (Some(Protocol::Tls), None, Some(636)),
+            Some("ftps") => (Some(Protocol::Tls), None, Some(990)),
             Some(other) => match Starttls::from_scheme(other) {
                 Some(upgrade) => (Some(Protocol::Tls), Some(upgrade), Some(upgrade.default_port())),
                 None => return Err(format!("unsupported scheme '{other}://' in '{s}'")),
@@ -168,6 +169,8 @@ mod tests {
         assert_eq!(Target::parse("ldap://dir.example.com"), upgraded("dir.example.com", 389, Starttls::Ldap));
         assert_eq!(Target::parse("imaps://mail.example.com"), t("mail.example.com", 993, Protocol::Tls));
         assert_eq!(Target::parse("smtps://mx.example.com"), t("mx.example.com", 465, Protocol::Tls));
+        assert_eq!(Target::parse("xmpp://chat.example.com"), upgraded("chat.example.com", 5222, Starttls::Xmpp));
+        assert_eq!(Target::parse("ftp://files.example.com"), upgraded("files.example.com", 21, Starttls::Ftp));
         let Ok(Target::Endpoint(smtp)) = Target::parse("smtp://mx.example.com") else { panic!() };
         assert_eq!(smtp.display(), "smtp://mx.example.com:25");
     }
@@ -182,7 +185,7 @@ mod tests {
 
     #[test]
     fn rejects_what_it_cannot_scan() {
-        assert!(Target::parse("ftp://example.com").is_err());
+        assert!(Target::parse("gopher://example.com").is_err());
         assert!(Target::parse("example.com:notaport").is_err());
         assert!(Target::parse("").is_err());
     }
