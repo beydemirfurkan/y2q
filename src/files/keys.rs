@@ -101,7 +101,7 @@ fn line_of(text: &str, offset: usize) -> Option<u32> {
 fn pem_block(label: &str, body: &str) -> Option<Key> {
     // Legacy encrypted PEM keeps the label but hides the key behind headers.
     let encrypted = body.contains("Proc-Type:");
-    let der = decode_pem_body(body);
+    let der = decode_pem_body(body).filter(|der| !der.is_empty());
     // Source code that names a PEM label, as parsers and their tests do, has no key in between.
     if der.is_none() && !encrypted {
         return None;
@@ -117,7 +117,22 @@ fn pem_block(label: &str, body: &str) -> Option<Key> {
         what: what.to_string(),
     };
     match label {
-        "CERTIFICATE" => certificate(&der?),
+        "CERTIFICATE" | "TRUSTED CERTIFICATE" => certificate(&der?),
+        "CERTIFICATE REQUEST" | "NEW CERTIFICATE REQUEST" => request(&der?),
+        // The algorithm is inside the encrypted part; only the container shows.
+        "ENCRYPTED PRIVATE KEY" => {
+            der?;
+            Some(Key {
+                rule: "key.pkcs8-encrypted",
+                usage: Usage::StoredKey,
+                algorithm: "unknown (encrypted)".into(),
+                quantum: Quantum::Unknown,
+                bits: None,
+                weak: false,
+                retired: false,
+                what: "password-protected private key (PKCS#8); its algorithm needs the password to read".into(),
+            })
+        }
         "RSA PRIVATE KEY" => {
             let bits = if encrypted { None } else { der.as_deref().and_then(pkcs1_private_bits) };
             Some(stored("key.rsa-private", catalog::key_oid("1.2.840.113549.1.1.1", None, bits), "RSA private key"))
@@ -173,9 +188,109 @@ fn certificate(der: &[u8]) -> Option<Key> {
         ),
         algorithm: cert.key.name,
         // A certificate is only as post-quantum as both its key and the signature on it.
-        quantum: if cert.signature.quantum.is_safe() { cert.key.quantum } else { Quantum::Vulnerable },
+        quantum: cert.key.quantum.both(cert.signature.quantum),
         bits: cert.key_bits,
     })
+}
+
+fn request(der: &[u8]) -> Option<Key> {
+    let csr = x509::certification_request(der)?;
+    Some(Key {
+        rule: "certificate.request",
+        usage: Usage::Certificate,
+        weak: catalog::is_legacy_signature(&csr.signature.name),
+        retired: false,
+        what: format!("certificate signing request for '{}', signed with {}", csr.subject, csr.signature.name),
+        algorithm: csr.key.name,
+        quantum: csr.key.quantum.both(csr.signature.quantum),
+        bits: csr.key_bits,
+    })
+}
+
+/// Java keystores keep their certificates in the clear, so the algorithm of
+/// every entry can be read. PKCS#12 files encrypt theirs; only their presence
+/// is reported.
+pub fn keystore(extension: &str, bytes: &[u8]) -> Vec<Occurrence> {
+    if bytes.starts_with(&JKS_MAGIC) || bytes.starts_with(&JCEKS_MAGIC) {
+        return jks_certificates(bytes)
+            .unwrap_or_default()
+            .iter()
+            .filter_map(|der| certificate(der))
+            .map(|mut key| {
+                key.rule = "keystore.java";
+                key.what = format!("{} (Java keystore entry)", key.what);
+                key.into_occurrence(None)
+            })
+            .collect();
+    }
+    if matches!(extension, "p12" | "pfx") {
+        let key = Key {
+            rule: "keystore.pkcs12",
+            usage: Usage::StoredKey,
+            algorithm: "unknown (PKCS#12)".into(),
+            quantum: Quantum::Unknown,
+            bits: None,
+            weak: false,
+            retired: false,
+            what: "PKCS#12 keystore; its keys need the password to read".into(),
+        };
+        return vec![key.into_occurrence(None)];
+    }
+    Vec::new()
+}
+
+const JKS_MAGIC: [u8; 4] = [0xFE, 0xED, 0xFE, 0xED];
+const JCEKS_MAGIC: [u8; 4] = [0xCE, 0xCE, 0xCE, 0xCE];
+
+/// The DER certificates in a JKS or JCEKS keystore, in file order. Stops at
+/// an entry it cannot read, such as a JCEKS secret key.
+fn jks_certificates(bytes: &[u8]) -> Option<Vec<Vec<u8>>> {
+    let mut rest = bytes.get(4..)?;
+    let take = |rest: &mut &[u8], n: usize| -> Option<Vec<u8>> {
+        let (head, tail) = (rest.get(..n)?, rest.get(n..)?);
+        *rest = tail;
+        Some(head.to_vec())
+    };
+    let u32_at = |rest: &mut &[u8]| take(rest, 4).map(|b| u32::from_be_bytes([b[0], b[1], b[2], b[3]]) as usize);
+    let utf = |rest: &mut &[u8]| {
+        let len = take(rest, 2).map(|b| usize::from(u16::from_be_bytes([b[0], b[1]])))?;
+        take(rest, len)
+    };
+    let version = u32_at(&mut rest)?;
+    let count = u32_at(&mut rest)?;
+    let mut certificates = Vec::new();
+    let mut cert = |rest: &mut &[u8]| -> Option<()> {
+        if version == 2 {
+            utf(rest)?; // certificate type, "X.509"
+        }
+        let len = u32_at(rest)?;
+        certificates.push(take(rest, len)?);
+        Some(())
+    };
+    for _ in 0..count.min(10_000) {
+        let tag = u32_at(&mut rest)?;
+        utf(&mut rest)?; // alias
+        take(&mut rest, 8)?; // creation time
+        match tag {
+            1 => {
+                let len = u32_at(&mut rest)?;
+                take(&mut rest, len)?; // the encrypted private key
+                let chain = u32_at(&mut rest)?;
+                for _ in 0..chain.min(64) {
+                    if cert(&mut rest).is_none() {
+                        break;
+                    }
+                }
+            }
+            2 => {
+                if cert(&mut rest).is_none() {
+                    break;
+                }
+            }
+            _ => break,
+        }
+    }
+    Some(certificates)
 }
 
 fn decode_pem_body(body: &str) -> Option<Vec<u8>> {
@@ -365,6 +480,37 @@ mod tests {
         assert_eq!(ssh_key_name("ecdsa-sha2-nistp384", None), "ECDSA P-384");
         assert_eq!(ssh_key_name("sk-ssh-ed25519@openssh.com", None), "Ed25519 (security key)");
         assert_eq!(ssh_key_name("ssh-rsa", Some(4096)), "RSA-4096");
+    }
+
+    #[test]
+    fn reads_java_keystores() {
+        let der = include_bytes!("../../tests/fixtures/sample/keys/cert-rsa.der");
+        let mut jks = JKS_MAGIC.to_vec();
+        jks.extend_from_slice(&2u32.to_be_bytes()); // version
+        jks.extend_from_slice(&1u32.to_be_bytes()); // one entry
+        jks.extend_from_slice(&2u32.to_be_bytes()); // trusted certificate
+        jks.extend_from_slice(&[0, 2, b'c', b'a']); // alias
+        jks.extend_from_slice(&[0; 8]); // date
+        jks.extend_from_slice(&[0, 5]);
+        jks.extend_from_slice(b"X.509");
+        jks.extend_from_slice(&(der.len() as u32).to_be_bytes());
+        jks.extend_from_slice(der);
+        jks.extend_from_slice(&[0; 20]); // integrity digest
+        let found = keystore("jks", &jks);
+        assert_eq!(found.len(), 1);
+        assert_eq!((found[0].rule.as_str(), found[0].algorithm.as_str()), ("keystore.java", "RSA-2048"));
+
+        // Any truncation yields what could be read, never a panic.
+        for end in 0..jks.len() {
+            let _ = keystore("jks", &jks[..end]);
+        }
+        assert_eq!(keystore("p12", b"\x30\x82\x00")[0].quantum, Quantum::Unknown);
+        assert!(keystore("bin", b"\x00\x01").is_empty());
+    }
+
+    #[test]
+    fn an_unknown_signature_is_not_called_vulnerable() {
+        assert_eq!(Quantum::PostQuantum.both(Quantum::Unknown), Quantum::Unknown);
     }
 
     #[test]

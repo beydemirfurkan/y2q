@@ -28,6 +28,9 @@ fn inventory_of_the_sample_tree() {
         ("keys/cert-rsa.pem", Some(1), "RSA-2048", Plan),
         ("keys/cert-rsa.der", None, "RSA-2048", Plan),
         ("keys/cert-mldsa.pem", Some(1), "ML-DSA-65", Fine),
+        ("keys/request.csr", Some(1), "RSA-2048", Plan),
+        // Encrypted, so the algorithm cannot be read: recorded, not judged.
+        ("keys/encrypted-pkcs8.pem", Some(1), "unknown (encrypted)", Fine),
         // Server configuration.
         ("deploy/ssh/sshd_config", Some(3), "classical key exchange", Now),
         ("deploy/nginx/site.conf", Some(3), "TLS 1.3 not enabled", Now),
@@ -54,10 +57,12 @@ fn inventory_of_the_sample_tree() {
         assert!(got.contains(&item), "missing {item:?}");
     }
 
-    // Comment lines, symmetric ciphers and vendored code add nothing.
-    assert_eq!((facts.count(Now), facts.count(Plan), facts.count(Fine)), (10, 22, 4), "{got:#?}");
-    // `ssl_ecdh_curve auto` is OpenSSL's default list, which is post-quantum from 3.5 on.
-    assert!(got.iter().all(|(path, ..)| *path != "deploy/nginx/defaults.conf"));
+    // Comment lines, symmetric ciphers, vendored code, `ssl_ecdh_curve auto`
+    // and a line marked y2q:ignore add nothing.
+    assert_eq!((facts.count(Now), facts.count(Plan), facts.count(Fine)), (10, 23, 5), "{got:#?}");
+    assert!(got.iter().all(|(path, ..)| *path != "deploy/nginx/defaults.conf" && *path != "app/legacy.py"));
+    assert_eq!(facts.suppressed, 1);
+    assert_eq!(facts.files_skipped, 0);
 
     // Test code is reported but kept out of the counts.
     let in_tests: Vec<&str> = facts.occurrences.iter().filter(|o| o.in_tests).map(|o| o.path.as_str()).collect();
@@ -103,5 +108,5 @@ fn sarif_and_cbom_carry_what_the_report_counts() {
     let cbom: serde_json::Value = serde_json::from_str(&y2q::cbom::cbom(&report)).unwrap();
     let rsa = cbom["components"].as_array().unwrap().iter().find(|c| c["name"] == "RSA-2048").unwrap();
     assert_eq!(rsa["cryptoProperties"]["algorithmProperties"]["nistQuantumSecurityLevel"], 0);
-    assert_eq!(rsa["evidence"]["occurrences"].as_array().unwrap().len(), 6);
+    assert_eq!(rsa["evidence"]["occurrences"].as_array().unwrap().len(), 7);
 }

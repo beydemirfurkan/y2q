@@ -23,7 +23,8 @@ const CONFIG_DIRS: &[&str] = &[
     "ssh_config.d",
 ];
 
-/// True when a path looks like a server configuration file.
+/// True when a path looks like a server configuration file. `path` is below
+/// the scanned root, so the directories above it do not count.
 pub fn applies(path: &Path) -> bool {
     let name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
     let extension = path.extension().and_then(|e| e.to_str()).unwrap_or("");
@@ -224,5 +225,7 @@ mod tests {
         assert!(applies(Path::new("deploy/nginx/site")));
         assert!(applies(Path::new("roles/web/templates/vhost.conf.j2")));
         assert!(!applies(Path::new("src/main.rs")));
+        // Only the path below the scanned root counts.
+        assert!(!applies(Path::new("src/ngx_event.c")));
     }
 }

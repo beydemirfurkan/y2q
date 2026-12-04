@@ -117,7 +117,7 @@ fn render_files(out: &mut String, heading: &str, files: &FileFacts, detail: Deta
     let groups = [
         (Urgency::Now, "can be recorded now and decrypted later, or weak today"),
         (Urgency::Plan, "signatures, keys and certificates to migrate by 2035"),
-        (Urgency::Ok, "already post-quantum"),
+        (Urgency::Ok, "post-quantum, or the algorithm cannot be read"),
     ];
     if files.occurrences.is_empty() {
         let _ = writeln!(out, "  No public-key cryptography found.");
@@ -140,6 +140,22 @@ fn render_files(out: &mut String, heading: &str, files: &FileFacts, detail: Deta
             out,
             "  {DIM}{:<9}{:>5}  already in the baseline; not counted above{DIM:#}",
             "known", files.baselined
+        );
+    }
+
+    if files.suppressed > 0 {
+        let _ = writeln!(
+            out,
+            "  {DIM}{:<9}{:>5}  marked y2q:ignore in the file; not counted above{DIM:#}",
+            "ignored", files.suppressed
+        );
+    }
+
+    if files.files_skipped > 0 {
+        let _ = writeln!(
+            out,
+            "  {DIM}{:<9}{:>5}  files not read: larger than 2 MiB or unreadable{DIM:#}",
+            "skipped", files.files_skipped
         );
     }
 
