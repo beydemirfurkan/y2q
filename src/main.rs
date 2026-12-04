@@ -2,20 +2,23 @@ use std::path::PathBuf;
 use std::process::ExitCode;
 use std::time::Duration;
 
-use clap::Parser;
+use clap::{Parser, Subcommand};
 
 use y2q::baseline::Baseline;
 use y2q::model::Report;
 use y2q::target::Target;
-use y2q::{cbom, report, sarif, scan};
+use y2q::{cbom, mcp, report, sarif, scan};
 
 /// Post-quantum readiness inventory for endpoints, files and source code.
 ///
 /// Reports which key exchange and signature algorithms are in use, which of
 /// them a quantum computer would break, and what to change first.
 #[derive(Parser)]
-#[command(name = "y2q", version, max_term_width = 90)]
+#[command(name = "y2q", version, max_term_width = 90, args_conflicts_with_subcommands = true)]
 struct Cli {
+    #[command(subcommand)]
+    command: Option<Command>,
+
     /// What to scan: example.com, example.com:8443, ssh://host, or a path such as .
     #[arg(value_name = "TARGET")]
     targets: Vec<String>,
@@ -65,11 +68,23 @@ struct Cli {
     jobs: usize,
 }
 
+#[derive(Subcommand)]
+enum Command {
+    /// Serve scans to AI agents over the Model Context Protocol, on standard input and output
+    Mcp,
+}
+
 /// Exit status when nothing could be scanned or the input was wrong.
 const EXIT_ERROR: u8 = 2;
 
 fn main() -> ExitCode {
     let cli = Cli::parse();
+    if let Some(Command::Mcp) = cli.command {
+        return match mcp::serve(std::io::stdin().lock(), std::io::stdout().lock()) {
+            Ok(()) => ExitCode::SUCCESS,
+            Err(e) => fail(&format!("cannot serve: {e}")),
+        };
+    }
 
     let mut inputs = cli.targets.clone();
     if let Some(path) = &cli.targets_file {

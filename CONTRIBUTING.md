@@ -13,7 +13,8 @@ cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 ```
 
-CI runs the last three on every pull request.
+CI runs the last three on every pull request. [AGENTS.md](AGENTS.md) has a map of the
+code, for people and for coding agents.
 
 ## Adding a source code rule
 
