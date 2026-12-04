@@ -36,7 +36,7 @@ or `cargo install --git https://github.com/beydemirfurkan/y2q`.
 ```sh
 y2q example.com          # TLS, port 443
 y2q ssh://example.com    # SSH, port 22
-y2q smtp://mx.example.com           # STARTTLS: smtp, imap, pop3, ldap, postgres
+y2q smtp://mx.example.com           # STARTTLS: smtp, imap, pop3, ldap, postgres, xmpp, ftp
 y2q --sni example.com 192.0.2.10    # a host name at a given address
 y2q .                    # files and source code
 y2q -f hosts.txt         # one target per line
@@ -74,7 +74,7 @@ is counted, not scored. Every finding has one label:
 
 | Target | Detected |
 |---|---|
-| TLS endpoint | Negotiated key exchange group, post-quantum groups the server accepts, TLS versions down to SSL 3.0, certificate chain; directly or after STARTTLS (SMTP, IMAP, POP3, LDAP, PostgreSQL) |
+| TLS endpoint | Negotiated key exchange group, post-quantum groups the server accepts, TLS versions down to SSL 3.0, certificate chain; directly or after STARTTLS (SMTP, IMAP, POP3, LDAP, PostgreSQL, XMPP, FTP) |
 | SSH endpoint | Key exchange and host key algorithms |
 | Keys and certificates | PEM, DER, OpenSSH, certificate requests, Java keystores: algorithm, key size, signature algorithm. Encrypted keys and PKCS#12 files are listed without an algorithm |
 | Server configuration | OpenSSH, nginx, Apache httpd, HAProxy |

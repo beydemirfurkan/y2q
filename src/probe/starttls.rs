@@ -1,5 +1,5 @@
 //! The plain-text exchange some protocols need before TLS starts. Only the
-//! upgrade command is sent: no login, no mail, no query.
+//! upgrade command is sent: no login, no mail, no query, no file transfer.
 
 use std::io::{self, Read, Write};
 
@@ -12,6 +12,9 @@ pub enum Starttls {
     Pop3,
     Ldap,
     Postgres,
+    /// Client-to-server XMPP.
+    Xmpp,
+    Ftp,
 }
 
 impl Starttls {
@@ -22,6 +25,8 @@ impl Starttls {
             "pop3" => Starttls::Pop3,
             "ldap" => Starttls::Ldap,
             "postgres" | "postgresql" => Starttls::Postgres,
+            "xmpp" => Starttls::Xmpp,
+            "ftp" => Starttls::Ftp,
             _ => return None,
         })
     }
@@ -34,6 +39,8 @@ impl Starttls {
             110 => Starttls::Pop3,
             389 => Starttls::Ldap,
             5432 => Starttls::Postgres,
+            5222 => Starttls::Xmpp,
+            21 => Starttls::Ftp,
             _ => return None,
         })
     }
@@ -45,6 +52,8 @@ impl Starttls {
             Starttls::Pop3 => "pop3",
             Starttls::Ldap => "ldap",
             Starttls::Postgres => "postgres",
+            Starttls::Xmpp => "xmpp",
+            Starttls::Ftp => "ftp",
         }
     }
 
@@ -55,6 +64,8 @@ impl Starttls {
             Starttls::Pop3 => 110,
             Starttls::Ldap => 389,
             Starttls::Postgres => 5432,
+            Starttls::Xmpp => 5222,
+            Starttls::Ftp => 21,
         }
     }
 }
@@ -65,14 +76,38 @@ const LDAP_STARTTLS: &[u8] = b"\x30\x1d\x02\x01\x01\x77\x18\x80\x161.3.6.1.4.1.1
 const POSTGRES_SSL_REQUEST: [u8; 8] = [0, 0, 0, 8, 0x04, 0xd2, 0x16, 0x2f];
 
 /// Runs the upgrade; afterwards the server expects a TLS ClientHello.
-pub fn negotiate<S: Read + Write>(protocol: Starttls, stream: &mut S) -> io::Result<()> {
+/// `domain` is the name XMPP addresses its stream to.
+pub fn negotiate<S: Read + Write>(protocol: Starttls, domain: &str, stream: &mut S) -> io::Result<()> {
     match protocol {
         Starttls::Smtp => {
-            expect_smtp(stream, "220")?;
+            expect_reply(stream, "SMTP", "220")?;
             stream.write_all(b"EHLO y2q.invalid\r\n")?;
-            expect_smtp(stream, "250")?;
+            expect_reply(stream, "SMTP", "250")?;
             stream.write_all(b"STARTTLS\r\n")?;
-            expect_smtp(stream, "220")
+            expect_reply(stream, "SMTP", "220")
+        }
+        Starttls::Ftp => {
+            expect_reply(stream, "FTP", "220")?;
+            stream.write_all(b"AUTH TLS\r\n")?;
+            expect_reply(stream, "FTP", "234")
+        }
+        Starttls::Xmpp => {
+            let open = format!(
+                "<?xml version='1.0'?><stream:stream to='{domain}' xmlns='jabber:client' \
+                 xmlns:stream='http://etherx.jabber.org/streams' version='1.0'>"
+            );
+            stream.write_all(open.as_bytes())?;
+            let features = read_until(stream, &["</stream:features>", "<stream:features/>"])?;
+            if !features.contains("urn:ietf:params:xml:ns:xmpp-tls") {
+                return Err(invalid("the XMPP server does not offer STARTTLS"));
+            }
+            stream.write_all(b"<starttls xmlns='urn:ietf:params:xml:ns:xmpp-tls'/>")?;
+            let answer = read_until(stream, &["<proceed", "<failure"])?;
+            if answer.contains("<failure") {
+                return Err(invalid("the XMPP server refused STARTTLS"));
+            }
+            // The rest of the <proceed .../> element, up to its closing bracket.
+            read_until(stream, &[">"]).map(|_| ())
         }
         Starttls::Imap => {
             let greeting = line(stream)?;
@@ -140,19 +175,40 @@ fn line(stream: &mut impl Read) -> io::Result<String> {
     Err(invalid("over-long line before TLS started"))
 }
 
-/// Reads an SMTP reply, which may span lines (`250-...` then `250 ...`), and
-/// checks its code.
-fn expect_smtp(stream: &mut impl Read, code: &str) -> io::Result<()> {
-    for _ in 0..64 {
-        let reply = line(stream)?;
-        if !reply.starts_with(code) {
-            return Err(refused("SMTP", &reply));
+/// Reads bytes up to and including the first of `markers`, a byte at a
+/// time so that nothing after it is consumed.
+fn read_until(stream: &mut impl Read, markers: &[&str]) -> io::Result<String> {
+    let mut bytes = Vec::new();
+    let mut byte = [0u8; 1];
+    while bytes.len() < 64 * 1024 {
+        stream.read_exact(&mut byte)?;
+        bytes.push(byte[0]);
+        if markers.iter().any(|m| bytes.ends_with(m.as_bytes())) {
+            return Ok(String::from_utf8_lossy(&bytes).into_owned());
         }
-        if reply.as_bytes().get(3) != Some(&b'-') {
+    }
+    Err(invalid("over-long answer before TLS started"))
+}
+
+/// Reads an SMTP or FTP reply and checks its code. A reply may span lines:
+/// it opens with `220-` and ends at the line that starts `220 `. FTP lets the
+/// lines between say anything (RFC 959 section 4.2).
+fn expect_reply(stream: &mut impl Read, protocol: &str, code: &str) -> io::Result<()> {
+    let first = line(stream)?;
+    if !first.starts_with(code) {
+        return Err(refused(protocol, &first));
+    }
+    if first.as_bytes().get(3) != Some(&b'-') {
+        return Ok(());
+    }
+    let last = format!("{code} ");
+    for _ in 0..256 {
+        let next = line(stream)?;
+        if next.starts_with(&last) || next == code {
             return Ok(());
         }
     }
-    Err(invalid("over-long SMTP reply"))
+    Err(invalid(format!("over-long {protocol} reply")))
 }
 
 /// One BER element read from the stream: tag, length and contents.
@@ -252,22 +308,22 @@ mod tests {
         let mut server = Script::new(
             b"220 mx.example.com ESMTP\r\n250-mx.example.com\r\n250-STARTTLS\r\n250 SIZE 1000\r\n220 Ready\r\n\x16",
         );
-        negotiate(Starttls::Smtp, &mut server).unwrap();
+        negotiate(Starttls::Smtp, "example.com", &mut server).unwrap();
         assert_eq!(server.sent, b"EHLO y2q.invalid\r\nSTARTTLS\r\n");
         // The TLS bytes after the last reply are left unread.
         assert_eq!(server.input.position() as usize, server.input.get_ref().len() - 1);
 
         let mut refusing = Script::new(b"220 mx\r\n250 mx\r\n454 TLS not available\r\n");
-        assert!(negotiate(Starttls::Smtp, &mut refusing).unwrap_err().to_string().contains("454"));
+        assert!(negotiate(Starttls::Smtp, "example.com", &mut refusing).unwrap_err().to_string().contains("454"));
     }
 
     #[test]
     fn imap_and_pop3_upgrades() {
         let mut imap = Script::new(b"* OK IMAP ready\r\n* CAPABILITY IMAP4rev1\r\ny1 OK Begin TLS\r\n");
-        negotiate(Starttls::Imap, &mut imap).unwrap();
+        negotiate(Starttls::Imap, "example.com", &mut imap).unwrap();
         assert_eq!(imap.sent, b"y1 STARTTLS\r\n");
         let mut pop3 = Script::new(b"+OK POP3 ready\r\n-ERR no\r\n");
-        assert!(negotiate(Starttls::Pop3, &mut pop3).is_err());
+        assert!(negotiate(Starttls::Pop3, "example.com", &mut pop3).is_err());
     }
 
     /// ExtendedResponse with resultCode success.
@@ -276,17 +332,17 @@ mod tests {
     #[test]
     fn ldap_upgrade() {
         let mut ldap = Script::new(LDAP_SUCCESS);
-        negotiate(Starttls::Ldap, &mut ldap).unwrap();
+        negotiate(Starttls::Ldap, "example.com", &mut ldap).unwrap();
         assert_eq!(ldap.sent, LDAP_STARTTLS);
         assert_eq!(LDAP_STARTTLS.len(), 2 + 0x1d);
         let mut refusing = Script::new(b"\x30\x0c\x02\x01\x01\x78\x07\x0a\x01\x34\x04\x00\x04\x00");
-        assert!(negotiate(Starttls::Ldap, &mut refusing).is_err());
+        assert!(negotiate(Starttls::Ldap, "example.com", &mut refusing).is_err());
     }
 
     #[test]
     fn postgres_upgrade() {
-        negotiate(Starttls::Postgres, &mut Script::new(b"S")).unwrap();
-        assert!(negotiate(Starttls::Postgres, &mut Script::new(b"N")).is_err());
+        negotiate(Starttls::Postgres, "example.com", &mut Script::new(b"S")).unwrap();
+        assert!(negotiate(Starttls::Postgres, "example.com", &mut Script::new(b"N")).is_err());
     }
 
     #[test]
@@ -300,7 +356,38 @@ mod tests {
     #[test]
     fn hostile_ldap_answers_never_panic() {
         for case in crate::testing::mutations(LDAP_SUCCESS) {
-            let _ = negotiate(Starttls::Ldap, &mut Script::new(&case));
+            let _ = negotiate(Starttls::Ldap, "example.com", &mut Script::new(&case));
         }
+    }
+
+    #[test]
+    fn xmpp_upgrade() {
+        let mut xmpp = Script::new(
+            b"<?xml version='1.0'?><stream:stream from='example.com' version='1.0'>\
+              <stream:features><starttls xmlns='urn:ietf:params:xml:ns:xmpp-tls'><required/></starttls>\
+              </stream:features><proceed xmlns='urn:ietf:params:xml:ns:xmpp-tls'/>\x16",
+        );
+        negotiate(Starttls::Xmpp, "example.com", &mut xmpp).unwrap();
+        let sent = String::from_utf8(xmpp.sent.clone()).unwrap();
+        assert!(
+            sent.contains("to='example.com'") && sent.ends_with("<starttls xmlns='urn:ietf:params:xml:ns:xmpp-tls'/>")
+        );
+        assert_eq!(xmpp.input.position() as usize, xmpp.input.get_ref().len() - 1);
+
+        let mut plain = Script::new(b"<stream:stream><stream:features><bind/></stream:features>");
+        assert!(
+            negotiate(Starttls::Xmpp, "example.com", &mut plain).unwrap_err().to_string().contains("does not offer")
+        );
+    }
+
+    #[test]
+    fn ftp_upgrade() {
+        // Lines inside a multi-line reply need not carry the code.
+        let mut ftp =
+            Script::new(b"220-Welcome\r\n    See https://example.com/ for terms.\r\n220 Ready\r\n234 AUTH TLS OK.\r\n");
+        negotiate(Starttls::Ftp, "example.com", &mut ftp).unwrap();
+        assert_eq!(ftp.sent, b"AUTH TLS\r\n");
+        let mut refusing = Script::new(b"220 Ready\r\n500 AUTH not understood\r\n");
+        assert!(negotiate(Starttls::Ftp, "example.com", &mut refusing).unwrap_err().to_string().contains("FTP"));
     }
 }
