@@ -4,6 +4,19 @@ Thanks for looking. The most useful contributions are small: a rule for an API
 y2q does not know, a false positive with the line that caused it, a server
 setting it should understand.
 
+## Where to start
+
+Issues labelled [good first issue](https://github.com/beydemirfurkan/y2q/labels/good%20first%20issue)
+say which file to change and how to check the result. Most need no Rust.
+
+## Adding a country to the leaderboard
+
+The [post-quantum web](https://beydemirfurkan.github.io/y2q/) measures the
+100 highest-ranked domains of each country listed in
+[study/lists.toml](study/lists.toml). Add an entry with the country's
+top-level domain as `id`, check that the Tranco list has at least 100 domains
+under it, and open a pull request. The next Monday's run measures it.
+
 ## Build and test
 
 ```sh

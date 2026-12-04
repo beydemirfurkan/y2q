@@ -1,0 +1,48 @@
+name: False positive
+description: y2q flagged something that is not quantum-vulnerable cryptography, or got its urgency wrong
+labels: ["false positive"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A false positive is a bug here: a finding that sends someone to look at harmless code costs more than a missed one. Thank you for reporting it.
+  - type: input
+    id: rule
+    attributes:
+      label: Rule id
+      description: The `rule` field of the finding in `y2q --json` output.
+      placeholder: python.cryptography.ecdh
+    validations:
+      required: true
+  - type: textarea
+    id: line
+    attributes:
+      label: The line y2q flagged
+      description: The line, and a few lines around it if they matter. Remove anything private.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it is wrong
+      description: For example, a type declaration, a comment, a test helper, a post-quantum hybrid, or the wrong urgency.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link to the code
+      description: Optional, if it is public.
+  - type: input
+    id: version
+    attributes:
+      label: y2q version
+      description: The output of `y2q --version`.
+      placeholder: y2q 0.1.0
+  - type: checkboxes
+    id: fix
+    attributes:
+      label: Fixing it
+      options:
+        - label: I would like to send the fix (docs/rules.md shows how; a `counter_example` and an `unless` are usually enough)

@@ -1,0 +1,41 @@
+name: Something y2q should detect
+description: A language, library call, server setting, manifest or protocol y2q does not know yet
+labels: ["coverage"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind
+      options:
+        - A call in source code (a rule in rules/*.toml)
+        - A server setting (Caddy, Traefik, Postfix, ...)
+        - A dependency manifest (composer.json, Gemfile, ...)
+        - A protocol to scan (STARTTLS for another service, ...)
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: An example
+      description: A line of code or configuration that y2q should report, and the algorithm it uses.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: near-miss
+    attributes:
+      label: A similar line it should not report
+      description: Optional. Near misses are where false positives come from.
+      render: text
+  - type: input
+    id: docs
+    attributes:
+      label: Documentation
+      description: Where the API or setting is documented.
+  - type: checkboxes
+    id: fix
+    attributes:
+      label: Adding it
+      options:
+        - label: I would like to add it (a source code rule is TOML only; see docs/rules.md)
