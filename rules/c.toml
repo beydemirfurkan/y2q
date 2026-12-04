@@ -130,3 +130,6 @@ usage = "configuration"
 confidence = "high"
 example = "SSL_CTX_set_max_proto_version(ctx, TLS1_2_VERSION);"
 counter_example = "SSL_CTX_set_max_proto_version(ctx, TLS1_3_VERSION);"
+# The fallback for an OpenSSL without TLS 1.3, after `#elif` or `#else`, or
+# under a version check, does not turn TLS 1.3 off.
+unless_previous = '''^\s*#\s*(elif|else)\b|^\s*#\s*if\s+OPENSSL_VERSION_NUMBER\s*<'''

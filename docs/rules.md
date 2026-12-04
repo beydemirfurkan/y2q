@@ -23,6 +23,7 @@ example = "shared = private_key.exchange(ec.ECDH(), peer_public_key)"
 | `example` | A line the pattern must match. Required. |
 | `counter_example` | A similar line the pattern must not match. Optional. |
 | `unless` | A pattern that cancels the match when it also matches the line. Optional. |
+| `unless_previous` | A pattern that cancels the match when it matches the line of code above, such as `#elif`. Optional. |
 | `quantum` | `post_quantum` or `hybrid` for rules that detect safe algorithms. Defaults to quantum-vulnerable. |
 
 A rule file can also set `unless` at the top, next to `extensions`. It applies

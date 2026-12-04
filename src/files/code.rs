@@ -50,6 +50,10 @@ pub(crate) struct RuleDef {
     /// The rule does not apply to lines this pattern matches.
     #[serde(default)]
     pub unless: Option<String>,
+    /// The rule does not apply right below a line of code this pattern
+    /// matches, such as the fallback branch of a preprocessor conditional.
+    #[serde(default)]
+    pub unless_previous: Option<String>,
     /// A line the pattern must match. Checked by the test suite.
     #[cfg_attr(not(test), allow(dead_code))]
     pub example: String,
@@ -67,11 +71,18 @@ pub(crate) struct Rule {
     pub def: RuleDef,
     pub regex: Regex,
     unless: Option<Regex>,
+    unless_previous: Option<Regex>,
 }
 
 impl Rule {
     pub fn matches(&self, line: &str) -> bool {
         self.regex.is_match(line) && !self.unless.as_ref().is_some_and(|unless| unless.is_match(line))
+    }
+
+    /// `matches`, knowing the line of code above, if there is one.
+    fn matches_after(&self, previous: Option<&str>, line: &str) -> bool {
+        self.matches(line)
+            && !self.unless_previous.as_ref().zip(previous).is_some_and(|(unless, previous)| unless.is_match(previous))
     }
 }
 
@@ -99,9 +110,10 @@ pub(crate) fn languages() -> &'static [Language] {
                     .into_iter()
                     .map(|def| {
                         let regex = Regex::new(&def.pattern).expect("pattern compiled as part of the set");
-                        let unless =
-                            def.unless.as_ref().map(|u| Regex::new(u).unwrap_or_else(|e| panic!("{}: {e}", def.id)));
-                        Rule { def, regex, unless }
+                        let compile = |u: &String| Regex::new(u).unwrap_or_else(|e| panic!("{}: {e}", def.id));
+                        let unless = def.unless.as_ref().map(compile);
+                        let unless_previous = def.unless_previous.as_ref().map(compile);
+                        Rule { def, regex, unless, unless_previous }
                     })
                     .collect();
                 let unless =
@@ -125,13 +137,14 @@ pub fn scan(extension: &str, text: &str) -> Vec<Occurrence> {
     let beside_pq_kem = code.iter().any(|(_, line)| catalog::mentions_post_quantum_kem(line));
     let mut found = Vec::new();
     for language in languages().iter().filter(|l| l.extensions.iter().any(|e| e == extension)) {
-        for &(index, line) in &code {
+        for (position, &(index, line)) in code.iter().enumerate() {
+            let previous = position.checked_sub(1).map(|p| code[p].1);
             if language.unless.as_ref().is_some_and(|unless| unless.is_match(line)) {
                 continue;
             }
             for rule_index in language.set.matches(line) {
                 let rule = &language.rules[rule_index];
-                if !rule.matches(line) {
+                if !rule.matches_after(previous, line) {
                     continue;
                 }
                 let def = &rule.def;
@@ -338,6 +351,21 @@ mod tests {
         assert_eq!(scan("c", "  return DH_generate_key(dh);").len(), 1);
         assert_eq!(scan("c", "if (!RSA_sign(EVP_MD_type(rctx->md), tbs, tbslen, sig, &out_len, rsa)) {").len(), 1);
         assert_eq!(scan("c", "EC_KEY *key = EC_KEY_new_by_curve_name(nid);").len(), 1);
+    }
+
+    #[test]
+    fn c_version_fallbacks_do_not_turn_tls13_off() {
+        // From netdata: the TLS 1.2 limit applies only where TLS 1.3 does not exist.
+        let fallback = "# if defined(TLS1_3_VERSION)\n    SSL_CTX_set_max_proto_version(ctx, TLS1_3_VERSION);\n\
+                        # elif defined(TLS1_2_VERSION)\n    SSL_CTX_set_max_proto_version(ctx, TLS1_2_VERSION);\n# endif\n";
+        assert!(scan("c", fallback).is_empty());
+        let old_openssl =
+            "#if OPENSSL_VERSION_NUMBER < 0x10101000L\nSSL_set_max_proto_version(s, TLS1_2_VERSION);\n#endif\n";
+        assert!(scan("c", old_openssl).is_empty());
+        let capped =
+            "#if OPENSSL_VERSION_NUMBER >= 0x10100000L\nSSL_CTX_set_max_proto_version(ctx, TLS1_2_VERSION);\n#endif\n";
+        assert_eq!(scan("c", capped).len(), 1);
+        assert_eq!(scan("c", "SSL_CTX_set_max_proto_version(ctx, TLS1_2_VERSION);").len(), 1);
     }
 
     #[test]
