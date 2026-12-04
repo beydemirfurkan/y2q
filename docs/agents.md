@@ -111,6 +111,7 @@ A prompt that works as it is:
 
 - A target that could not be scanned has `error` and nothing else;
   `summary.failed` counts them, and is left out when it is zero.
+- A STARTTLS endpoint is named with its scheme: `smtp://mx.example.com:25`.
 - An SSH endpoint has `ssh` in place of `tls`: the `banner`, and `kex` and
   `host_keys` as lists of `{ "name", "quantum" }` in the server's order.
 - `summary.score` is the mean of the endpoint scores; `summary.inventory` is
@@ -136,7 +137,7 @@ It offers one read-only tool, `scan`, with these arguments:
 
 | Argument | |
 |---|---|
-| `targets` | Required. Hosts (`example.com`, `ssh://host`) and absolute paths. At most 50. |
+| `targets` | Required. Hosts (`example.com`, `ssh://host`, `smtp://mx.example.com`) and absolute paths. At most 50. |
 | `include_tests` | Also return findings in tests, documentation and examples. Default false. |
 | `limit` | Most file findings for each target, most urgent first. Default 100; the rest are counted in `omitted`. |
 

@@ -6,15 +6,18 @@
 //! if it accepts none of them.
 
 use std::io::{self, Read, Write};
-use std::net::IpAddr;
-use std::time::Duration;
+use std::time::Instant;
 
 use super::wire::{client_hello_record, put_ext, put_u16, server_name, u16_list};
-use super::{Reader, connect, invalid};
+use super::{Dial, Reader, invalid};
 use crate::catalog::{SECP256R1, SECP384R1, TLS_PQ_PROBES, X25519, X25519MLKEM768};
 
 /// The order current browsers use: hybrid first, classical fallbacks after.
-const BROWSER_ORDER: [u16; 4] = [X25519MLKEM768, X25519, SECP256R1, SECP384R1];
+pub const BROWSER_ORDER: [u16; 4] = [X25519MLKEM768, X25519, SECP256R1, SECP384R1];
+
+/// The side probes stop once the survey has taken this many timeouts, so a
+/// slow server cannot hold a scan for long.
+const SURVEY_BUDGET: u32 = 3;
 
 const SIGNATURE_ALGORITHMS: [u16; 14] = [
     0x0403, 0x0503, 0x0603, // ECDSA
@@ -44,16 +47,19 @@ pub struct GroupSurvey {
     pub pq_supported: Vec<u16>,
 }
 
-pub fn survey(host: &str, port: u16, timeout: Duration) -> io::Result<GroupSurvey> {
-    let selected = match offer(host, port, &BROWSER_ORDER, timeout)? {
+pub fn survey(dial: &Dial) -> io::Result<GroupSurvey> {
+    let deadline = Instant::now() + dial.timeout * SURVEY_BUDGET;
+    let selected = match offer(dial, &BROWSER_ORDER)? {
         GroupAnswer::Selected(group) => group,
         GroupAnswer::Refused | GroupAnswer::NoTls13 => return Ok(GroupSurvey::default()),
     };
     let mut pq_supported = Vec::new();
     for &group in TLS_PQ_PROBES {
+        if group != selected && Instant::now() > deadline {
+            continue;
+        }
         // A failed side probe is not worth failing the scan for.
-        let accepted = group == selected
-            || matches!(offer(host, port, &[group], timeout), Ok(GroupAnswer::Selected(g)) if g == group);
+        let accepted = group == selected || matches!(offer(dial, &[group]), Ok(GroupAnswer::Selected(g)) if g == group);
         if accepted {
             pq_supported.push(group);
         }
@@ -62,16 +68,14 @@ pub fn survey(host: &str, port: u16, timeout: Duration) -> io::Result<GroupSurve
 }
 
 /// Offers `groups` in one ClientHello and reports what the server does.
-pub fn offer(host: &str, port: u16, groups: &[u16], timeout: Duration) -> io::Result<GroupAnswer> {
+pub fn offer(dial: &Dial, groups: &[u16]) -> io::Result<GroupAnswer> {
     let mut random = [0u8; 32];
     let mut session_id = [0u8; 32];
     getrandom::fill(&mut random).map_err(io::Error::other)?;
     getrandom::fill(&mut session_id).map_err(io::Error::other)?;
 
-    let sni = host.parse::<IpAddr>().is_err().then_some(host);
-
-    let mut stream = connect(host, port, timeout)?;
-    stream.write_all(&client_hello(sni, groups, &random, &session_id))?;
+    let mut stream = dial.open()?;
+    stream.write_all(&client_hello(dial.sni(), groups, &random, &session_id))?;
 
     let mut header = [0u8; 5];
     match stream.read_exact(&mut header) {

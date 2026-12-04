@@ -25,7 +25,7 @@ cargo build --release
 | `src/main.rs` | Command line: flags, output files, exit codes |
 | `src/target.rs` | Decides whether an argument is an endpoint or a path |
 | `src/scan.rs` | Runs the probes for each target and collects what they saw |
-| `src/probe/` | TLS and SSH: what is sent and how the answer is read |
+| `src/probe/` | TLS, SSH and STARTTLS: what is sent and how the answer is read |
 | `src/files/` | Keys and certificates, server settings, source code rules, dependencies |
 | `rules/*.toml` | Source code rules, one file per language, compiled into the binary |
 | `src/catalog.rs` | Which algorithm is quantum-vulnerable: the one place that decides |

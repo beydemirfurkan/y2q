@@ -5,9 +5,9 @@ use std::time::Duration;
 
 use crate::catalog;
 use crate::model::{Algorithm, Protocol, SshFacts, TargetReport, TlsFacts};
-use crate::probe;
+use crate::probe::{self, Dial};
 use crate::target::{Endpoint, Target};
-use crate::{findings, pool, score};
+use crate::{findings, pool, score, x509};
 
 /// Scans every target, `jobs` at a time, and returns reports in input order.
 pub fn scan_all(targets: &[Target], timeout: Duration, jobs: usize) -> Vec<TargetReport> {
@@ -17,11 +17,18 @@ pub fn scan_all(targets: &[Target], timeout: Duration, jobs: usize) -> Vec<Targe
 pub fn scan(target: &Target, timeout: Duration) -> TargetReport {
     match target {
         Target::Path(path) => scan_path(path),
-        Target::Endpoint(endpoint) => match endpoint.protocol {
-            Protocol::Tls => scan_tls(endpoint, timeout),
-            Protocol::Ssh => scan_ssh(endpoint, timeout),
-            Protocol::Files => unreachable!("endpoints are TLS or SSH"),
-        },
+        Target::Endpoint(endpoint) => {
+            let dial = Dial {
+                server_name: endpoint.server_name.as_deref(),
+                starttls: endpoint.starttls,
+                ..Dial::new(&endpoint.host, endpoint.port, timeout)
+            };
+            match endpoint.protocol {
+                Protocol::Tls => scan_tls(endpoint, &dial),
+                Protocol::Ssh => scan_ssh(endpoint, &dial),
+                Protocol::Files => unreachable!("endpoints are TLS or SSH"),
+            }
+        }
     }
 }
 
@@ -33,12 +40,16 @@ fn scan_path(path: &std::path::Path) -> TargetReport {
     }
 }
 
-fn scan_tls(target: &Endpoint, timeout: Duration) -> TargetReport {
-    let handshake = match probe::tls_cert::handshake(&target.host, target.port, timeout) {
-        Ok(handshake) => handshake,
-        Err(e) => return TargetReport::failed(target.display(), Protocol::Tls, explain(&e)),
+fn scan_tls(target: &Endpoint, dial: &Dial) -> TargetReport {
+    let facts = match probe::tls_cert::handshake(dial) {
+        Ok(handshake) => modern_tls(dial, handshake),
+        // rustls speaks only TLS 1.2 with modern suites and TLS 1.3. An older
+        // server still deserves a report, not an error.
+        Err(e) => match legacy_tls(dial) {
+            Some(facts) => facts,
+            None => return TargetReport::failed(target.display(), Protocol::Tls, explain(&e)),
+        },
     };
-    let facts = tls_facts(target, timeout, handshake);
     TargetReport {
         score: Some(score::tls(&facts)),
         findings: findings::tls(&facts),
@@ -47,14 +58,10 @@ fn scan_tls(target: &Endpoint, timeout: Duration) -> TargetReport {
     }
 }
 
-fn tls_facts(target: &Endpoint, timeout: Duration, handshake: probe::tls_cert::Handshake) -> TlsFacts {
+fn modern_tls(dial: &Dial, handshake: probe::tls_cert::Handshake) -> TlsFacts {
     let tls13 = handshake.version == "TLS 1.3";
     // The survey only adds detail; a server that dislikes the probe still gets a report.
-    let survey = if tls13 {
-        probe::tls::survey(&target.host, target.port, timeout).unwrap_or_default()
-    } else {
-        Default::default()
-    };
+    let survey = if tls13 { probe::tls::survey(dial).unwrap_or_default() } else { Default::default() };
 
     // The completed handshake is the stronger evidence; the survey fills in
     // what else the server would accept.
@@ -77,8 +84,30 @@ fn tls_facts(target: &Endpoint, timeout: Duration, handshake: probe::tls_cert::H
     }
 }
 
-fn scan_ssh(target: &Endpoint, timeout: Duration) -> TargetReport {
-    let seen = match probe::ssh::probe(&target.host, target.port, timeout) {
+/// Facts from a hand-read TLS 1.2-or-older handshake, when the server does
+/// not speak TLS 1.3 at all. `None` when it does, or when it cannot be read
+/// either: the original error then says more.
+fn legacy_tls(dial: &Dial) -> Option<TlsFacts> {
+    use probe::tls::{BROWSER_ORDER, GroupAnswer};
+    // Only a group selection proves TLS 1.3. Old servers answer a TLS 1.3
+    // ClientHello with all kinds of alerts, not just protocol_version.
+    if matches!(probe::tls::offer(dial, &BROWSER_ORDER), Ok(GroupAnswer::Selected(_))) {
+        return None;
+    }
+    let handshake = probe::tls_legacy::handshake(dial).ok()?;
+    let (name, quantum) = catalog::legacy_tls_key_exchange(&handshake.cipher_suite, handshake.group);
+    Some(TlsFacts {
+        tls13: false,
+        version: Some(handshake.version),
+        selected_group: Some(Algorithm { name, quantum }),
+        cipher_suite: Some(handshake.cipher_suite),
+        pq_groups: Vec::new(),
+        certificates: handshake.certificates.iter().filter_map(|der| x509::certificate(der)).collect(),
+    })
+}
+
+fn scan_ssh(target: &Endpoint, dial: &Dial) -> TargetReport {
+    let seen = match probe::ssh::probe(dial) {
         Ok(seen) => seen,
         Err(e) => return TargetReport::failed(target.display(), Protocol::Ssh, explain(&e)),
     };
