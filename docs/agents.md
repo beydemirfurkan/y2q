@@ -145,6 +145,8 @@ It offers one read-only tool, `scan`, with these arguments:
 | `limit` | Most file findings for each target, most urgent first. Default 100; the rest are counted in `omitted`. |
 
 The result is the JSON report above, without findings that need no action.
+Several scans can run at once; replies come back as each finishes, and a
+scan cancelled with `notifications/cancelled` is not answered.
 
 Claude Code:
 

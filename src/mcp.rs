@@ -1,11 +1,17 @@
 //! `y2q mcp`: the scanner as a Model Context Protocol server on standard
 //! input and output, for AI agents that cannot run a command themselves.
 //!
+//! A scan runs on a thread of its own, so the server keeps answering `ping`
+//! and other requests meanwhile, and a request the client cancels with
+//! `notifications/cancelled` gets no reply.
+//!
 //! Two protocol eras are served side by side. Since revision 2026-07-28 every
 //! request stands alone and carries its protocol version; earlier revisions
 //! open with an `initialize` handshake. Messages are JSON-RPC 2.0, one a line.
 
+use std::collections::HashSet;
 use std::io::{BufRead, Write};
+use std::sync::Mutex;
 use std::time::Duration;
 
 use serde_json::{Map, Value, json};
@@ -51,19 +57,58 @@ impl Failure {
     }
 }
 
-/// Answers requests until the input closes.
-pub fn serve(input: impl BufRead, mut output: impl Write) -> std::io::Result<()> {
-    for line in input.lines() {
-        let line = line?;
-        if line.trim().is_empty() {
-            continue;
+/// Answers requests until the input closes, then waits for the scans still
+/// running and answers those too.
+pub fn serve(input: impl BufRead, output: impl Write + Send) -> std::io::Result<()> {
+    let output = Mutex::new(output);
+    let cancelled: Mutex<HashSet<String>> = Mutex::new(HashSet::new());
+    // A reply goes out unless its request was cancelled; one line each, whole.
+    let send = |id: Option<&Value>, reply: &Value| -> std::io::Result<()> {
+        if let Some(id) = id
+            && cancelled.lock().unwrap().remove(&id.to_string())
+        {
+            return Ok(());
         }
-        if let Some(reply) = handle(&line) {
-            writeln!(output, "{reply}")?;
-            output.flush()?;
+        let mut output = output.lock().unwrap();
+        writeln!(output, "{reply}")?;
+        output.flush()
+    };
+    std::thread::scope(|scope| -> std::io::Result<()> {
+        let mut running = Vec::new();
+        for line in input.lines() {
+            let line = line?;
+            if line.trim().is_empty() {
+                continue;
+            }
+            let message: Option<Value> = serde_json::from_str(&line).ok();
+            let method = message.as_ref().and_then(|m| m.get("method")).and_then(Value::as_str);
+            let id = message.as_ref().and_then(|m| m.get("id")).cloned();
+            match method {
+                Some("notifications/cancelled") => {
+                    let request = message.as_ref().and_then(|m| m.pointer("/params/requestId"));
+                    if let Some(request) = request {
+                        cancelled.lock().unwrap().insert(request.to_string());
+                    }
+                }
+                Some("tools/call") if id.is_some() => {
+                    let send = &send;
+                    running.push(scope.spawn(move || match handle(&line) {
+                        Some(reply) => send(id.as_ref(), &reply),
+                        None => Ok(()),
+                    }));
+                }
+                _ => {
+                    if let Some(reply) = handle(&line) {
+                        send(id.as_ref(), &reply)?;
+                    }
+                }
+            }
         }
-    }
-    Ok(())
+        for scan in running {
+            scan.join().expect("a scan thread does not panic")?;
+        }
+        Ok(())
+    })
 }
 
 /// The reply to one message, or nothing for a notification.
@@ -246,7 +291,11 @@ mod tests {
         let input: String = lines.iter().map(|line| format!("{line}\n")).collect();
         let mut output = Vec::new();
         serve(input.as_bytes(), &mut output).unwrap();
-        String::from_utf8(output).unwrap().lines().map(|line| serde_json::from_str(line).unwrap()).collect()
+        let mut replies: Vec<Value> =
+            String::from_utf8(output).unwrap().lines().map(|line| serde_json::from_str(line).unwrap()).collect();
+        // Scans answer when they finish, so replies come back by id, not in order.
+        replies.sort_by_key(|reply| reply["id"].as_u64().unwrap_or(u64::MAX));
+        replies
     }
 
     fn modern(id: u32, method: &str, params: Value) -> Value {
@@ -321,5 +370,27 @@ mod tests {
         assert_eq!(replies[0]["result"]["isError"], true);
         assert!(replies[1]["result"]["content"][0]["text"].as_str().unwrap().contains("no such file"));
         assert_eq!(replies[2]["error"]["code"], INVALID_PARAMS);
+    }
+
+    #[test]
+    fn scans_run_beside_other_requests() {
+        let sample = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/sample");
+        let call = |id| modern(id, "tools/call", json!({ "name": "scan", "arguments": { "targets": [sample] } }));
+        let replies = exchange(&[call(1), modern(2, "ping", json!({})), call(3), call(4)]);
+        let ids: Vec<u64> = replies.iter().map(|r| r["id"].as_u64().unwrap()).collect();
+        assert_eq!(ids, [1, 2, 3, 4], "every request is answered once");
+        assert!(replies.iter().filter(|r| r["id"] != 2).all(|r| r["result"]["isError"] == false));
+    }
+
+    #[test]
+    fn a_cancelled_scan_gets_no_reply() {
+        let sample = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/sample");
+        let cancel = json!({ "jsonrpc": "2.0", "method": "notifications/cancelled", "params": { "requestId": 7 } });
+        let replies = exchange(&[
+            cancel,
+            modern(7, "tools/call", json!({ "name": "scan", "arguments": { "targets": [sample] } })),
+            modern(8, "ping", json!({})),
+        ]);
+        assert_eq!(replies.iter().map(|r| r["id"].as_u64().unwrap()).collect::<Vec<_>>(), [8]);
     }
 }

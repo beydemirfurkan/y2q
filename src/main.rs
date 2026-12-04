@@ -86,7 +86,7 @@ const EXIT_ERROR: u8 = 2;
 fn main() -> ExitCode {
     let cli = Cli::parse();
     if let Some(Command::Mcp) = cli.command {
-        return match mcp::serve(std::io::stdin().lock(), std::io::stdout().lock()) {
+        return match mcp::serve(std::io::stdin().lock(), std::io::stdout()) {
             Ok(()) => ExitCode::SUCCESS,
             Err(e) => fail(&format!("cannot serve: {e}")),
         };
