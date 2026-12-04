@@ -36,6 +36,8 @@ or `cargo install --git https://github.com/beydemirfurkan/y2q`.
 ```sh
 y2q example.com          # TLS, port 443
 y2q ssh://example.com    # SSH, port 22
+y2q smtp://mx.example.com           # STARTTLS: smtp, imap, pop3, ldap, postgres
+y2q --sni example.com 192.0.2.10    # a host name at a given address
 y2q .                    # files and source code
 y2q -f hosts.txt         # one target per line
 ```
@@ -72,7 +74,7 @@ is counted, not scored. Every finding has one label:
 
 | Target | Detected |
 |---|---|
-| TLS endpoint | Negotiated key exchange group, post-quantum groups the server accepts, TLS versions, certificate chain |
+| TLS endpoint | Negotiated key exchange group, post-quantum groups the server accepts, TLS versions down to SSL 3.0, certificate chain; directly or after STARTTLS (SMTP, IMAP, POP3, LDAP, PostgreSQL) |
 | SSH endpoint | Key exchange and host key algorithms |
 | Keys and certificates | PEM, DER, OpenSSH: algorithm, key size, signature algorithm |
 | Server configuration | OpenSSH, nginx, Apache httpd, HAProxy |
@@ -100,6 +102,7 @@ is counted, not scored. Every finding has one label:
 | `--fail-under N` | Exit 1 if an endpoint scores below N |
 | `--write-baseline FILE` | Record the current file findings |
 | `--baseline FILE` | Ignore recorded findings, so only new ones count |
+| `--sni NAME` | TLS server name to send, when the target is an address |
 
 Exit status: `0` scanned, `1` a `--fail-*` limit was crossed, `2` a target could
 not be scanned or the arguments were wrong.

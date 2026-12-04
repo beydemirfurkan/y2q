@@ -2,15 +2,52 @@
 //! announces in the clear, and closes it. No application data is ever sent.
 
 pub mod ssh;
+pub mod starttls;
 pub mod tls;
 pub mod tls_cert;
+pub mod tls_legacy;
 
 use std::io;
-use std::net::{TcpStream, ToSocketAddrs};
+use std::net::{IpAddr, TcpStream, ToSocketAddrs};
 use std::time::Duration;
 
+pub use starttls::Starttls;
+
+/// Where and how to connect: one value for every connection a scan opens.
+#[derive(Debug, Clone, Copy)]
+pub struct Dial<'a> {
+    pub host: &'a str,
+    pub port: u16,
+    pub timeout: Duration,
+    /// Name to send as TLS server name indication, when it is not `host`.
+    pub server_name: Option<&'a str>,
+    /// Plain-text upgrade to run before TLS starts.
+    pub starttls: Option<Starttls>,
+}
+
+impl<'a> Dial<'a> {
+    pub fn new(host: &'a str, port: u16, timeout: Duration) -> Self {
+        Dial { host, port, timeout, server_name: None, starttls: None }
+    }
+
+    /// The name a TLS client would send, if any: none for an IP address.
+    pub fn sni(&self) -> Option<&'a str> {
+        let name = self.server_name.unwrap_or(self.host);
+        name.parse::<IpAddr>().is_err().then_some(name)
+    }
+
+    /// A connection ready for a TLS ClientHello, or for an SSH banner.
+    pub fn open(&self) -> io::Result<TcpStream> {
+        let mut stream = connect(self.host, self.port, self.timeout)?;
+        if let Some(protocol) = self.starttls {
+            starttls::negotiate(protocol, &mut stream)?;
+        }
+        Ok(stream)
+    }
+}
+
 /// Connects with the same timeout for connect, read and write.
-pub(crate) fn connect(host: &str, port: u16, timeout: Duration) -> io::Result<TcpStream> {
+fn connect(host: &str, port: u16, timeout: Duration) -> io::Result<TcpStream> {
     let mut last = io::Error::new(io::ErrorKind::NotFound, "host did not resolve to any address");
     for addr in (host, port).to_socket_addrs()? {
         match TcpStream::connect_timeout(&addr, timeout) {
@@ -111,5 +148,18 @@ pub(crate) mod wire {
         record.extend_from_slice(&[(body.len() >> 16) as u8, (body.len() >> 8) as u8, body.len() as u8]);
         record.extend_from_slice(body);
         record
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn no_server_name_for_addresses() {
+        let dial = Dial::new("192.0.2.1", 443, Duration::from_secs(1));
+        assert_eq!(dial.sni(), None);
+        assert_eq!(Dial { server_name: Some("example.com"), ..dial }.sni(), Some("example.com"));
+        assert_eq!(Dial::new("example.com", 443, Duration::from_secs(1)).sni(), Some("example.com"));
     }
 }

@@ -113,6 +113,19 @@ pub fn tls_group(id: u16) -> (String, Quantum) {
     }
 }
 
+/// Key exchange of a TLS 1.2 or older handshake, from the cipher suite name
+/// (`TLS_ECDHE_RSA_WITH_...`) and the group the server named, if any. All of
+/// them are classical: post-quantum groups exist only in TLS 1.3.
+pub fn legacy_tls_key_exchange(suite: &str, group: Option<u16>) -> (String, Quantum) {
+    match group {
+        Some(id) => tls_group(id),
+        None if suite.starts_with("TLS_RSA_") => ("RSA key transport".into(), Quantum::Vulnerable),
+        None if suite.starts_with("TLS_DHE_") => ("finite-field Diffie-Hellman".into(), Quantum::Vulnerable),
+        None if suite.starts_with("TLS_ECDHE_") => ("elliptic-curve Diffie-Hellman".into(), Quantum::Vulnerable),
+        None => ("unknown key exchange".into(), Quantum::Unknown),
+    }
+}
+
 /// Classifies an SSH key exchange method name. Returns `None` for entries that
 /// are protocol markers rather than algorithms.
 pub fn ssh_kex(name: &str) -> Option<Quantum> {
@@ -262,6 +275,13 @@ mod tests {
         assert_eq!(Unknown.both(Vulnerable), Vulnerable);
         assert_eq!(Hybrid.both(PostQuantum), Hybrid);
         assert_eq!(PostQuantum.both(PostQuantum), PostQuantum);
+    }
+
+    #[test]
+    fn legacy_key_exchange_follows_the_suite() {
+        assert_eq!(legacy_tls_key_exchange("TLS_RSA_WITH_AES_128_CBC_SHA", None).0, "RSA key transport");
+        assert_eq!(legacy_tls_key_exchange("TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256", Some(0x17)).0, "secp256r1");
+        assert_eq!(legacy_tls_key_exchange("TLS_DHE_RSA_WITH_AES_128_GCM_SHA256", None).1, Quantum::Vulnerable);
     }
 
     #[test]

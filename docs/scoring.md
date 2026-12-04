@@ -30,6 +30,10 @@ not present danger.
 In SSH the client's preference decides, so offering a post-quantum method is
 enough: OpenSSH clients from 9.0 on choose it by default.
 
+A server without TLS 1.3 scores 0 here: post-quantum groups exist only in TLS
+1.3. y2q still reads such servers down to SSL 3.0, RSA key transport and
+CBC-only suites included, to report the version, key exchange and certificate.
+
 #### Authentication (20)
 
 | Certificate (TLS) or host key (SSH) | Points |

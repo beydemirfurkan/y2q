@@ -25,3 +25,5 @@ pub(crate) mod testing;
 pub(crate) mod text;
 pub(crate) mod timestamp;
 pub(crate) mod x509;
+
+pub use probe::Starttls;

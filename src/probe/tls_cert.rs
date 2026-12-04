@@ -4,9 +4,8 @@
 
 use std::io;
 use std::sync::Arc;
-use std::time::Duration;
 
-use super::connect;
+use super::Dial;
 use crate::model::Certificate;
 use crate::x509;
 use rustls::client::danger::{HandshakeSignatureValid, ServerCertVerified, ServerCertVerifier};
@@ -24,7 +23,7 @@ pub struct Handshake {
     pub certificates: Vec<Certificate>,
 }
 
-pub fn handshake(host: &str, port: u16, timeout: Duration) -> io::Result<Handshake> {
+pub fn handshake(dial: &Dial) -> io::Result<Handshake> {
     let provider = Arc::new(rustls::crypto::aws_lc_rs::default_provider());
     let config = ClientConfig::builder_with_provider(provider.clone())
         .with_safe_default_protocol_versions()
@@ -32,10 +31,12 @@ pub fn handshake(host: &str, port: u16, timeout: Duration) -> io::Result<Handsha
         .dangerous()
         .with_custom_certificate_verifier(Arc::new(Inventory(provider)))
         .with_no_client_auth();
-    let name = ServerName::try_from(host.to_string()).map_err(|_| invalid("host is not a valid server name"))?;
+    let name = dial.server_name.unwrap_or(dial.host);
+    let name = ServerName::try_from(name.to_string())
+        .map_err(|_| io::Error::new(io::ErrorKind::InvalidInput, format!("'{name}' is not a valid server name")))?;
     let mut conn = ClientConnection::new(Arc::new(config), name).map_err(io::Error::other)?;
 
-    let mut stream = connect(host, port, timeout)?;
+    let mut stream = dial.open()?;
     while conn.is_handshaking() {
         conn.complete_io(&mut stream)?;
     }
@@ -46,10 +47,6 @@ pub fn handshake(host: &str, port: u16, timeout: Duration) -> io::Result<Handsha
     let certificates =
         conn.peer_certificates().unwrap_or_default().iter().filter_map(|der| x509::certificate(der.as_ref())).collect();
     Ok(Handshake { version: pretty_version(&version), cipher_suite, group, certificates })
-}
-
-fn invalid(msg: &str) -> io::Error {
-    io::Error::new(io::ErrorKind::InvalidInput, msg.to_string())
 }
 
 fn pretty_version(debug: &str) -> String {

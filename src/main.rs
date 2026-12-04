@@ -19,7 +19,7 @@ struct Cli {
     #[command(subcommand)]
     command: Option<Command>,
 
-    /// What to scan: example.com, example.com:8443, ssh://host, or a path such as .
+    /// What to scan: example.com, example.com:8443, ssh://host, smtp://mx.example.com, or a path such as .
     #[arg(value_name = "TARGET")]
     targets: Vec<String>,
 
@@ -58,6 +58,10 @@ struct Cli {
     /// Record the current file findings as the baseline and report nothing as new
     #[arg(long, value_name = "FILE")]
     write_baseline: Option<PathBuf>,
+
+    /// TLS server name to send instead of the host, to scan a name at an address: --sni example.com 192.0.2.1
+    #[arg(long, value_name = "NAME")]
+    sni: Option<String>,
 
     /// Seconds to wait for each connection
     #[arg(long, value_name = "SECONDS", default_value_t = 5)]
@@ -112,6 +116,13 @@ fn main() -> ExitCode {
             Ok(target) if targets.contains(&target) => {}
             Ok(target) => targets.push(target),
             Err(e) => return fail(&e),
+        }
+    }
+    if let Some(name) = &cli.sni {
+        for target in &mut targets {
+            if let Target::Endpoint(endpoint) = target {
+                endpoint.server_name = Some(name.clone());
+            }
         }
     }
 

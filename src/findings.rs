@@ -13,17 +13,25 @@ pub fn tls(facts: &TlsFacts) -> Vec<Finding> {
     let group_name = facts.selected_group.as_ref().map_or("a classical group", |g| g.name.as_str());
 
     findings.push(match assess::tls_key_exchange(facts) {
-        KeyExchange::NoTls13 => Finding {
-            id: "tls.protocol.no-tls13",
-            area: Area::Protocol,
-            urgency: Urgency::Now,
-            title: "TLS 1.3 is not available".into(),
-            detail: format!(
-                "Post-quantum key exchange is only defined for TLS 1.3, so sessions use classical key exchange. {HARVEST}"
-            ),
-            evidence: format!("handshake completed with {version}"),
-            fix: Some("Enable TLS 1.3, then a hybrid group such as X25519MLKEM768.".into()),
-        },
+        KeyExchange::NoTls13 => {
+            // RFC 8996 retired TLS 1.0 and 1.1 outright.
+            let retired = matches!(version, "SSL 3.0" | "TLS 1.0" | "TLS 1.1");
+            let mut detail = format!(
+                "Post-quantum key exchange is only defined for TLS 1.3, so sessions use {group_name}. {HARVEST}"
+            );
+            if retired {
+                detail.push_str(&format!(" {version} is also deprecated (RFC 8996) and weak against today's attackers."));
+            }
+            Finding {
+                id: "tls.protocol.no-tls13",
+                area: Area::Protocol,
+                urgency: Urgency::Now,
+                title: "TLS 1.3 is not available".into(),
+                detail,
+                evidence: format!("handshake completed with {version}"),
+                fix: Some("Enable TLS 1.3, then a hybrid group such as X25519MLKEM768.".into()),
+            }
+        }
         KeyExchange::PostQuantum => Finding {
             id: "tls.kex.post-quantum",
             area: Area::KeyExchange,
@@ -214,6 +222,18 @@ mod tests {
     fn tls_without_tls13_reports_the_protocol_first() {
         let facts = TlsFacts { version: Some("TLS 1.2".into()), ..Default::default() };
         assert_eq!(ids(&tls(&facts)), ["tls.protocol.no-tls13"]);
+    }
+
+    #[test]
+    fn retired_tls_versions_say_so() {
+        let facts = TlsFacts {
+            version: Some("TLS 1.0".into()),
+            selected_group: Some(alg("RSA key transport", Quantum::Vulnerable)),
+            ..Default::default()
+        };
+        let findings = tls(&facts);
+        assert!(findings[0].detail.contains("RFC 8996"), "{}", findings[0].detail);
+        assert!(findings[0].detail.contains("RSA key transport"));
     }
 
     #[test]

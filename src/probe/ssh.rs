@@ -2,9 +2,8 @@
 //! version banner and the algorithm lists in its KEXINIT packet (RFC 4253).
 
 use std::io::{self, BufRead, BufReader, Read, Write};
-use std::time::Duration;
 
-use super::{Reader, connect, invalid};
+use super::{Dial, Reader, invalid};
 
 const SSH_MSG_KEXINIT: u8 = 20;
 const MAX_PACKET: usize = 256 * 1024;
@@ -16,8 +15,8 @@ pub struct SshAnnouncement {
     pub host_keys: Vec<String>,
 }
 
-pub fn probe(host: &str, port: u16, timeout: Duration) -> io::Result<SshAnnouncement> {
-    let stream = connect(host, port, timeout)?;
+pub fn probe(dial: &Dial) -> io::Result<SshAnnouncement> {
+    let stream = dial.open()?;
     let mut reader = BufReader::new(stream);
 
     // Some servers wait for the client's banner before sending anything.
