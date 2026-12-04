@@ -177,7 +177,9 @@ fn certificate(der: &[u8]) -> Option<Key> {
     Some(Key {
         rule: "certificate.x509",
         usage: Usage::Certificate,
-        weak: catalog::is_legacy_signature(&cert.signature.name),
+        // A SHA-1 signature is weak today where someone checks it. On a
+        // self-signed certificate, such as an Android signing key, nobody does.
+        weak: catalog::is_legacy_signature(&cert.signature.name) && !x509::is_self_signed(der),
         retired: expired,
         what: format!(
             "certificate '{}' signed with {}, {} {}",
@@ -436,6 +438,41 @@ mod tests {
     use crate::model::Urgency;
 
     const RSA_2048_PUBLIC_SSH: &str = include_str!("../../tests/fixtures/sample/keys/id_rsa.pub");
+
+    /// ecdsa-with-SHA1, valid until 2126: one self-signed, one issued by it.
+    const SHA1_SELF_SIGNED: &str = "-----BEGIN CERTIFICATE-----
+MIIBcjCCARqgAwIBAgIUdkWeakKkuewntnXMj3p49BmyCZYwCQYHKoZIzj0EATAP
+MQ0wCwYDVQQDDARTZWxmMCAXDTI2MTIwNDA3NDgyMloYDzIxMjYxMTEwMDc0ODIy
+WjAPMQ0wCwYDVQQDDARTZWxmMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAERY4Y
+pSLHfmzaXigjo04ZZx7gMzn0trBS3KWtk9VSzScZwhvYPBis1++b07fmoxPelGC9
+9mNcJknZ3Am7Lz9O2KNTMFEwHQYDVR0OBBYEFKV4tSIvUR82c576A6iTAXmQS7Eg
+MB8GA1UdIwQYMBaAFKV4tSIvUR82c576A6iTAXmQS7EgMA8GA1UdEwEB/wQFMAMB
+Af8wCQYHKoZIzj0EAQNHADBEAiAQqiZbp5Q9RBwHgh6eeCqAjv+ybRUCY9A3qmcy
+ezwMngIgTAsP6L0Ft9JDqfiD60M3hGc2Cqhf0TEz3vCBagQkgkY=
+-----END CERTIFICATE-----
+";
+    const SHA1_ISSUED: &str = "-----BEGIN CERTIFICATE-----
+MIIBTjCB9qADAgECAgECMAkGByqGSM49BAEwDzENMAsGA1UEAwwEU2VsZjAgFw0y
+NjEyMDQwNzQ4MjJaGA8yMTI2MTExMDA3NDgyMlowDzENMAsGA1UEAwwETGVhZjBZ
+MBMGByqGSM49AgEGCCqGSM49AwEHA0IABHUvW0ELLNgvUaNMJ0ni+EJEDxWbdu01
+IBxTR+756T7I148acCi+hoHuKGqMDxQvj9YfvGyOIG3nK44x+FEa8GyjQjBAMB0G
+A1UdDgQWBBR290m8BtPqQZdxXnA9se4T/LwKDDAfBgNVHSMEGDAWgBSleLUiL1Ef
+NnOe+gOokwF5kEuxIDAJBgcqhkjOPQQBA0gAMEUCIDOX/GWoWvZypPUagMC5xpEx
+FfjBRdURJ9dvNcJhiLP1AiEA5EUSKCpPuzXEN5uU8anr3d1aaQDwqqX3On/HaCHM
+cAY=
+-----END CERTIFICATE-----
+";
+
+    #[test]
+    fn sha1_is_weak_only_where_the_signature_is_checked() {
+        let issued = scan(SHA1_ISSUED);
+        assert_eq!(issued.len(), 1);
+        assert_eq!(issued[0].urgency, Urgency::Now);
+        let own = scan(SHA1_SELF_SIGNED);
+        assert_eq!(own.len(), 1);
+        assert_eq!(own[0].urgency, Urgency::Plan);
+        assert!(own[0].fix.is_none());
+    }
 
     #[test]
     fn decodes_oids() {
