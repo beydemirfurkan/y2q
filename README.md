@@ -9,6 +9,7 @@ source code and dependencies, and tells you what to change first.
 
 [![CI](https://github.com/beydemirfurkan/y2q/actions/workflows/ci.yml/badge.svg)](https://github.com/beydemirfurkan/y2q/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/beydemirfurkan/y2q?sort=semver)](https://github.com/beydemirfurkan/y2q/releases)
+[![crates.io](https://img.shields.io/crates/v/y2q)](https://crates.io/crates/y2q)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Written in Rust](https://img.shields.io/badge/written%20in-Rust-orange)](Cargo.toml)
 
@@ -107,8 +108,8 @@ powershell -ExecutionPolicy Bypass -c "irm https://github.com/beydemirfurkan/y2q
 # Docker
 docker run --rm ghcr.io/beydemirfurkan/y2q example.com
 
-# From source
-cargo install --git https://github.com/beydemirfurkan/y2q
+# Rust toolchain
+cargo install y2q
 ```
 
 One binary, no configuration file, no runtime. Archives for Linux, macOS and
