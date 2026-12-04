@@ -1,4 +1,4 @@
-name: y2q
+name: y2q post-quantum scan
 description: Inventory RSA and elliptic-curve cryptography in a repository and fail on new quantum-vulnerable findings
 author: beydemirfurkan
 branding:

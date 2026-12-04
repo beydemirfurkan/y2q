@@ -179,7 +179,7 @@ Fail a pull request when it adds quantum-vulnerable key exchange, and send
 every finding to GitHub code scanning:
 
 ```yaml
-- uses: beydemirfurkan/y2q@v0.1.0
+- uses: beydemirfurkan/y2q@v0.1.1
   with:
     fail-on: now
     baseline: .y2q-baseline.json

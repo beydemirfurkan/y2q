@@ -4,6 +4,25 @@ All notable changes to y2q. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org).
 
+## 0.1.1 - 2026-12-04
+
+No change to what y2q reports; the binaries are built from the same code.
+
+### Changed
+
+- The GitHub Action is named "y2q post-quantum scan", so it can be listed
+  on the GitHub Marketplace: a GitHub account already uses the name "y2q".
+  Workflows refer to it by repository (`beydemirfurkan/y2q@v0.1.1`), so
+  nothing changes for them.
+- `cargo install y2q` installs from crates.io. ([#43])
+
+### Added
+
+- [The post-quantum web](https://beydemirfurkan.github.io/y2q/): the website
+  measurement repeats every Monday, by country, with a badge for every
+  domain, and the December report. ([#27], [#28])
+- Issue forms, a pull request template and a code of conduct. ([#29])
+
 ## 0.1.0 - 2026-12-04
 
 The first stable release.
@@ -84,6 +103,10 @@ The first stable release.
 [#20]: https://github.com/beydemirfurkan/y2q/pull/20
 [#21]: https://github.com/beydemirfurkan/y2q/pull/21
 [#22]: https://github.com/beydemirfurkan/y2q/pull/22
+[#27]: https://github.com/beydemirfurkan/y2q/pull/27
+[#28]: https://github.com/beydemirfurkan/y2q/pull/28
+[#29]: https://github.com/beydemirfurkan/y2q/pull/29
+[#43]: https://github.com/beydemirfurkan/y2q/pull/43
 
 ## 0.1.0-rc.1 - 2026-12-03
 
