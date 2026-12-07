@@ -1,0 +1,1443 @@
+{
+ "tranco_list": "8PN5V",
+ "tool": "y2q 0.1.1",
+ "sites": [
+  {
+   "rank": 111,
+   "domain": "t-online.de",
+   "host": "t-online.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 306,
+   "domain": "mobile.de",
+   "host": "mobile.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 381,
+   "domain": "amazon.de",
+   "host": "amazon.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 525,
+   "domain": "google.de",
+   "host": "google.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "MLKEM1024"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 529,
+   "domain": "ddnss.de",
+   "host": "ddnss.de",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 694,
+   "domain": "spiegel.de",
+   "host": "spiegel.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 751,
+   "domain": "bild.de",
+   "host": "bild.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 786,
+   "domain": "welt.de",
+   "host": "welt.de",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 809,
+   "domain": "kleinanzeigen.de",
+   "host": "kleinanzeigen.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 845,
+   "domain": "focus.de",
+   "host": "focus.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 871,
+   "domain": "ebay.de",
+   "host": "ebay.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 919,
+   "domain": "otto.de",
+   "host": "otto.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 927,
+   "domain": "bund.de",
+   "host": "bund.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha512WithRSAEncryption"
+  },
+  {
+   "rank": 983,
+   "domain": "n-tv.de",
+   "host": "n-tv.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1118,
+   "domain": "kicker.de",
+   "host": "kicker.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1477,
+   "domain": "markt.de",
+   "host": "markt.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1479,
+   "domain": "joyclub.de",
+   "host": "joyclub.de",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 1564,
+   "domain": "ladies.de",
+   "host": "ladies.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 1586,
+   "domain": "zalando.de",
+   "host": "zalando.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1836,
+   "domain": "ioam.de",
+   "host": "ioam.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1893,
+   "domain": "your-server.de",
+   "host": "your-server.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2135,
+   "domain": "ionos.de",
+   "host": "ionos.de",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2213,
+   "domain": "rzone.de",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 2313,
+   "domain": "strato.de",
+   "host": "strato.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2332,
+   "domain": "your-storageshare.de",
+   "host": "your-storageshare.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2339,
+   "domain": "check24.de",
+   "host": "check24.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 2356,
+   "domain": "mpg.de",
+   "host": "mpg.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2365,
+   "domain": "web.de",
+   "host": "web.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024"
+   ],
+   "certificate_key": "RSA-3072",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2396,
+   "domain": "freenet.de",
+   "host": "freenet.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2472,
+   "domain": "zeit.de",
+   "host": "zeit.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2531,
+   "domain": "heise.de",
+   "host": "heise.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2544,
+   "domain": "tfkc.de",
+   "host": "tfkc.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2617,
+   "domain": "ccc.de",
+   "host": "ccc.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-384",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 2621,
+   "domain": "tagesschau.de",
+   "host": "tagesschau.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2774,
+   "domain": "sueddeutsche.de",
+   "host": "sueddeutsche.de",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp384r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2951,
+   "domain": "gesetze-im-internet.de",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 2969,
+   "domain": "chip.de",
+   "host": "chip.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 2992,
+   "domain": "idealo.de",
+   "host": "idealo.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3023,
+   "domain": "webgo.de",
+   "host": "webgo.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "secp384r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3202,
+   "domain": "dhl.de",
+   "host": "dhl.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3236,
+   "domain": "immobilienscout24.de",
+   "host": "immobilienscout24.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3239,
+   "domain": "e-recht24.de",
+   "host": "e-recht24.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3250,
+   "domain": "joyn.de",
+   "host": "joyn.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3266,
+   "domain": "tagesspiegel.de",
+   "host": "tagesspiegel.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 3286,
+   "domain": "wdr.de",
+   "host": "wdr.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3307,
+   "domain": "ardmediathek.de",
+   "host": "ardmediathek.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3311,
+   "domain": "second-ns.de",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 3399,
+   "domain": "zdf.de",
+   "host": "zdf.de",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3403,
+   "domain": "fraunhofer.de",
+   "host": "fraunhofer.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3404,
+   "domain": "ndr.de",
+   "host": "ndr.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3426,
+   "domain": "bahn.de",
+   "host": "bahn.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3454,
+   "domain": "arbeitsagentur.de",
+   "host": "arbeitsagentur.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-384",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 3466,
+   "domain": "br.de",
+   "host": "br.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3491,
+   "domain": "adscale.de",
+   "host": "adscale.de",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3515,
+   "domain": "admatic.de",
+   "host": "admatic.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 3526,
+   "domain": "wetteronline.de",
+   "host": "wetteronline.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3588,
+   "domain": "bayern.de",
+   "host": "bayern.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 3672,
+   "domain": "telefonica.de",
+   "host": "telefonica.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3756,
+   "domain": "stern.de",
+   "host": "stern.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 3814,
+   "domain": "tum.de",
+   "host": "tum.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3832,
+   "domain": "rwth-aachen.de",
+   "host": "rwth-aachen.de",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp384r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3899,
+   "domain": "nrw.de",
+   "error": "connection refused"
+  },
+  {
+   "rank": 3916,
+   "domain": "1und1.de",
+   "host": "1und1.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3999,
+   "domain": "goethe.de",
+   "host": "goethe.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4006,
+   "domain": "swr.de",
+   "host": "swr.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4076,
+   "domain": "spdns.de",
+   "host": "spdns.de",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp384r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4225,
+   "domain": "mdr.de",
+   "host": "mdr.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4276,
+   "domain": "uni-heidelberg.de",
+   "host": "uni-heidelberg.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-384",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 4433,
+   "domain": "juris.de",
+   "error": "timed out"
+  },
+  {
+   "rank": 4459,
+   "domain": "t-ipconnect.de",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 4552,
+   "domain": "siemens.de",
+   "host": "siemens.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4588,
+   "domain": "telekom.de",
+   "host": "telekom.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-384",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 4644,
+   "domain": "hessen.de",
+   "host": "hessen.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024"
+   ],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4669,
+   "domain": "vodafone.de",
+   "host": "vodafone.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4719,
+   "domain": "blogspot.de",
+   "host": "blogspot.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "MLKEM1024"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 4750,
+   "domain": "your-storagebox.de",
+   "host": "your-storagebox.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4778,
+   "domain": "hosteurope.de",
+   "host": "www.hosteurope.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4798,
+   "domain": "berlin.de",
+   "host": "berlin.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 4815,
+   "domain": "eventim.de",
+   "host": "eventim.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4863,
+   "domain": "elster.de",
+   "host": "elster.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha512WithRSAEncryption"
+  },
+  {
+   "rank": 4872,
+   "domain": "udag.de",
+   "error": "connection refused"
+  },
+  {
+   "rank": 4886,
+   "domain": "easybell.de",
+   "host": "easybell.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4917,
+   "domain": "fu-berlin.de",
+   "host": "fu-berlin.de",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 5029,
+   "domain": "uni-bonn.de",
+   "host": "uni-bonn.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-384",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 5057,
+   "domain": "vinted.de",
+   "host": "vinted.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5112,
+   "domain": "fr.de",
+   "host": "fr.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5114,
+   "domain": "merkur.de",
+   "host": "merkur.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5126,
+   "domain": "uni-hamburg.de",
+   "host": "uni-hamburg.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5176,
+   "domain": "thalia.de",
+   "host": "thalia.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5210,
+   "domain": "arcor.de",
+   "host": "arcor.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5216,
+   "domain": "goneo.de",
+   "host": "goneo.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5271,
+   "domain": "uni-muenchen.de",
+   "host": "www.uni-muenchen.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024"
+   ],
+   "certificate_key": "ECDSA P-384",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 5281,
+   "domain": "vodafone-ip.de",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 5323,
+   "domain": "kaufland.de",
+   "host": "kaufland.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5346,
+   "domain": "bundestag.de",
+   "host": "bundestag.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 5444,
+   "domain": "c-srv.de",
+   "error": "timed out"
+  },
+  {
+   "rank": 5461,
+   "domain": "adac.de",
+   "host": "adac.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5482,
+   "domain": "berliner-zeitung.de",
+   "host": "berliner-zeitung.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 5495,
+   "domain": "gdatasecurity.de",
+   "host": "gdatasecurity.de",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5516,
+   "domain": "uni-erlangen.de",
+   "host": "uni-erlangen.de",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-384",
+   "certificate_signature": "ecdsa-with-SHA384"
+  }
+ ]
+}

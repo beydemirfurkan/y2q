@@ -1,0 +1,1423 @@
+{
+ "tranco_list": "8PN5V",
+ "tool": "y2q 0.1.1",
+ "sites": [
+  {
+   "rank": 244,
+   "domain": "bbc.co.uk",
+   "host": "bbc.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 294,
+   "domain": "www.gov.uk",
+   "host": "www.gov.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 332,
+   "domain": "amazon.co.uk",
+   "host": "amazon.co.uk",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 648,
+   "domain": "telegraph.co.uk",
+   "host": "telegraph.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 653,
+   "domain": "service.gov.uk",
+   "host": "service.gov.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 770,
+   "domain": "independent.co.uk",
+   "host": "independent.co.uk",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 774,
+   "domain": "dailymail.co.uk",
+   "host": "dailymail.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 798,
+   "domain": "google.co.uk",
+   "host": "google.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "MLKEM1024"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 880,
+   "domain": "ebay.co.uk",
+   "host": "ebay.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1038,
+   "domain": "ox.ac.uk",
+   "host": "ox.ac.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 1204,
+   "domain": "ico.org.uk",
+   "host": "ico.org.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1224,
+   "domain": "rightmove.co.uk",
+   "host": "rightmove.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1270,
+   "domain": "argos.co.uk",
+   "host": "argos.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1517,
+   "domain": "cam.ac.uk",
+   "host": "cam.ac.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1814,
+   "domain": "www.nhs.uk",
+   "host": "www.nhs.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2251,
+   "domain": "thesun.co.uk",
+   "host": "thesun.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 2352,
+   "domain": "mirror.co.uk",
+   "host": "mirror.co.uk",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2523,
+   "domain": "guardian.co.uk",
+   "host": "guardian.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2592,
+   "domain": "nic.uk",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 2599,
+   "domain": "express.co.uk",
+   "host": "express.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2620,
+   "domain": "ucl.ac.uk",
+   "host": "ucl.ac.uk",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2785,
+   "domain": "livedns.co.uk",
+   "error": "timed out"
+  },
+  {
+   "rank": 2974,
+   "domain": "thetimes.co.uk",
+   "host": "thetimes.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3066,
+   "domain": "bbci.co.uk",
+   "error": "connection refused"
+  },
+  {
+   "rank": 3121,
+   "domain": "legislation.gov.uk",
+   "host": "legislation.gov.uk",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3182,
+   "domain": "ed.ac.uk",
+   "host": "www.ed.ac.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3300,
+   "domain": "metro.co.uk",
+   "host": "metro.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 3374,
+   "domain": "48j.uk",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 3444,
+   "domain": "eventbrite.co.uk",
+   "host": "eventbrite.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3632,
+   "domain": "lse.ac.uk",
+   "host": "lse.ac.uk",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3660,
+   "domain": "blogspot.co.uk",
+   "host": "blogspot.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "MLKEM1024"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 3919,
+   "domain": "standard.co.uk",
+   "host": "standard.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 4003,
+   "domain": "next.co.uk",
+   "host": "next.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4018,
+   "domain": "tfl.gov.uk",
+   "host": "tfl.gov.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 4287,
+   "domain": "nationalarchives.gov.uk",
+   "host": "nationalarchives.gov.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4311,
+   "domain": "tripadvisor.co.uk",
+   "host": "tripadvisor.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4553,
+   "domain": "just-eat.co.uk",
+   "host": "just-eat.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 4622,
+   "domain": "vinted.co.uk",
+   "host": "vinted.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4747,
+   "domain": "theregister.co.uk",
+   "host": "theregister.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 4871,
+   "domain": "manchester.ac.uk",
+   "host": "manchester.ac.uk",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp384r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4967,
+   "domain": "ons.gov.uk",
+   "host": "ons.gov.uk",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5085,
+   "domain": "gla.ac.uk",
+   "host": "gla.ac.uk",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5201,
+   "domain": "imperial.ac.uk",
+   "host": "imperial.ac.uk",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5280,
+   "domain": "zoopla.co.uk",
+   "host": "zoopla.co.uk",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5307,
+   "domain": "sainsburys.co.uk",
+   "host": "sainsburys.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5544,
+   "domain": "warwick.ac.uk",
+   "host": "warwick.ac.uk",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5687,
+   "domain": "kcl.ac.uk",
+   "host": "kcl.ac.uk",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5936,
+   "domain": "homeoffice.gov.uk",
+   "host": "homeoffice.gov.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5954,
+   "domain": "nice.org.uk",
+   "host": "nice.org.uk",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6007,
+   "domain": "autotrader.co.uk",
+   "host": "autotrader.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 6060,
+   "domain": "leeds.ac.uk",
+   "host": "leeds.ac.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6085,
+   "domain": "greenend.org.uk",
+   "host": "www.greenend.org.uk",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-384",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 6197,
+   "domain": "currys.co.uk",
+   "host": "currys.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6231,
+   "domain": "thomsonreuters.co.uk",
+   "error": "connection refused"
+  },
+  {
+   "rank": 6346,
+   "domain": "tate.org.uk",
+   "host": "tate.org.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6377,
+   "domain": "core.ac.uk",
+   "host": "core.ac.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 6455,
+   "domain": "coral.co.uk",
+   "host": "coral.co.uk",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6458,
+   "domain": "demon.co.uk",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 6522,
+   "domain": "lloydsbank.co.uk",
+   "host": "lloydsbank.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6533,
+   "domain": "pinterest.co.uk",
+   "host": "pinterest.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6573,
+   "domain": "huffingtonpost.co.uk",
+   "host": "huffingtonpost.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6676,
+   "domain": "very.co.uk",
+   "host": "very.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6699,
+   "domain": "ancestry.co.uk",
+   "host": "ancestry.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 6712,
+   "domain": "fca.org.uk",
+   "host": "fca.org.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 6974,
+   "domain": "wired.co.uk",
+   "host": "wired.co.uk",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 7027,
+   "domain": "tui.co.uk",
+   "host": "tui.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 7222,
+   "domain": "open.ac.uk",
+   "host": "open.ac.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 7313,
+   "domain": "parliament.uk",
+   "host": "parliament.uk",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 7365,
+   "domain": "mod.uk",
+   "host": "www.mod.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 7393,
+   "domain": "bl.uk",
+   "host": "bl.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 7396,
+   "domain": "metoffice.gov.uk",
+   "host": "metoffice.gov.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 7425,
+   "domain": "york.ac.uk",
+   "host": "york.ac.uk",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-384",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 7427,
+   "domain": "therange.co.uk",
+   "host": "therange.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 7642,
+   "domain": "hse.gov.uk",
+   "host": "hse.gov.uk",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 7704,
+   "domain": "awsdns-12.co.uk",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 7830,
+   "domain": "timesonline.co.uk",
+   "host": "timesonline.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 7878,
+   "domain": "manchestereveningnews.co.uk",
+   "host": "manchestereveningnews.co.uk",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 7917,
+   "domain": "ticketmaster.co.uk",
+   "host": "ticketmaster.co.uk",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 7932,
+   "domain": "ncl.ac.uk",
+   "host": "ncl.ac.uk",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp384r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 8091,
+   "domain": "flashscore.co.uk",
+   "host": "flashscore.co.uk",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 8197,
+   "domain": "st-andrews.ac.uk",
+   "host": "st-andrews.ac.uk",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 8368,
+   "domain": "ibtimes.co.uk",
+   "host": "ibtimes.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 8413,
+   "domain": "awsdns-09.co.uk",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 8631,
+   "domain": "awsdns-43.co.uk",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 8636,
+   "domain": "ncsc.gov.uk",
+   "host": "ncsc.gov.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 8864,
+   "domain": "vam.ac.uk",
+   "host": "vam.ac.uk",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp384r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 8918,
+   "domain": "account.gov.uk",
+   "host": "account.gov.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 8944,
+   "domain": "nottingham.ac.uk",
+   "host": "nottingham.ac.uk",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 9081,
+   "domain": "matalan.co.uk",
+   "host": "matalan.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 9083,
+   "domain": "gamblingcommission.gov.uk",
+   "host": "gamblingcommission.gov.uk",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 9186,
+   "domain": "walesonline.co.uk",
+   "host": "walesonline.co.uk",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 9221,
+   "domain": "vivastreet.co.uk",
+   "host": "vivastreet.co.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 9362,
+   "domain": "fasthosts.co.uk",
+   "host": "fasthosts.co.uk",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 9474,
+   "domain": "awsdns-45.co.uk",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 9847,
+   "domain": "bankofengland.co.uk",
+   "host": "bankofengland.co.uk",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 9945,
+   "domain": "awsdns-55.co.uk",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 10273,
+   "domain": "awsdns-34.co.uk",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 10274,
+   "domain": "soton.ac.uk",
+   "host": "www.soton.ac.uk",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 10276,
+   "domain": "gamcare.org.uk",
+   "host": "gamcare.org.uk",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 10309,
+   "domain": "exeter.ac.uk",
+   "host": "exeter.ac.uk",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  }
+ ]
+}
