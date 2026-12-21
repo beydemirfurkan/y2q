@@ -1,0 +1,1422 @@
+{
+ "tranco_list": "LGNZ4",
+ "tool": "y2q 0.1.1",
+ "sites": [
+  {
+   "rank": 466,
+   "domain": "yahoo.co.jp",
+   "host": "yahoo.co.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 499,
+   "domain": "amazon.co.jp",
+   "host": "amazon.co.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 588,
+   "domain": "rakuten.co.jp",
+   "host": "rakuten.co.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 845,
+   "domain": "ameblo.jp",
+   "host": "ameblo.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 991,
+   "domain": "docomo.ne.jp",
+   "host": "docomo.ne.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1121,
+   "domain": "ameba.jp",
+   "host": "ameba.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1166,
+   "domain": "hotpepper.jp",
+   "host": "hotpepper.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1176,
+   "domain": "tbs.co.jp",
+   "host": "tbs.co.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1178,
+   "domain": "dmm.co.jp",
+   "host": "dmm.co.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1324,
+   "domain": "suumo.jp",
+   "host": "suumo.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1337,
+   "domain": "google.co.jp",
+   "host": "google.co.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "MLKEM1024"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1372,
+   "domain": "weathernews.jp",
+   "host": "weathernews.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1411,
+   "domain": "navitime.co.jp",
+   "host": "navitime.co.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1412,
+   "domain": "tenki.jp",
+   "host": "tenki.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1431,
+   "domain": "zozo.jp",
+   "host": "zozo.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 1440,
+   "domain": "mbga.jp",
+   "host": "mbga.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1459,
+   "domain": "gamewith.jp",
+   "host": "gamewith.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1460,
+   "domain": "suruga-ya.jp",
+   "host": "suruga-ya.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1530,
+   "domain": "mechacomic.jp",
+   "host": "mechacomic.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1551,
+   "domain": "kakuyomu.jp",
+   "host": "kakuyomu.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1557,
+   "domain": "rakuten-sec.co.jp",
+   "host": "rakuten-sec.co.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1574,
+   "domain": "cmoa.jp",
+   "host": "www.cmoa.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1579,
+   "domain": "trilltrill.jp",
+   "host": "trilltrill.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1636,
+   "domain": "jra.go.jp",
+   "host": "www.jra.go.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 1654,
+   "domain": "jra.jp",
+   "host": "jra.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 1684,
+   "domain": "keirin.jp",
+   "host": "keirin.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1689,
+   "domain": "dto.jp",
+   "host": "dto.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1713,
+   "domain": "ecnavi.jp",
+   "host": "ecnavi.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1732,
+   "domain": "site777.jp",
+   "host": "site777.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1767,
+   "domain": "education.ne.jp",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 1776,
+   "domain": "rsch.jp",
+   "host": "rsch.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp384r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 1786,
+   "domain": "ad-contents.jp",
+   "host": "ad-contents.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2169,
+   "domain": "excite.co.jp",
+   "host": "excite.co.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2427,
+   "domain": "granbluefantasy.jp",
+   "host": "granbluefantasy.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2547,
+   "domain": "hatena.ne.jp",
+   "host": "hatena.ne.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2590,
+   "domain": "dnsv.jp",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 2651,
+   "domain": "sakura.ne.jp",
+   "host": "sakura.ne.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2682,
+   "domain": "xserver.jp",
+   "error": "timed out"
+  },
+  {
+   "rank": 2771,
+   "domain": "nhk.or.jp",
+   "host": "www.nhk.or.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 2935,
+   "domain": "dion.ne.jp",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 2946,
+   "domain": "alphapolis.co.jp",
+   "host": "alphapolis.co.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3109,
+   "domain": "yimg.jp",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 3220,
+   "domain": "nicovideo.jp",
+   "host": "nicovideo.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3366,
+   "domain": "mhlw.go.jp",
+   "host": "www.mhlw.go.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3375,
+   "domain": "adingo.jp",
+   "host": "adingo.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3488,
+   "domain": "prtimes.jp",
+   "host": "prtimes.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3650,
+   "domain": "ocn.ne.jp",
+   "host": "ocn.ne.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3940,
+   "domain": "yomiuri.co.jp",
+   "host": "yomiuri.co.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 3951,
+   "domain": "livedoor.jp",
+   "host": "livedoor.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4067,
+   "domain": "japanpost.jp",
+   "host": "www.japanpost.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4177,
+   "domain": "mainichi.jp",
+   "host": "mainichi.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4264,
+   "domain": "jst.go.jp",
+   "host": "www.jst.go.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4344,
+   "domain": "itmedia.co.jp",
+   "host": "itmedia.co.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4369,
+   "domain": "japantimes.co.jp",
+   "host": "japantimes.co.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA256"
+  },
+  {
+   "rank": 4392,
+   "domain": "softbank.jp",
+   "host": "softbank.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "secp384r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4397,
+   "domain": "mynavi.jp",
+   "host": "mynavi.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4455,
+   "domain": "u-tokyo.ac.jp",
+   "host": "www.u-tokyo.ac.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4500,
+   "domain": "cpi.ad.jp",
+   "host": "cpi.ad.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4542,
+   "domain": "asahi-net.or.jp",
+   "host": "www.asahi-net.or.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "secp384r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4548,
+   "domain": "dns.jp",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 4761,
+   "domain": "infoseek.co.jp",
+   "host": "infoseek.co.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4765,
+   "domain": "jma.go.jp",
+   "host": "www.jma.go.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-3072",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4822,
+   "domain": "recruit.co.jp",
+   "host": "recruit.co.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4835,
+   "domain": "biglobe.ne.jp",
+   "host": "biglobe.ne.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 4870,
+   "domain": "jal.co.jp",
+   "host": "jal.co.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5127,
+   "domain": "tv-asahi.co.jp",
+   "host": "tv-asahi.co.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp384r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5225,
+   "domain": "impress.co.jp",
+   "host": "www.impress.co.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "RSA key transport",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-4096",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5300,
+   "domain": "buyee.jp",
+   "host": "buyee.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5344,
+   "domain": "exblog.jp",
+   "host": "exblog.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5349,
+   "domain": "mlit.go.jp",
+   "host": "www.mlit.go.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5398,
+   "domain": "disney.co.jp",
+   "host": "disney.co.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5443,
+   "domain": "gnavi.co.jp",
+   "host": "gnavi.co.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5554,
+   "domain": "meti.go.jp",
+   "host": "www.meti.go.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5630,
+   "domain": "infoweb.ne.jp",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 5637,
+   "domain": "dns.ne.jp",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 5733,
+   "domain": "ntv.co.jp",
+   "host": "ntv.co.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5761,
+   "domain": "kuronekoyamato.co.jp",
+   "host": "www.kuronekoyamato.co.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5850,
+   "domain": "mixi.jp",
+   "host": "mixi.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5886,
+   "domain": "nhk.jp",
+   "host": "nhk.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 5900,
+   "domain": "tokyo.lg.jp",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 5998,
+   "domain": "oricon.co.jp",
+   "host": "oricon.co.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6065,
+   "domain": "homes.co.jp",
+   "host": "homes.co.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6112,
+   "domain": "auone.jp",
+   "host": "auone.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6205,
+   "domain": "so-net.ne.jp",
+   "host": "so-net.ne.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6391,
+   "domain": "plala.or.jp",
+   "host": "www.plala.or.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "ECDSA P-256",
+   "certificate_signature": "ecdsa-with-SHA384"
+  },
+  {
+   "rank": 6404,
+   "domain": "beforward.jp",
+   "host": "beforward.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6494,
+   "domain": "carview.co.jp",
+   "host": "carview.co.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6558,
+   "domain": "askul.co.jp",
+   "host": "askul.co.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6587,
+   "domain": "diamond.jp",
+   "host": "diamond.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6643,
+   "domain": "goo.ne.jp",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 6659,
+   "domain": "chunichi.co.jp",
+   "host": "chunichi.co.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6822,
+   "domain": "jorudan.co.jp",
+   "host": "jorudan.co.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6824,
+   "domain": "kyoto-u.ac.jp",
+   "host": "kyoto-u.ac.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6875,
+   "domain": "nta.go.jp",
+   "host": "www.nta.go.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6885,
+   "domain": "sponichi.co.jp",
+   "host": "sponichi.co.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6914,
+   "domain": "tokyodisneyresort.jp",
+   "host": "www.tokyodisneyresort.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6975,
+   "domain": "fnn.jp",
+   "host": "fnn.jp",
+   "score": 90,
+   "key_exchange_score": 70,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "X25519MLKEM768",
+   "group_quantum": "hybrid",
+   "pq_groups": [
+    "X25519MLKEM768",
+    "SecP256r1MLKEM768"
+   ],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 6985,
+   "domain": "d-53.jp",
+   "error": "host name does not resolve"
+  },
+  {
+   "rank": 7030,
+   "domain": "tokubai.co.jp",
+   "host": "tokubai.co.jp",
+   "score": 10,
+   "key_exchange_score": 0,
+   "tls13": false,
+   "version": "TLS 1.2",
+   "group": "secp256r1",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  },
+  {
+   "rank": 7062,
+   "domain": "kabutan.jp",
+   "host": "kabutan.jp",
+   "score": 20,
+   "key_exchange_score": 0,
+   "tls13": true,
+   "version": "TLS 1.3",
+   "group": "x25519",
+   "group_quantum": "vulnerable",
+   "pq_groups": [],
+   "certificate_key": "RSA-2048",
+   "certificate_signature": "sha256WithRSAEncryption"
+  }
+ ]
+}
